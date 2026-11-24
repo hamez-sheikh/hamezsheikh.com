@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Hamez Sheikh is a first-year engineering student at McMaster University who builds robots, embedded systems and software projects.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Hamez Sheikh | Engineering student at McMaster University</title>
+  <link rel="canonical" href="https://hamezsheikh.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hamez Sheikh">
+  <meta property="og:title" content="Hamez Sheikh | Engineering student at McMaster University">
+  <meta property="og:description" content="Hamez Sheikh is a first-year engineering student at McMaster University who builds robots, embedded systems and software projects.">
+  <meta property="og:url" content="https://hamezsheikh.com/">
+  <meta property="og:image" content="https://hamezsheikh.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hamez Sheikh’s portfolio homepage in the night theme">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hamez Sheikh | Engineering student at McMaster University">
+  <meta name="twitter:description" content="Hamez Sheikh is a first-year engineering student at McMaster University who builds robots, embedded systems and software projects.">
+  <meta name="twitter:image" content="https://hamezsheikh.com/assets/og.png">
+  <meta name="twitter:image:alt" content="Hamez Sheikh’s portfolio homepage in the night theme">
+  <meta name="theme-color" content="#f2f2eb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111a26" media="(prefers-color-scheme: dark)">
+  <script>
+    (() => {
+      let mode = 'auto';
+      try { localStorage.removeItem('hamez-theme'); } catch {}
+      try { mode = sessionStorage.getItem('hamez-portfolio-theme-v2') || mode; } catch {}
+      if (!['day', 'night'].includes(mode)) mode = 'auto';
+      const hour = new Date().getHours();
+      document.documentElement.dataset.mode = mode;
+      document.documentElement.dataset.theme = mode === 'auto' ? (hour >= 7 && hour < 19 ? 'day' : 'night') : mode;
+    })();
+  </script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/content.js" defer></script>
+  <script src="js/views.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap mast-top">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✳</span><span>Hamez Sheikh</span></a>
+      <div class="utilities">
+        <div class="theme" role="group" aria-label="Color theme">
+          <button type="button" data-mode="auto">Auto</button><button type="button" data-mode="day">Day</button><button type="button" data-mode="night">Night</button>
+        </div>
+      </div>
+    </div>
+    <nav class="wrap tabs" aria-label="Main navigation">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#logbook">Logbook</a><a href="#resume">Resume</a>
+    </nav>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <p role="status">Loading the portfolio…</p>
+    <noscript><p>Enable JavaScript to navigate the portfolio. <a href="https://github.com/hamez-sheikh">Find my projects on GitHub</a>.</p></noscript>
+  </main>
+  <footer class="wrap footer">
+    <span><span class="footer-mark" aria-hidden="true">✳</span> © <span id="copyright-year">2026</span> Hamez Sheikh</span>
+    <span id="release" hidden>Updated <time></time></span>
+    <div class="footer-icons">
+      <a href="https://github.com/hamez-sheikh" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.46 3.1-1.15 3.1-1.15.62 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.09v3.1c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+      <a href="https://www.linkedin.com/in/hamezsheikh/" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9h3ZM6.5 7.75A1.75 1.75 0 1 1 6.5 4.25a1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-5.3c0-1.27-.5-1.95-1.5-1.95s-1.5.73-1.5 1.95V19h-3V9h3v1.25A3.2 3.2 0 0 1 15.75 9c2.11 0 3.25 1.3 3.25 3.8Z"/></svg></a>
+      <a href="mailto:hamezsheikhh@gmail.com" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="preview" aria-labelledby="preview-title"><div class="dialog-top"><h2 id="preview-title"></h2><button type="button" data-close autofocus>Close <span aria-hidden="true">×</span></button></div><div id="preview-body"></div></dialog>
+  <dialog id="lightbox" aria-label="Image viewer">
+    <div class="dialog-top"><span id="image-counter" role="status"></span><button type="button" data-close autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <div class="image-stage"><img id="large-image" alt=""></div>
+    <div class="image-footer"><button id="image-prev" type="button" aria-label="Previous image">←</button><span id="image-caption"></span><button id="image-next" type="button" aria-label="Next image">→</button></div>
+  </dialog>
+  <div id="music-ambient" aria-hidden="true"></div>
+  <aside id="mini-player" aria-label="Music player">
+    <audio id="music-audio" preload="none" crossorigin="anonymous"></audio>
+    <button id="music-open" class="listening" type="button" aria-controls="music-panel" aria-expanded="false" aria-label="Play Passionfruit by Drake"><span class="disc" aria-hidden="true"></span></button>
+    <section id="music-panel" aria-labelledby="music-title" inert>
+      <div class="dialog-top"><h2 id="music-title">Now playing</h2><div class="music-top-actions"><button type="button" id="music-stop" aria-label="Stop music">Stop</button><button type="button" id="music-close" aria-label="Close music panel">&times;</button></div></div>
+      <div class="music-track">
+        <img id="music-art" width="64" height="64" alt="" hidden>
+        <div>
+          <div class="music-track-title"><strong id="music-name">Passionfruit</strong><span id="music-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <span>Drake</span>
+        </div>
+      </div>
+      <input type="range" id="music-seek" aria-label="Seek through preview" min="0" max="30" step="0.1" value="0" disabled>
+      <div class="music-times"><span id="music-elapsed">0:00</span><span>0:30</span></div>
+      <div class="music-controls">
+        <button type="button" id="music-prev" aria-label="Previous track">Previous</button>
+        <button type="button" id="music-play" aria-label="Play Passionfruit by Drake">Play</button>
+        <button type="button" id="music-next" aria-label="Next track">Next</button>
+      </div>
+      <p id="music-status" role="status"></p>
+      <ul id="music-picks" aria-label="Drake previews"></ul>
+    </section>
+  </aside>
+</body>
+</html>
