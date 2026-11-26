@@ -167,9 +167,9 @@
   function preloadCover(hash) {
     const slug = parse(hash).segments.at(-1);
     const project = projects.find(item => item.slug.toLowerCase() === slug);
-    if (project?.images[0]) preload(project.images[0][0]);
+    if (project?.cover || project?.images[0]) preload((project.cover || project.images[0])[0]);
   }
-  const preloadCases = () => projects.forEach(project => project.images[0] && preload(project.images[0][0]));
+  const preloadCases = () => projects.forEach(project => (project.cover || project.images[0]) && preload((project.cover || project.images[0])[0]));
   if ('requestIdleCallback' in window) requestIdleCallback(preloadCases, { timeout: 3000 });
   else setTimeout(preloadCases, 1500);
   for (const type of ['pointerover', 'focusin']) {
@@ -253,7 +253,8 @@
       featuredIndex = (index + projects.length) % projects.length;
       const project = projects[featuredIndex];
       const href = project === projects[0] ? '#projects/mooncake' : projectRoute(project);
-      featured.innerHTML = `<a class="feature-card ${project === projects[0] ? 'feature-diagram' : ''}" href="${href}">${project.images[0] ? image(project.images[0], false) : itemImage(project)}<div><span class="meta">${projectMeta(project)}</span><h3>${project.title} ${arrow}</h3><p>${project.summary}</p></div></a>`;
+      const cover = project.cover || project.images[0];
+    featured.innerHTML = `<a class="feature-card ${project.cover ? 'feature-photo' : project === projects[0] ? 'feature-diagram' : ''}" href="${href}">${cover ? image(cover, false) : itemImage(project)}<div><span class="meta">${projectMeta(project)}</span><h3>${project.title} ${arrow}</h3><p>${project.summary}</p></div></a>`;
       $$('[name=feature]')[featuredIndex].checked = true;
       $('#feature-position').textContent = (featuredIndex + 1) + ' / ' + projects.length;
     }

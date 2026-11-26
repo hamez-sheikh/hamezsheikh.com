@@ -15,7 +15,7 @@ const heading = (label, title, text = '') => `<header class="page-heading"><p cl
 const crumb = (href, label) => `<a class="back" href="${href}">← ${label}</a>`;
 const image = ([src, alt], lazy = true) => `<img src="${src}" alt="${alt}" ${lazy ? 'loading="lazy"' : ''} decoding="async">`;
 const gallery = images => `<div class="gallery" aria-label="Image gallery">${images.map((item, i) => `<figure><button class="gallery-thumb" type="button" data-src="${item[0]}" data-caption="${item[1]}" aria-label="Enlarge image ${i + 1}: ${item[1]}">${image(item)}</button><figcaption>${item[1]}</figcaption></figure>`).join('')}</div>`;
-const itemImage = project => `<div class="project-art ${project.slug === 'mooncake' ? 'diagram' : ''}">${project.images?.length ? image(project.images[0]) : `<!-- PLACEHOLDER: project photo --><span role="img" aria-label="${project.title}">${project.title.split(/\s+/).map(word => word[0]).join('')}</span>`}</div>`;
+const itemImage = (project, useCover = true) => `<div class="project-art ${useCover && project.cover ? 'photo' : project.slug === 'mooncake' ? 'diagram' : ''}">${useCover && project.cover ? image(project.cover) : project.images?.length ? image(project.images[0]) : `<!-- PLACEHOLDER: project photo --><span role="img" aria-label="${project.title}">${project.title.split(/\s+/).map(word => word[0]).join('')}</span>`}</div>`;
 const projectMeta = project => `${project.label}${project.date ? ' · ' + project.date.slice(0, 4) : ''}`;
 const sequence = (records, current, href) => `<div class="sequence">${records[current - 1] ? cta(href(records[current - 1]), '← ' + records[current - 1].title) : '<span>Start of sequence</span>'}${records[current + 1] ? cta(href(records[current + 1]), records[current + 1].title) : '<span>End of sequence</span>'}</div>`;
 
@@ -38,11 +38,11 @@ const views = {
       <header class="section-head"><h2 id="work-heading">From the workbench</h2><a href="#projects">View work index ${arrow}</a></header>
       <div class="home-grid">
         <div class="carousel" aria-label="Featured work"><div id="feature-slide"></div><div class="carousel-controls"><fieldset><legend class="sr">Select featured project</legend>${projects.map((p, i) => `<label title="${p.title}"><input type="radio" name="feature" value="${i}" aria-label="${p.title}" ${i === 0 ? 'checked' : ''}><span aria-hidden="true"></span></label>`).join('')}</fieldset><button id="feature-pause" type="button" aria-label="Pause featured rotation" aria-pressed="false">Ⅱ</button><span id="feature-position" class="meta"></span></div></div>
-        <div class="snapshot"><h3>At a glance</h3><a href="#projects/mooncake"><small>McMaster Re-Engineering finals</small><strong>3rd place for Mooncake ${arrow}</strong></a><a href="#experience"><small>McMaster University</small><strong>Engineering I ${arrow}</strong></a><a href="#logbook"><small>Notes and images</small><strong>Robotics and prototyping ${arrow}</strong></a><div class="social-shortcuts">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div>
+        <div class="snapshot"><h3>At a glance</h3><a href="#projects/mooncake"><small>McMaster Re-Engineering finals</small><strong>Winners with Mooncake ${arrow}</strong></a><a href="#experience"><small>McMaster University</small><strong>Engineering I ${arrow}</strong></a><a href="#logbook"><small>Notes and images</small><strong>Robotics and prototyping ${arrow}</strong></a><div class="social-shortcuts">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div>
       </div>
     </section>
     <div class="metrics" aria-label="Project and competition highlights">
-      ${[[3,'rd','at the McMaster finals','#projects/mooncake'],[4,'','original public repositories','#projects'],[2,'','days of finals presentations','#projects/mooncake:presentations']].map(([value, suffix, label, href]) => `<a href="${href}"><span class="sr">${value}${suffix}</span><strong aria-hidden="true" data-count="${value}" data-suffix="${suffix}">${value}${suffix}</strong><span>${label} ${arrow}</span></a>`).join('')}
+      ${[[1,'st','at the McMaster finals','#projects/mooncake'],[4,'','original public repositories','#projects'],[2,'','days of finals presentations','#projects/mooncake:presentations']].map(([value, suffix, label, href]) => `<a href="${href}"><span class="sr">${value}${suffix}</span><strong aria-hidden="true" data-count="${value}" data-suffix="${suffix}">${value}${suffix}</strong><span>${label} ${arrow}</span></a>`).join('')}
     </div>
     ${portfolio.workbenchNote ? `<aside class="workbench-note"><p class="meta">Workbench note · ${time(portfolio.release)}</p><p>${portfolio.workbenchNote}</p><a href="#logbook/notes/when-range-data-goes-stale">Read the rover note ${arrow}</a></aside>` : ''}
     <section id="contact-block" class="contact-section" aria-labelledby="contact-title">
@@ -78,14 +78,14 @@ const views = {
       <!-- PLACEHOLDER: Approved photo of Hamez Sheikh -->
       <div class="portrait"><span aria-hidden="true">HS</span><p>Portrait of Hamez · Coming soon</p></div>
     </div>
-    <a class="award panel" href="#projects/mooncake"><span class="award-number">3rd</span><span><strong>McMaster Re-Engineering finals</strong><small>My teammate Aarav and I won a prize for our lunar rescue litter concept.</small></span>${arrow}</a>`;
+    <a class="award panel" href="#projects/mooncake"><span class="award-number">1st</span><span><strong>McMaster Re-Engineering finals</strong><small>My teammate Aarav and I won the finals and a prize with our lunar rescue litter concept.</small></span>${arrow}</a>`;
   },
   experience() {
     return `${heading('Experience', 'Learning by building.', 'My engineering studies, team builds and competition work.')}
     <div class="split"><div class="timeline">
       <h2>Education</h2><a href="#about"><span class="meta">McMaster University · September 2026 to present</span><strong>B.Eng. Engineering I</strong><span>I’m building a foundation in engineering alongside my robotics projects.</span></a>
       <p><strong>Milton District High School</strong><br><span class="meta">September 2022 to June 2026</span></p>
-      <h2>Teams & competition</h2><a href="#projects/mooncake"><span class="meta">McMaster Re-Engineering finals</span><strong>Bad Boys · Third place</strong><span>I presented Mooncake on both days of the finals and our team won a prize.</span></a>
+      <h2>Teams & competition</h2><a href="#projects/mooncake"><span class="meta">McMaster Re-Engineering finals</span><strong>Bad Boys · Winners</strong><span>I presented Mooncake on both days of the finals and our team won the competition and a prize.</span></a>
       <h2>Milton District High School activities</h2>
       <ul><li>Robotics Club</li><li>Programming Club</li><li>DECA · Top 10 overall at Ontario Regionals and Top 15 in role-play at Ontario Provincials</li></ul>
       <h2>Volunteer experience</h2>
@@ -116,9 +116,9 @@ const views = {
     <section><header class="section-head"><h2>Build gallery</h2><a href="#logbook/albums/${project.slug.toLowerCase()}">Open album ${arrow}</a></header>${gallery(project.images)}</section>`;
   },
   mooncake(fromProjects) {
-    return `${fromProjects ? crumb('#projects', 'Projects') : ''}${heading('Re-Engineering · McMaster finals', 'Mooncake.', 'In November 2026, our 2-person team, Aarav Singla and I, redesigned a rescue litter wheel for lunar medical evacuation. We competed as Bad Boys, placed third at the McMaster Re-Engineering competition finals and won a prize.')}
-    <div class="split case-grid"><div>${itemImage(projects[0])}<p class="caption">Concept sketch by Bad Boys · Hamez Sheikh and Aarav Singla</p></div>
-    <section class="panel" id="presentations"><p class="meta">Competition result</p><h2>3rd place</h2><p><strong>Day 1.</strong> I presented our concept to the Re-Engineering competition lead.</p><p><strong>Day 2.</strong> I presented it to industry professionals.</p><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></section></div>
+    return `${fromProjects ? crumb('#projects', 'Projects') : ''}${heading('Re-Engineering · McMaster finals', 'Mooncake.', 'In November 2026, our 2-person team, Aarav Singla and I, redesigned a rescue litter wheel for lunar medical evacuation. We competed as Bad Boys, won the McMaster Re-Engineering competition finals and took home a prize.')}
+    <div class="split case-grid"><div>${itemImage(projects[0], false)}<p class="caption">Concept sketch by Bad Boys · Hamez Sheikh and Aarav Singla</p></div>
+    <section class="panel" id="presentations"><p class="meta">Competition result</p><h2>Winners</h2><p><strong>Day 1.</strong> I presented our concept to the Re-Engineering competition lead.</p><p><strong>Day 2.</strong> I presented it to industry professionals.</p><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></section></div>
     <div class="split case-reading"><section><h2>One rescuer, no rover</h2><p>We designed around a fully suited astronaut of up to 343 kg, a route of about 2 km and slopes up to 20°. We started with Cascade Rescue’s 7 kg Terra Tamer, a single pneumatic wheel with a disc brake, and a Ferno Model 71 basket stretcher rated for 272 kg.</p><p>The Earth setup depends on help with side-to-side balance. We also had to account for an astronaut’s life-support backpack, abrasive dust, vacuum, extreme temperatures and reduced traction.</p></section>
     <section><h2>Five design changes</h2><ol><li>Two 660 mm airless wheels on an 850 mm track, with titanium tread and proposed superelastic nickel-titanium spokes inspired by NASA.</li><li>A low aluminum bed with titanium rails, restraints and backpack clearance.</li><li>Spring-applied hub brakes to hold the litter stationary.</li><li>A forward tow frame, hip harness and glove-accessible controls.</li><li>Protected hubs and bearings to reduce dust ingress.</li></ol></section></div>
     <section><header class="section-head"><h2>Design sketches</h2><a href="#logbook/albums/mooncake">Open album ${arrow}</a></header>${gallery(projects[0].images)}</section>
@@ -128,8 +128,7 @@ const views = {
     <p class="caption">Mooncake comes to roughly two to four times the Earth baseline. The report rounds the low estimate to $8,000. Both estimates exclude qualification, testing and operations. Custom wheels are the largest cost and a major technical uncertainty.</p></section>
     <section><h2>What we’d test next</h2><p>The wide, low bed aims to reduce tipping and patient movement. The harness and protected hubs aim to reduce fatigue and failures. Our concept adds bulk, cost and weight. A lone rescuer may struggle uphill and the holding brake leaves controlled descent unresolved.</p><p>We’d weigh the design, explore a folding frame, test spoke loading, fatigue and temperature behavior, and check brakes and hubs in dust, cold and vacuum. We’d also check suited loading, restraints and glove fit, and measure traction and stopping on simulated regolith and slopes. NEEMO 23 was an external rehearsal we used as precedent. Our estimates and the full slope and distance envelope still need validation.</p>
     </section></div>
-    <!-- PLACEHOLDER: Competition photo gallery pending participant photos -->
-    <section class="pending"><span class="meta">McMaster finals</span><h2>Competition photos</h2><p>Coming soon.</p></section>`;
+    <section><header class="section-head"><h2>At the finals</h2><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></header>${gallery(projects[0].photos)}</section>`;
   },
   logbook(filter) {
     const categories = ['All', ...new Set(notes.map(note => note.category))];
@@ -148,7 +147,7 @@ const views = {
   },
   album(project, index) {
     return `${crumb('#logbook', 'Logbook')}${heading('Album · ' + project.images.length + ' images', project.title, project.date ? time(project.date) : 'Concept drawings by Bad Boys')}
-    <div class="album-hero">${itemImage(project)}</div><section><header class="section-head"><h2>Contact sheet</h2><a href="${projectRoute(project)}">Case study ${arrow}</a></header>${gallery(project.images)}</section>${sequence(projects, index, albumRoute)}`;
+    <div class="album-hero">${itemImage(project, false)}</div><section><header class="section-head"><h2>Contact sheet</h2><a href="${projectRoute(project)}">Case study ${arrow}</a></header>${gallery(project.images)}</section>${sequence(projects, index, albumRoute)}`;
   },
   finals(day) {
     const base = '#logbook/trips/mooncake-finals';
@@ -156,7 +155,7 @@ const views = {
     const index = days.findIndex(entry => entry.slug === day);
     if (day && index < 0) return views.missing('#logbook', 'Logbook');
     return `${crumb(day ? base : '#logbook', day ? 'Finals overview' : 'Logbook')}
-    ${heading('McMaster University · Re-Engineering finals', day ? days[index].title : 'Two days at the finals.', day ? `I presented Mooncake to ${days[index].audience}.` : 'I presented our lunar rescue litter concept across two days. Our team, Bad Boys, placed third and won a prize.')}
+    ${heading('McMaster University · Re-Engineering finals', day ? days[index].title : 'Two days at the finals.', day ? `I presented Mooncake to ${days[index].audience}.` : 'I presented our lunar rescue litter concept across two days. Our team, Bad Boys, won the finals and a prize.')}
     <div class="album-hero">${itemImage(projects[0])}</div>
     ${day ? `<p class="caption">Mooncake concept drawing by Bad Boys.</p>${sequence(days, index, entry => base + '/' + entry.slug)}` : `<div class="timeline">${days.map(entry => `<a href="${base}/${entry.slug}"><strong>${entry.title}</strong><span>Presentation to ${entry.audience}</span></a>`).join('')}</div>`}
     <p class="actions"><a href="#projects/mooncake">Mooncake case study ${arrow}</a><a href="#logbook/albums/mooncake">Design album · ${projects[0].images.length} images ${arrow}</a></p>`;
@@ -219,10 +218,10 @@ const views = {
       <section class="panel">
         <h2>Leadership and Activities</h2>
         <article class="resume-entry">
-          <h3>Re-Engineering Competition, 3rd Place</h3>
+          <h3>Re-Engineering Competition, Winner</h3>
           <p class="meta">McMaster University | Nov 2026</p>
           <ul>
-            <li>Placed 3rd at the finals with a 2-person team, redesigning a rescue litter wheel for lunar medical evacuation</li>
+            <li>Won the finals with a 2-person team, redesigning a rescue litter wheel for lunar medical evacuation</li>
             <li>Proposed airless NiTi-spoke wheels, a titanium-aluminium litter, and spring-applied brakes, with a cost analysis</li>
             <li>Presented the design to industry professionals in the finals and was awarded a cash prize</li>
           </ul>
