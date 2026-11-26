@@ -8,9 +8,16 @@ const portfolio = {
   workbenchNote: 'A robot needs a plan for when its sensors go quiet. In my ROS 2 simulation, stale range readings tell the rover to stop.',
   projects: [
     {
-      slug: 'mooncake', title: 'Mooncake: Re-Engineering Competition, 3rd place (McMaster finals, Nov 2026)', date: '', label: '3rd place · McMaster finals',
+      slug: 'mooncake', title: 'Mooncake: Re-Engineering Competition winners (McMaster finals, Nov 2026)', date: '', label: 'Winners · McMaster finals',
       categories: [], tags: ['Mechanical design', 'Human factors', 'Concept study'],
       summary: 'A rescue litter concept for moving a fully suited astronaut with one crewmate and no rover.',
+      cover: ['assets/re-eng/mooncake-team-certificates.jpg', 'Certificates of achievement in front of the Re-Engineering title slide'],
+      photos: [
+        ['assets/re-eng/mooncake-team-certificates.jpg', 'Certificates of achievement in front of the Re-Engineering title slide'],
+        ['assets/re-eng/mooncake-certificates.jpg', 'Certificates of achievement at the finals'],
+        ['assets/re-eng/mooncake-presenting-team.jpg', 'Presenting our cost breakdown at the finals'],
+        ['assets/re-eng/mooncake-presenting.jpg', 'Presenting the Mooncake concept at the finals']
+      ],
       images: [
         ['assets/re-eng/isometric-concept.png', 'Isometric sketch of the two-wheel litter, low bed and forward tow frame'],
         ['assets/re-eng/top-view.png', 'Top-view sketch of wheel placement and the forward towing connection'],
