@@ -23,14 +23,15 @@ const views = {
   home() {
     return `<section class="home-hero">
       <div class="hero-copy">
-        <p class="meta"><span class="signal"></span> First-year engineering · McMaster University</p>
+        <p class="meta"><span class="signal"></span> Engineering I · McMaster University</p>
         <h1 tabindex="-1">Hi, I’m Hamez<span class="punct">.</span><br><em>I build things<br class="wide-only"> that move.</em></h1>
-        <p class="lead">I like getting code off the screen and into motion. Here’s what I’ve made, from a tiny Arduino car to a simulated rover.</p>
+        <p class="lead">I’m an Engineering I student at McMaster University, most interested in robotics and embedded systems, where sensors, code and motors have to work together. I’ve built Arduino robots in C++ with infrared and ultrasonic sensors, a simulated rover in Python and ROS 2, and I prototype with CAD and 3D printing. My 2-person team also won the McMaster Re-Engineering competition finals with a lunar rescue litter concept.</p>
         <div class="actions">${cta('#projects', 'Explore my projects', true)}${cta('#resume', 'Resume')}${cta('#contact', 'Contact')}</div>
         <div class="interest" id="interest"><span class="meta">On my workbench</span><div><button id="interest-button" type="button" aria-label="Next workbench topic"><span>Robotics</span> <span aria-hidden="true">↻</span></button><button id="interest-pause" type="button" aria-pressed="false" aria-label="Pause topic rotation">Ⅱ</button></div></div>
       </div>
       <div class="sky-panel">
         <div class="sky" aria-hidden="true"><div class="sky-grid"></div><div class="orbit orbit-back"></div><div class="orbit orbit-front"></div><div class="celestial"></div><div class="stars"><i>✦</i><i>+</i><i>✧</i><i>·</i></div><div class="horizon far"></div><div class="horizon near"></div><div class="sky-cross">+</div></div>
+        <figure class="portrait-card"><img src="assets/hamez-portrait.jpg" alt="Hamez Sheikh presenting at the McMaster Re-Engineering Competition finals" width="480" height="600" decoding="async"></figure>
         <div class="sky-caption"><span id="sky-label"></span><time id="local-clock"></time></div>
       </div>
     </section>
@@ -38,13 +39,13 @@ const views = {
       <header class="section-head"><h2 id="work-heading">From the workbench</h2><a href="#projects">View work index ${arrow}</a></header>
       <div class="home-grid">
         <div class="carousel" aria-label="Featured work"><div id="feature-slide"></div><div class="carousel-controls"><fieldset><legend class="sr">Select featured project</legend>${projects.map((p, i) => `<label title="${p.title}"><input type="radio" name="feature" value="${i}" aria-label="${p.title}" ${i === 0 ? 'checked' : ''}><span aria-hidden="true"></span></label>`).join('')}</fieldset><button id="feature-pause" type="button" aria-label="Pause featured rotation" aria-pressed="false">Ⅱ</button><span id="feature-position" class="meta"></span></div></div>
-        <div class="snapshot"><h3>At a glance</h3><a href="#projects/mooncake"><small>McMaster Re-Engineering finals</small><strong>Winners with Mooncake ${arrow}</strong></a><a href="#experience"><small>McMaster University</small><strong>Engineering I ${arrow}</strong></a><a href="#logbook"><small>Notes and images</small><strong>Robotics and prototyping ${arrow}</strong></a><div class="social-shortcuts">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div>
+        <div class="snapshot"><h3>At a glance</h3><a href="#projects/mooncake"><small>McMaster Re-Engineering finals</small><strong>Winners with Mooncake ${arrow}</strong></a><a href="#resume"><small>McMaster University</small><strong>Engineering I ${arrow}</strong></a><a href="#projects"><small>Arduino, C++ and ROS 2</small><strong>Robotics and prototyping ${arrow}</strong></a><div class="social-shortcuts">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div>
       </div>
     </section>
     <div class="metrics" aria-label="Project and competition highlights">
       ${[[1,'st','at the McMaster finals','#projects/mooncake'],[4,'','original public repositories','#projects'],[2,'','days of finals presentations','#projects/mooncake:presentations']].map(([value, suffix, label, href]) => `<a href="${href}"><span class="sr">${value}${suffix}</span><strong aria-hidden="true" data-count="${value}" data-suffix="${suffix}">${value}${suffix}</strong><span>${label} ${arrow}</span></a>`).join('')}
     </div>
-    ${portfolio.workbenchNote ? `<aside class="workbench-note"><p class="meta">Workbench note · ${time(portfolio.release)}</p><p>${portfolio.workbenchNote}</p><a href="#logbook/notes/when-range-data-goes-stale">Read the rover note ${arrow}</a></aside>` : ''}
+    ${portfolio.workbenchNote ? `<aside class="workbench-note"><p class="meta">Workbench note · ${time(portfolio.release)}</p><p>${portfolio.workbenchNote}</p><a href="#projects/ros2-rover-controller">See the rover project ${arrow}</a></aside>` : ''}
     <section id="contact-block" class="contact-section" aria-labelledby="contact-title">
       <p class="meta">Contact</p>
       <h2 id="contact-title">Say <em>hello.</em></h2>
@@ -64,7 +65,7 @@ const views = {
             <div><label for="contact-last">Last name</label><input id="contact-last" name="last" autocomplete="family-name" placeholder="Lee" required></div>
           </div>
           <div><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-          <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="What's on your mind?" required></textarea></div>
+          <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Your message" required></textarea></div>
           <button type="submit">Send message</button>
           <p id="contact-status" role="status"></p>
         </form>
@@ -75,8 +76,7 @@ const views = {
     return `${heading('About', 'Hi, I’m Hamez.', 'I’ve been studying Engineering I (B.Eng.) at McMaster University since September 2026. I build robots and prototypes that use sensor readings to decide what to do next.')}
     <div class="split">
       <section class="panel"><h2>From sensors to motion</h2><p>I’ve worked with infrared and ultrasonic sensors, Arduino and C++, and servo and motor control. For my simulated rover, I use Python and ROS 2 with colcon and pytest, plus HTML, JavaScript and Canvas for the browser view.</p><p>I like sharing the diagrams and project captures alongside the finished work.</p>${cta('#logbook', 'Open the logbook')}<details><summary>A small note from the workbench</summary><p>The <a href="${projectRoute(projects[2])}">conveyor flowchart</a> is a good place to see how the sensor readings become a physical action.</p></details></section>
-      <!-- PLACEHOLDER: Approved photo of Hamez Sheikh -->
-      <div class="portrait"><span aria-hidden="true">HS</span><p>Portrait of Hamez · Coming soon</p></div>
+      <figure class="portrait"><img src="assets/hamez-portrait.jpg" alt="Hamez Sheikh presenting at the McMaster Re-Engineering Competition finals" width="480" height="600" decoding="async"></figure>
     </div>
     <a class="award panel" href="#projects/mooncake"><span class="award-number">1st</span><span><strong>McMaster Re-Engineering finals</strong><small>My teammate Aarav and I won the finals and a prize with our lunar rescue litter concept.</small></span>${arrow}</a>`;
   },
@@ -113,22 +113,22 @@ const views = {
     const repo = github + '/' + project.slug;
     return `${crumb('#projects', 'Projects')}${heading(projectMeta(project), project.title, project.summary)}
     <div class="split case-grid"><div>${itemImage(project)}</div><section class="panel"><h2>How it works</h2><p>${project.detail}</p><p class="meta">Repository opened ${time(project.date)}</p>${tagList(project.tags)}<div class="actions">${external(repo, 'View repository')}${external(project.video || repo + '/blob/main/' + project.videoFile, 'Watch demo video')}</div></section></div>
-    <section><header class="section-head"><h2>Build gallery</h2><a href="#logbook/albums/${project.slug.toLowerCase()}">Open album ${arrow}</a></header>${gallery(project.images)}</section>`;
+    <section><header class="section-head"><h2>Build gallery</h2></header>${gallery(project.images)}</section>`;
   },
   mooncake(fromProjects) {
     return `${fromProjects ? crumb('#projects', 'Projects') : ''}${heading('Re-Engineering · McMaster finals', 'Mooncake.', 'In November 2026, our 2-person team, Aarav Singla and I, redesigned a rescue litter wheel for lunar medical evacuation. We competed as Bad Boys, won the McMaster Re-Engineering competition finals and took home a prize.')}
     <div class="split case-grid"><div>${itemImage(projects[0], false)}<p class="caption">Concept sketch by Bad Boys · Hamez Sheikh and Aarav Singla</p></div>
-    <section class="panel" id="presentations"><p class="meta">Competition result</p><h2>Winners</h2><p><strong>Day 1.</strong> I presented our concept to the Re-Engineering competition lead.</p><p><strong>Day 2.</strong> I presented it to industry professionals.</p><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></section></div>
+    <section class="panel" id="presentations"><p class="meta">Competition result</p><h2>Winners</h2><p><strong>Day 1.</strong> I presented our concept to the Re-Engineering competition lead.</p><p><strong>Day 2.</strong> I presented it to industry professionals.</p></section></div>
     <div class="split case-reading"><section><h2>One rescuer, no rover</h2><p>We designed around a fully suited astronaut of up to 343 kg, a route of about 2 km and slopes up to 20°. We started with Cascade Rescue’s 7 kg Terra Tamer, a single pneumatic wheel with a disc brake, and a Ferno Model 71 basket stretcher rated for 272 kg.</p><p>The Earth setup depends on help with side-to-side balance. We also had to account for an astronaut’s life-support backpack, abrasive dust, vacuum, extreme temperatures and reduced traction.</p></section>
     <section><h2>Five design changes</h2><ol><li>Two 660 mm airless wheels on an 850 mm track, with titanium tread and proposed superelastic nickel-titanium spokes inspired by NASA.</li><li>A low aluminum bed with titanium rails, restraints and backpack clearance.</li><li>Spring-applied hub brakes to hold the litter stationary.</li><li>A forward tow frame, hip harness and glove-accessible controls.</li><li>Protected hubs and bearings to reduce dust ingress.</li></ol></section></div>
-    <section><header class="section-head"><h2>Design sketches</h2><a href="#logbook/albums/mooncake">Open album ${arrow}</a></header>${gallery(projects[0].images)}</section>
+    <section><header class="section-head"><h2>Design sketches</h2></header>${gallery(projects[0].images)}</section>
     <div class="split case-reading"><section><h2>Mass and cost estimates</h2><p>We estimated 28 kg for the litter, including 4 kg of contingency, and about 371 kg loaded. At lunar gravity (1.62 m/s²), that’s about 601 N versus 3,640 N on Earth. The mass and inertia stay the same.</p>
     <table><caption>Preliminary costs in US dollars</caption><thead><tr><th scope="col">Item</th><th scope="col">Estimate</th></tr></thead><tbody>
     <tr><th scope="row">Terra Tamer + Ferno basket</th><td>$2,485 + $1,579 = $4,064</td></tr><tr><th scope="row">Custom wheels</th><td>$3,000 to $6,000</td></tr><tr><th scope="row">Bed and frame</th><td>$1,500 to $3,000</td></tr><tr><th scope="row">Brakes and hubs</th><td>$700 to $1,400</td></tr><tr><th scope="row">Harness, restraints and fittings</th><td>$400 to $800</td></tr><tr><th scope="row">Fabrication and assembly</th><td>$2,500 to $5,000</td></tr><tr><th scope="row">Mooncake subtotal</th><td>$8,100 to $16,200</td></tr></tbody></table>
     <p class="caption">Mooncake comes to roughly two to four times the Earth baseline. The report rounds the low estimate to $8,000. Both estimates exclude qualification, testing and operations. Custom wheels are the largest cost and a major technical uncertainty.</p></section>
     <section><h2>What we’d test next</h2><p>The wide, low bed aims to reduce tipping and patient movement. The harness and protected hubs aim to reduce fatigue and failures. Our concept adds bulk, cost and weight. A lone rescuer may struggle uphill and the holding brake leaves controlled descent unresolved.</p><p>We’d weigh the design, explore a folding frame, test spoke loading, fatigue and temperature behavior, and check brakes and hubs in dust, cold and vacuum. We’d also check suited loading, restraints and glove fit, and measure traction and stopping on simulated regolith and slopes. NEEMO 23 was an external rehearsal we used as precedent. Our estimates and the full slope and distance envelope still need validation.</p>
     </section></div>
-    <section><header class="section-head"><h2>At the finals</h2><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></header>${gallery(projects[0].photos)}</section>`;
+    <section><header class="section-head"><h2>At the finals</h2></header>${gallery(projects[0].photos)}</section>`;
   },
   logbook(filter) {
     const categories = ['All', ...new Set(notes.map(note => note.category))];
@@ -213,7 +213,7 @@ const views = {
       <section class="panel">
         <h2>University Engineering Program</h2>
         <p class="meta">University of Toronto</p>
-        ${uoftPrograms.map(program => `<article class="resume-entry"><h3><a href="#projects/${program.slug}">${program.title}</a></h3><p class="meta">${program.month}</p><p>${program.summary}</p></article>`).join('')}
+        ${uoftPrograms.map(program => `<article class="resume-entry"><h3><a href="#projects/${program.slug}">${program.title}</a></h3><p class="meta">${program.month}</p><p>${program.summary}</p><ul>${program.contributions.map(item => `<li>${item}</li>`).join('')}</ul></article>`).join('')}
       </section>
       <section class="panel">
         <h2>Leadership and Activities</h2>
