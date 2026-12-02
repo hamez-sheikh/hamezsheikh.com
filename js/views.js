@@ -31,8 +31,7 @@ const views = {
         <div class="interest" id="interest"><span class="meta">On my workbench</span><div><button id="interest-button" type="button" aria-label="Next workbench topic"><span>Robotics</span> <span aria-hidden="true">↻</span></button><button id="interest-pause" type="button" aria-pressed="false" aria-label="Pause topic rotation">Ⅱ</button></div></div>
       </div>
       <div class="sky-panel">
-        <div class="sky" aria-hidden="true"><div class="sky-grid"></div><div class="orbit orbit-back"></div><div class="orbit orbit-front"></div><div class="celestial"></div><div class="stars"><i>✦</i><i>+</i><i>✧</i><i>·</i></div><div class="horizon far"></div><div class="horizon near"></div><div class="sky-cross">+</div></div>
-        <figure class="portrait-card"><img src="assets/hamez-portrait.jpg" alt="Hamez Sheikh presenting at the McMaster Re-Engineering Competition finals" width="480" height="600" decoding="async"></figure>
+        <figure class="hero-photo"><img src="assets/hamez-portrait.jpg" alt="Hamez Sheikh presenting at the McMaster Re-Engineering Competition finals" width="620" height="775" decoding="async"></figure>
         <div class="sky-caption"><span id="sky-label"></span><time id="local-clock"></time></div>
       </div>
     </section>
