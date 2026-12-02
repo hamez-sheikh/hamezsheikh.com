@@ -26,6 +26,7 @@ const views = {
         <p class="meta"><span class="signal"></span> Engineering I · McMaster University</p>
         <h1 tabindex="-1">Hi, I’m Hamez<span class="punct">.</span><br><em>I build things<br class="wide-only"> that move.</em></h1>
         <p class="lead">I’m an Engineering I student at McMaster University, most interested in robotics and embedded systems, where sensors, code and motors have to work together. I’ve built Arduino robots in C++ with infrared and ultrasonic sensors, a simulated rover in Python and ROS 2, and I prototype with CAD and 3D printing. My 2-person team also won the McMaster Re-Engineering competition finals with a lunar rescue litter concept.</p>
+        <p class="lead">I’m working toward a career in mechatronics, designing the embedded systems that connect sensors, software and motors, with the goal of becoming a robotics engineer who builds autonomous machines that sense, decide and move safely in the real world.</p>
         <div class="actions">${cta('#projects', 'Explore my projects', true)}${cta('#resume', 'Resume')}${cta('#contact', 'Contact')}</div>
         <div class="interest" id="interest"><span class="meta">On my workbench</span><div><button id="interest-button" type="button" aria-label="Next workbench topic"><span>Robotics</span> <span aria-hidden="true">↻</span></button><button id="interest-pause" type="button" aria-pressed="false" aria-label="Pause topic rotation">Ⅱ</button></div></div>
       </div>
