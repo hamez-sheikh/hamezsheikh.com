@@ -116,6 +116,14 @@ main { min-height: 63vh; }
 .horizon.near { inset: 60% 0 0; background: var(--near); clip-path: polygon(0 16%, 10% 20%, 29% 50%, 43% 42%, 61% 74%, 75% 49%, 90% 59%, 100% 33%, 100% 100%, 0 100%); }
 .sky-cross { position: absolute; bottom: 5%; right: 5%; color: #fff; font: 1.4rem var(--mono); }
 .sky-caption { display: flex; justify-content: space-between; padding: .4rem .45rem .1rem; }
+.sky-panel { position: relative; }
+.portrait-card { position: absolute; left: 22px; bottom: 46px; width: 38%; margin: 0; padding: 6px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 12px 30px rgba(0, 0, 0, .3); transform: rotate(-2deg); }
+.portrait-card img, .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
+.portrait img { max-width: 360px; }
+@media (max-width: 480px) {
+  .portrait-card { width: 34%; left: 14px; bottom: 40px; }
+  .carousel .carousel-controls label { width: 29px; }
+}
 @keyframes orbital { to { transform: rotate(-22deg); } }
 @keyframes drift { to { transform: translate(-6%, 8%); } }
 @keyframes twinkle { from { opacity: .4; } to { opacity: 1; } }
