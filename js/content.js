@@ -91,10 +91,61 @@ const portfolio = {
     }
   ],
   notes: [
-    { slug: 'when-range-data-goes-stale', date: '2026-07-10', category: 'Software', title: 'When range data goes stale', project: 1,
-      paragraphs: ['In my ROS 2 rover, the distance reading drives the steering decision. I also check the age of the reading, so if updates stop the controller commands the rover to stop.', 'I kept the decision logic in Python apart from the ROS 2 nodes. That lets me test the logic with pytest and inspect how it behaves in the browser simulation.'] },
-    { slug: 'sorting-by-color', date: '2026-03-15', category: 'Hardware', title: 'Sorting by color on an Arduino', project: 2,
-      paragraphs: ['The conveyor starts the sorting decision when the infrared sensor detects an object. Then the color sensor takes a reading, and the servo gate directs the object to a bin.', 'I included the flowchart with the project. It shows how detection, color classification and routing fit together.'] }
+    { slug: 'when-range-data-goes-stale', date: '2026-07-10', category: 'Software', title: 'When the rover’s sensor goes quiet', project: 1,
+      mood: 'Watchdog on',
+      tools: ['Python', 'ROS 2 Jazzy', 'colcon', 'pytest'],
+      lesson: 'A controller needs its own clock so it can stop when the sensor goes quiet.',
+      paragraphs: [
+        'I built a simulated rover to teach myself ROS 2 and Python. I wanted to take the loop I knew from Arduino projects, sense, decide, act, and split it into separate ROS 2 nodes.',
+        'Steering around an obstacle was only half the job. If the sensor went quiet and the controller waited for another message, the rover could keep following its last command. Even a perfectly good distance reading has a shelf life.',
+        'I put the controller on its own timer and made it send zero velocity when the latest reading got too old. To check it, I stopped just the sensor node and watched the rover freeze in place.',
+        'I kept the decision logic in pure Python so I could test the timeout with pytest without launching ROS. Now I think of the age of a reading as part of the reading itself.'
+      ]
+    },
+    { slug: 'sorting-by-color', date: '2026-03-15', category: 'Hardware', title: 'Sorting by color, one item at a time', project: 2,
+      mood: 'Dialing it in',
+      tools: ['Arduino Uno', 'Flying Fish IR sensor', 'TCS3200', 'L298N', 'DC motor', 'Servo motor'],
+      lesson: 'A good color reading needs the object, the sensor and the gate to meet at the right time.',
+      paragraphs: [
+        'I built a little conveyor that sends objects into bins by color. A DC motor keeps the belt moving while an infrared sensor tells the Arduino an item has arrived.',
+        'I tried several sensors before settling on the Flying Fish for object detection. Getting the belt aligned and telling similar colors apart took calibration, and the gate needed its own angles for sorting.',
+        'I gave each object a brief moment to line up with the color sensor after detection. The Arduino classifies the color, then the servo holds the gate in position until the object clears the sensor. The gate then returns to its starting position for the next item.',
+        'I drew a flowchart to show how detection, classification and routing fit together. If I revisit the build, I’d try better shielding around the sensors and finer color calibration.'
+      ]
+    },
+    { slug: 'ten-centimetres-to-turn', date: '2026-03-15', category: 'Hardware', title: 'Ten centimetres to turn', project: 3,
+      mood: 'Echo check',
+      tools: ['Arduino Uno', 'HC-SR04', 'Servo.h', 'Continuous-rotation servos'],
+      lesson: 'A distance threshold is easiest to understand when I can trace it all the way to the wheels.',
+      paragraphs: [
+        'I wanted a small Arduino car to steer around obstacles on its own. I gave it an HC-SR04 up front and two continuous-rotation servos to move the wheels.',
+        'The useful part of the echo is how long it takes to come back. My sketch sends a short trigger pulse, measures the echo and converts the round-trip time to centimetres.',
+        'I made ten centimetres the dividing line. When the reading drops below it, the sketch changes one servo command while keeping the other the same, giving the car a way to turn away.',
+        'I’d try mounting the sensor so it can swivel and scan a wider area. That would give the car a little more to go on than the distance straight ahead.'
+      ]
+    },
+    { slug: 'keeping-to-the-line', date: '2025-07-01', category: 'Hardware', title: 'Keeping to the line', project: 4,
+      mood: 'Tuning the turns',
+      tools: ['Arduino Uno', 'C++', 'Infrared sensors', 'Motor shield', 'DC motors'],
+      lesson: 'Following a line comes down to how well the wheels respond to each small drift.',
+      paragraphs: [
+        'At the University of Toronto’s CREATE Engineering Summer Program, my team built a robot that could follow a marked track. The infrared sensors underneath it could tell the dark line from the lighter surface around it.',
+        'The contrast gave me something to work with, but the wheels still had to answer for it. I wrote the C++ logic that translated those readings into speed adjustments for four DC motors.',
+        'I led our four-person team as we integrated the sensors and motor shield with our custom chassis and troubleshot electrical and mechanical issues. We tuned the PID-style feedback for speed and alignment, and got a 38-second course run.',
+        'I’d like to spend another pass on sharp corners. They’re a good place to try smoother steering and see how it changes the way the robot follows the track.'
+      ]
+    },
+    { slug: 'mooncake-on-two-wheels', date: '2026-11-01', dateLabel: 'November 2026', category: 'Design', title: 'Mooncake on two wheels', project: 0,
+      mood: 'Finals mode',
+      tools: ['Airless wheels', 'Nickel-titanium spokes', 'Spring-applied hub brakes', 'Hip harness'],
+      lesson: 'On the Moon, I still have to design for the load’s inertia, even when its weight is lower.',
+      paragraphs: [
+        'My teammate Aarav and I designed a lunar rescue litter for one crewmate to tow without a rover. We started with an Earth rescue setup that uses a single pneumatic wheel and depends on help with side-to-side balance.',
+        'A fully suited astronaut needs room for a life-support backpack, and a single rescuer has to manage the load on slopes. We proposed two airless wheels on a wide track, a low bed with backpack clearance and spring-applied brakes to hold it still.',
+        'I presented Mooncake to the competition lead on the first day of finals and to industry professionals on the second. We competed as Bad Boys and won the McMaster Re-Engineering finals.',
+        'Lower lunar gravity helps with weight, but the load still has the same mass and inertia. I’d want to test how the low bed and wide track handle tipping before counting on that geometry in a rescue.'
+      ]
+    }
   ]
 };
 

@@ -16,6 +16,7 @@ const crumb = (href, label) => `<a class="back" href="${href}">← ${label}</a>`
 const image = ([src, alt], lazy = true) => `<img src="${src}" alt="${alt}" ${lazy ? 'loading="lazy"' : ''} decoding="async">`;
 const gallery = images => `<div class="gallery" aria-label="Image gallery">${images.map((item, i) => `<figure><button class="gallery-thumb" type="button" data-src="${item[0]}" data-caption="${item[1]}" aria-label="Enlarge image ${i + 1}: ${item[1]}">${image(item)}</button><figcaption>${item[1]}</figcaption></figure>`).join('')}</div>`;
 const itemImage = (project, useCover = true) => `<div class="project-art ${useCover && project.cover ? 'photo' : project.slug === 'mooncake' ? 'diagram' : ''}">${useCover && project.cover ? image(project.cover) : project.images?.length ? image(project.images[0]) : `<!-- PLACEHOLDER: project photo --><span role="img" aria-label="${project.title}">${project.title.split(/\s+/).map(word => word[0]).join('')}</span>`}</div>`;
+const noteDate = note => note.dateLabel || time(note.date);
 const projectMeta = project => `${project.label}${project.date ? ' · ' + project.date.slice(0, 4) : ''}`;
 const sequence = (records, current, href) => `<div class="sequence">${records[current - 1] ? cta(href(records[current - 1]), '← ' + records[current - 1].title) : '<span>Start of sequence</span>'}${records[current + 1] ? cta(href(records[current + 1]), records[current + 1].title) : '<span>End of sequence</span>'}</div>`;
 
@@ -39,13 +40,13 @@ const views = {
       <header class="section-head"><h2 id="work-heading">From the workbench</h2><a href="#projects">View work index ${arrow}</a></header>
       <div class="home-grid">
         <div class="carousel" aria-label="Featured work"><div id="feature-slide"></div><div class="carousel-controls"><fieldset><legend class="sr">Select featured project</legend>${projects.map((p, i) => `<label title="${p.title}"><input type="radio" name="feature" value="${i}" aria-label="${p.title}" ${i === 0 ? 'checked' : ''}><span aria-hidden="true"></span></label>`).join('')}</fieldset><button id="feature-pause" type="button" aria-label="Pause featured rotation" aria-pressed="false">Ⅱ</button><span id="feature-position" class="meta"></span></div></div>
-        <div class="snapshot"><h3>At a glance</h3><a href="#projects/mooncake"><small>McMaster Re-Engineering finals</small><strong>Winners with Mooncake ${arrow}</strong></a><a href="#resume"><small>McMaster University</small><strong>Engineering I ${arrow}</strong></a><a href="#projects"><small>Arduino, C++ and ROS 2</small><strong>Robotics and prototyping ${arrow}</strong></a><div class="social-shortcuts">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div>
+        <div class="snapshot"><h3>At a glance</h3><a href="#projects/mooncake"><small>McMaster Re-Engineering finals</small><strong>Winners with Mooncake ${arrow}</strong></a><a href="#experience"><small>McMaster University</small><strong>Engineering I ${arrow}</strong></a><a href="#logbook"><small>Notes and images</small><strong>Robotics and prototyping ${arrow}</strong></a><div class="social-shortcuts">${external(github, 'GitHub')}${external(linkedin, 'LinkedIn')}</div></div>
       </div>
     </section>
     <div class="metrics" aria-label="Project and competition highlights">
       ${[[1,'st','at the McMaster finals','#projects/mooncake'],[4,'','original public repositories','#projects'],[2,'','days of finals presentations','#projects/mooncake:presentations']].map(([value, suffix, label, href]) => `<a href="${href}"><span class="sr">${value}${suffix}</span><strong aria-hidden="true" data-count="${value}" data-suffix="${suffix}">${value}${suffix}</strong><span>${label} ${arrow}</span></a>`).join('')}
     </div>
-    ${portfolio.workbenchNote ? `<aside class="workbench-note"><p class="meta">Workbench note · ${time(portfolio.release)}</p><p>${portfolio.workbenchNote}</p><a href="#projects/ros2-rover-controller">See the rover project ${arrow}</a></aside>` : ''}
+    ${portfolio.workbenchNote ? `<aside class="workbench-note"><p class="meta">Workbench note · ${time(portfolio.release)}</p><p>${portfolio.workbenchNote}</p><a href="#logbook/notes/when-range-data-goes-stale">Read the rover note ${arrow}</a></aside>` : ''}
     <section id="contact-block" class="contact-section" aria-labelledby="contact-title">
       <p class="meta">Contact</p>
       <h2 id="contact-title">Say <em>hello.</em></h2>
@@ -73,27 +74,27 @@ const views = {
     </section>`;
   },
   about() {
-    return `${heading('About', 'Hi, I’m Hamez.', 'I’ve been studying Engineering I (B.Eng.) at McMaster University since September 2026. I build robots and prototypes that use sensor readings to decide what to do next.')}
+    return `${heading('About', 'Hi, I’m Hamez.', 'I’m in Engineering I at McMaster University, where I started in September 2026. Give me a sensor, some code and something that moves, and I’ll see what I can make them do together.')}
     <div class="split">
-      <section class="panel"><h2>From sensors to motion</h2><p>I’ve worked with infrared and ultrasonic sensors, Arduino and C++, and servo and motor control. For my simulated rover, I use Python and ROS 2 with colcon and pytest, plus HTML, JavaScript and Canvas for the browser view.</p><p>I like sharing the diagrams and project captures alongside the finished work.</p>${cta('#logbook', 'Open the logbook')}<details><summary>A small note from the workbench</summary><p>The <a href="${projectRoute(projects[2])}">conveyor flowchart</a> is a good place to see how the sensor readings become a physical action.</p></details></section>
+      <section class="panel"><h2>From sensors to motion</h2><p>I like building robots that have something to figure out. On my Arduino car, that’s when to turn away from an obstacle. In my Python and ROS 2 rover simulation, it’s also when to stop because the sensor has gone quiet. I use CAD and 3D printing for hands-on prototypes.</p><h3>How I work</h3><ul><li>I start with what the sensor can tell me, whether it’s an echo, a line or a color.</li><li>I keep the rover’s decision logic in plain Python so I can test it on its own.</li><li>I share flowcharts and demo videos so you can follow the decisions and see the hardware move.</li></ul>${cta('#logbook', 'Open the logbook')}<details><summary>A small note from the workbench</summary><p>The <a href="${projectRoute(projects[2])}">conveyor flowchart</a> is a good place to see how the sensor readings become a physical action.</p></details></section>
       <figure class="portrait"><img src="assets/hamez-portrait.jpg" alt="Hamez Sheikh presenting at the McMaster Re-Engineering Competition finals" width="480" height="600" decoding="async"></figure>
     </div>
     <a class="award panel" href="#projects/mooncake"><span class="award-number">1st</span><span><strong>McMaster Re-Engineering finals</strong><small>My teammate Aarav and I won the finals and a prize with our lunar rescue litter concept.</small></span>${arrow}</a>`;
   },
   experience() {
-    return `${heading('Experience', 'Learning by building.', 'My engineering studies, team builds and competition work.')}
+    return `${heading('Experience', 'Learning by building.', 'I’ve wired and tested robots with classmates, written code to steer them and presented a rescue litter designed for the Moon. I bring that hands-on work with me into Engineering I.')}
     <div class="split"><div class="timeline">
-      <h2>Education</h2><a href="#about"><span class="meta">McMaster University · September 2026 to present</span><strong>B.Eng. Engineering I</strong><span>I’m building a foundation in engineering alongside my robotics projects.</span></a>
+      <h2>Education</h2><a href="#about"><span class="meta">McMaster University · September 2026 to present</span><strong>B.Eng. Engineering I</strong><span>I’m using Engineering I to build on what I’ve learned from robotics and hands-on prototypes.</span></a>
       <p><strong>Milton District High School</strong><br><span class="meta">September 2022 to June 2026</span></p>
-      <h2>Teams & competition</h2><a href="#projects/mooncake"><span class="meta">McMaster Re-Engineering finals</span><strong>Bad Boys · Winners</strong><span>I presented Mooncake on both days of the finals and our team won the competition and a prize.</span></a>
+      <h2>Teams & competition</h2><a href="#projects/mooncake"><span class="meta">McMaster Re-Engineering finals</span><strong>Bad Boys · Winners</strong><span>I presented Mooncake on both days of the finals and our team won the competition and a prize.</span></a><p>Presenting Mooncake gave me practice explaining how the wheels, brakes and cost fit into the same rescue plan.</p>
       <h2>Milton District High School activities</h2>
-      <ul><li>Robotics Club</li><li>Programming Club</li><li>DECA · Top 10 overall at Ontario Regionals and Top 15 in role-play at Ontario Provincials</li></ul>
+      <ul><li>Robotics Club</li><li>Programming Club</li><li>DECA · Top 10 overall at Ontario Regionals and Top 15 in role-play at Ontario Provincials</li></ul><p>I got practice tracking down faults with a team and explaining my reasoning under time pressure.</p>
       <h2>Volunteer experience</h2>
-      <p><strong>Volunteer Tutor</strong><br>PL Robertson Elementary School · November 2025 to April 2026<br>I tutored a Grade 5 student weekly in math and English.</p>
+      <p><strong>Volunteer Tutor</strong><br>PL Robertson Elementary School · November 2025 to April 2026<br>I tutored a Grade 5 student weekly in math and English.</p><p>Tutoring gave me practice breaking down a concept into steps someone else could work through on their own.</p>
       <h2>University Engineering Program</h2>
-      <p class="meta">University of Toronto</p>
+      <p class="meta">University of Toronto</p><p>I got to work with feedback in different forms, from steering a robot back onto a line to refining how a player interacts with a virtual world.</p>
       ${uoftPrograms.map(program => `<article><h3><a href="#projects/${program.slug}">${program.title}</a></h3><p class="meta">${program.month}</p><p>${program.summary}</p><ul>${program.contributions.map(item => `<li>${item}</li>`).join('')}</ul></article>`).join('')}
-    </div><aside class="panel toolkit"><h2>My toolkit</h2><h3>Software</h3>${tagList(['Python', 'ROS 2', 'rclpy', 'colcon', 'pytest', 'C++', 'HTML', 'JavaScript', 'Canvas'])}<h3>Hardware</h3>${tagList(['Arduino', 'IR and ultrasonic sensors', 'Servos', 'DC motors', 'Prototyping'])}<h3>Challenge framework</h3><p>I forked AntWorld, which uses C++20, CMake and CTest.</p><a href="#projects:fork">See the fork in my index ${arrow}</a></aside></div>`;
+    </div><aside class="panel toolkit"><h2>My toolkit</h2><p>I reach for Python to test rover logic on its own and Arduino and C++ to put a sensor and a motor on the same bench.</p><h3>Software</h3>${tagList(['Python', 'ROS 2', 'rclpy', 'colcon', 'pytest', 'C++', 'HTML', 'JavaScript', 'Canvas'])}<h3>Hardware</h3>${tagList(['Arduino', 'IR and ultrasonic sensors', 'Servos', 'DC motors', 'Prototyping'])}<h3>Challenge framework</h3><p>I forked AntWorld, which uses C++20, CMake and CTest.</p><a href="#projects:fork">See the fork in my index ${arrow}</a></aside></div>`;
   },
   projects(filter) {
     const usedCategories = new Set(projects.flatMap(project => project.categories));
@@ -113,37 +114,47 @@ const views = {
     const repo = github + '/' + project.slug;
     return `${crumb('#projects', 'Projects')}${heading(projectMeta(project), project.title, project.summary)}
     <div class="split case-grid"><div>${itemImage(project)}</div><section class="panel"><h2>How it works</h2><p>${project.detail}</p><p class="meta">Repository opened ${time(project.date)}</p>${tagList(project.tags)}<div class="actions">${external(repo, 'View repository')}${external(project.video || repo + '/blob/main/' + project.videoFile, 'Watch demo video')}</div></section></div>
-    <section><header class="section-head"><h2>Build gallery</h2></header>${gallery(project.images)}</section>`;
+    <section><header class="section-head"><h2>Build gallery</h2><a href="#logbook/albums/${project.slug.toLowerCase()}">Open album ${arrow}</a></header>${gallery(project.images)}</section>`;
   },
   mooncake(fromProjects) {
     return `${fromProjects ? crumb('#projects', 'Projects') : ''}${heading('Re-Engineering · McMaster finals', 'Mooncake.', 'In November 2026, our 2-person team, Aarav Singla and I, redesigned a rescue litter wheel for lunar medical evacuation. We competed as Bad Boys, won the McMaster Re-Engineering competition finals and took home a prize.')}
     <div class="split case-grid"><div>${itemImage(projects[0], false)}<p class="caption">Concept sketch by Bad Boys · Hamez Sheikh and Aarav Singla</p></div>
-    <section class="panel" id="presentations"><p class="meta">Competition result</p><h2>Winners</h2><p><strong>Day 1.</strong> I presented our concept to the Re-Engineering competition lead.</p><p><strong>Day 2.</strong> I presented it to industry professionals.</p></section></div>
+    <section class="panel" id="presentations"><p class="meta">Competition result</p><h2>Winners</h2><p><strong>Day 1.</strong> I presented our concept to the Re-Engineering competition lead.</p><p><strong>Day 2.</strong> I presented it to industry professionals.</p><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></section></div>
     <div class="split case-reading"><section><h2>One rescuer, no rover</h2><p>We designed around a fully suited astronaut of up to 343 kg, a route of about 2 km and slopes up to 20°. We started with Cascade Rescue’s 7 kg Terra Tamer, a single pneumatic wheel with a disc brake, and a Ferno Model 71 basket stretcher rated for 272 kg.</p><p>The Earth setup depends on help with side-to-side balance. We also had to account for an astronaut’s life-support backpack, abrasive dust, vacuum, extreme temperatures and reduced traction.</p></section>
     <section><h2>Five design changes</h2><ol><li>Two 660 mm airless wheels on an 850 mm track, with titanium tread and proposed superelastic nickel-titanium spokes inspired by NASA.</li><li>A low aluminum bed with titanium rails, restraints and backpack clearance.</li><li>Spring-applied hub brakes to hold the litter stationary.</li><li>A forward tow frame, hip harness and glove-accessible controls.</li><li>Protected hubs and bearings to reduce dust ingress.</li></ol></section></div>
-    <section><header class="section-head"><h2>Design sketches</h2></header>${gallery(projects[0].images)}</section>
+    <section><header class="section-head"><h2>Design sketches</h2><a href="#logbook/albums/mooncake">Open album ${arrow}</a></header>${gallery(projects[0].images)}</section>
     <div class="split case-reading"><section><h2>Mass and cost estimates</h2><p>We estimated 28 kg for the litter, including 4 kg of contingency, and about 371 kg loaded. At lunar gravity (1.62 m/s²), that’s about 601 N versus 3,640 N on Earth. The mass and inertia stay the same.</p>
     <table><caption>Preliminary costs in US dollars</caption><thead><tr><th scope="col">Item</th><th scope="col">Estimate</th></tr></thead><tbody>
     <tr><th scope="row">Terra Tamer + Ferno basket</th><td>$2,485 + $1,579 = $4,064</td></tr><tr><th scope="row">Custom wheels</th><td>$3,000 to $6,000</td></tr><tr><th scope="row">Bed and frame</th><td>$1,500 to $3,000</td></tr><tr><th scope="row">Brakes and hubs</th><td>$700 to $1,400</td></tr><tr><th scope="row">Harness, restraints and fittings</th><td>$400 to $800</td></tr><tr><th scope="row">Fabrication and assembly</th><td>$2,500 to $5,000</td></tr><tr><th scope="row">Mooncake subtotal</th><td>$8,100 to $16,200</td></tr></tbody></table>
     <p class="caption">Mooncake comes to roughly two to four times the Earth baseline. The report rounds the low estimate to $8,000. Both estimates exclude qualification, testing and operations. Custom wheels are the largest cost and a major technical uncertainty.</p></section>
     <section><h2>What we’d test next</h2><p>The wide, low bed aims to reduce tipping and patient movement. The harness and protected hubs aim to reduce fatigue and failures. Our concept adds bulk, cost and weight. A lone rescuer may struggle uphill and the holding brake leaves controlled descent unresolved.</p><p>We’d weigh the design, explore a folding frame, test spoke loading, fatigue and temperature behavior, and check brakes and hubs in dust, cold and vacuum. We’d also check suited loading, restraints and glove fit, and measure traction and stopping on simulated regolith and slopes. NEEMO 23 was an external rehearsal we used as precedent. Our estimates and the full slope and distance envelope still need validation.</p>
     </section></div>
-    <section><header class="section-head"><h2>At the finals</h2></header>${gallery(projects[0].photos)}</section>`;
+    <section><header class="section-head"><h2>At the finals</h2><a href="#logbook/trips/mooncake-finals">Finals archive ${arrow}</a></header>${gallery(projects[0].photos)}</section>`;
   },
   logbook(filter) {
     const categories = ['All', ...new Set(notes.map(note => note.category))];
     const current = categories.find(label => filterKey(label) === filter) || 'All';
     const visible = notes.filter(note => current === 'All' || note.category === current);
-    return `${heading('Logbook', 'Field notes & images.', 'A few details from my builds, plus the project captures and drawings that go with them.')}
+    return `${heading('Logbook', 'Field notes & images.', 'I keep notes on things like getting a conveyor’s timing right and giving a rover a reason to stop. I’ve put the photos and drawings here too.')}
     <section><h2>Field notes</h2>${filters('logbook', categories, current, visible.length, 'note')}
-    <div class="note-index">${visible.map(note => `<a href="${noteRoute(note)}"><span class="meta">${time(note.date)} · ${note.category} · ${readTime(note)} min read</span><strong>${note.title} ${arrow}</strong></a>`).join('') || '<p>No notes match this filter.</p>'}</div></section>
+    <div class="note-index">${visible.map(note => {
+      const firstParagraph = note.paragraphs[0] || '';
+      const teaser = firstParagraph.match(/^.*?[.!](?=\s|$)/)?.[0] || firstParagraph;
+      return `<a href="${noteRoute(note)}"><span class="note-meta"><span class="meta">${noteDate(note)} · ${note.category} · ${readTime(note)} min read</span>${note.mood ? `<span class="note-mood">${note.mood}</span>` : ''}</span><strong>${note.title} ${arrow}</strong>${teaser ? `<span class="note-teaser">${teaser}</span>` : ''}</a>`;
+    }).join('') || '<p>No notes match this filter.</p>'}</div></section>
     <section><header class="section-head"><h2>Photography & drawings</h2></header><div class="project-grid">${projects.map(project => `<a class="album-card project-card" href="${albumRoute(project)}">${itemImage(project)}<span class="card-body"><span class="meta">${project.date ? time(project.date) + ' · ' : ''}${project.images.length} images</span><strong>${project.title} ${arrow}</strong></span></a>`).join('')}
     <a class="album-card project-card finals-card" href="#logbook/trips/mooncake-finals"><span class="trip-art" aria-hidden="true">✳</span><span class="card-body"><span class="meta">McMaster University · 2 days</span><strong>Re-Engineering finals ${arrow}</strong></span></a></div></section>`;
   },
   note(note, index) {
     const project = projects[note.project];
-    return `${crumb('#logbook', 'Logbook')}${heading('Field note · ' + note.category, note.title, `${time(note.date)} · ${readTime(note)} min read`)}
-    <article class="prose"><h2>From the build</h2>${note.paragraphs.map(p => `<p>${p}</p>`).join('')}<a href="${projectRoute(project)}">Read the case study ${arrow}</a></article>${sequence(notes, index, noteRoute)}`;
+    return `${crumb('#logbook', 'Logbook')}${heading('Field note · ' + note.category, note.title)}
+    <article class="prose">
+      <header class="note-meta note-strip"><span class="meta">${noteDate(note)} · ${readTime(note)} min read</span>${note.mood ? `<span class="note-mood">${note.mood}</span>` : ''}</header>
+      <div class="note-copy">${note.paragraphs.map(paragraph => `<p>${paragraph}</p>`).join('')}</div>
+      ${note.tools?.length ? `<section><h2>On the bench</h2>${tagList(note.tools)}</section>` : ''}
+      ${note.lesson ? `<aside class="note-lesson"><h2>Lesson</h2><p>${note.lesson}</p></aside>` : ''}
+      <a href="${projectRoute(project)}">Read the case study ${arrow}</a>
+    </article>${sequence(notes, index, noteRoute)}`;
   },
   album(project, index) {
     return `${crumb('#logbook', 'Logbook')}${heading('Album · ' + project.images.length + ' images', project.title, project.date ? time(project.date) : 'Concept drawings by Bad Boys')}
@@ -213,7 +224,7 @@ const views = {
       <section class="panel">
         <h2>University Engineering Program</h2>
         <p class="meta">University of Toronto</p>
-        ${uoftPrograms.map(program => `<article class="resume-entry"><h3><a href="#projects/${program.slug}">${program.title}</a></h3><p class="meta">${program.month}</p><p>${program.summary}</p><ul>${program.contributions.map(item => `<li>${item}</li>`).join('')}</ul></article>`).join('')}
+        ${uoftPrograms.map(program => `<article class="resume-entry"><h3><a href="#projects/${program.slug}">${program.title}</a></h3><p class="meta">${program.month}</p><p>${program.summary}</p></article>`).join('')}
       </section>
       <section class="panel">
         <h2>Leadership and Activities</h2>

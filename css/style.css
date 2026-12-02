@@ -492,3 +492,34 @@ body { isolation: isolate; }
   body { padding-bottom: 56px; }
 }
 #music-title { font-size: clamp(1.35rem, 2.2vw, 1.7rem); white-space: nowrap; margin: 0; }
+
+.note-index a { gap: .35rem; padding-block: 1rem; }
+.note-index a + a { border-top: 1px solid var(--line); }
+.note-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; }
+.note-meta .meta { margin: 0; }
+.note-mood {
+  padding: .18rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font: .76rem/1.4 var(--mono);
+}
+.note-teaser { color: var(--muted); }
+.note-strip { padding-bottom: .8rem; margin-bottom: 1.15rem; border-bottom: 1px solid var(--line); }
+.note-copy > p:first-child::first-letter {
+  float: left;
+  margin: .05em .1em 0 0;
+  color: var(--accent);
+  font: italic 3.25rem/.85 Georgia, serif;
+}
+.note-lesson {
+  padding: .85rem 1rem;
+  margin: 1.1rem 0;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  color: var(--ink);
+}
+.note-lesson h2 { font-size: 1rem; }
+.note-lesson p { margin-bottom: 0; }

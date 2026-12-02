@@ -62,8 +62,6 @@
     const result = (html, active, type = 'detail') => ({ html, active, type, fragment });
     if (section === 'contact' && !kind) return { ...result(views.home(), 'home', 'home'), scrollToContact: true };
     if (section === 're-engineering' && !kind) return result(views.mooncake(true), 'projects');
-    if (!kind && (section === 'about' || section === 'logbook')) return result(views.home(), 'home', 'home');
-    if (!kind && section === 'experience') return result(views.resume(), 'resume', 'resume');
     if (!kind && pageNames.has(section)) {
       const renderer = views[section];
       return result(renderer(filter), section, section);
