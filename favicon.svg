@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M32 8v48M8 32h48M15 15l34 34m0-34L15 49"
-        fill="none" stroke="#254bab" stroke-width="7" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#254bab"/>
+  <text x="32" y="42" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">HS</text>
 </svg>

@@ -52,7 +52,6 @@ a:hover .arrow, a:focus-visible .arrow, button:hover .arrow, button:focus-visibl
 .masthead { position: sticky; z-index: 5; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); }
 .mast-top { min-height: 76px; display: flex; gap: 10px 22px; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); font-weight: 750; text-decoration: none; line-height: 1.12; }
-.brand-mark { color: var(--accent); font-size: 2rem; line-height: 1; }
 .utilities { display: flex; align-items: center; gap: .55rem; }
 .listening { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; background: var(--surface); }
 .disc { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; background: repeating-radial-gradient(circle, #172436 0 3px, #30435d 4px 5px); }
@@ -67,8 +66,6 @@ a:hover .arrow, a:focus-visible .arrow, button:hover .arrow, button:focus-visibl
 .tabs a:focus-visible { outline-offset: -4px; }
 .footer { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .65rem 1.4rem; border-top: 1px solid var(--line); padding: 22px 0 32px; color: var(--muted); font: .77rem/1.45 var(--mono); }
 .footer > div { display: flex; gap: 1rem; }
-.footer-mark { display: inline-block; color: var(--copper); margin-right: .25rem; animation: glint 6s ease-in-out infinite; }
-@keyframes glint { 0%, 80%, 100% { transform: rotate(0); } 90% { transform: rotate(45deg); } }
 main { min-height: 63vh; }
 .route { display: flow-root; padding: clamp(35px, 5vw, 74px) 0 clamp(45px, 7vw, 86px); animation: enter .35s ease-out both; }
 .route > :nth-child(2) { animation: enter .36s .045s ease-out both; }
@@ -223,7 +220,6 @@ thead th { color: var(--accent); }
 .album-card img { transition: transform .22s; }
 .album-card:hover img, .album-card:focus-visible img { transform: scale(1.045); }
 .album-card strong { display: block; margin-top: .2rem; }
-.trip-art { display: grid; place-items: center; aspect-ratio: 1.8; background: var(--tint); color: var(--accent); font-size: 4rem; }
 .album-hero { width: min(100%, 750px); margin-bottom: 1rem; }
 .prose { max-width: 60ch; }
 .sequence { display: flex; gap: .8rem; justify-content: space-between; align-items: center; margin: 1.7rem 0 0; border-top: 1px solid var(--line); padding-top: .8rem; color: var(--muted); }
@@ -281,7 +277,6 @@ dialog::backdrop { background: #070d19bd; backdrop-filter: blur(4px); }
   .wrap { width: calc(100% - 36px); }
   .mast-top { flex-wrap: wrap; padding: .5rem 0 .2rem; min-height: 0; gap: .32rem; }
   .brand { width: 100%; min-height: 39px; }
-  .brand-mark { font-size: 1.6rem; }
   .utilities { width: 100%; justify-content: space-between; }
   .theme button { padding-inline: .46rem; }
   .tabs { width: calc(100% - 18px); margin-right: 0; }
