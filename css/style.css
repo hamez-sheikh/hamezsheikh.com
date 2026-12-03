@@ -523,3 +523,77 @@ body { isolation: isolate; }
 }
 .note-lesson h2 { font-size: 1rem; }
 .note-lesson p { margin-bottom: 0; }
+
+.copy-email, #contact-fallback .copy-email {
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.copy-email:hover, .copy-email:focus-visible,
+#contact-fallback .copy-email:hover, #contact-fallback .copy-email:focus-visible {
+  background: transparent;
+  color: var(--accent);
+  transform: none;
+}
+.copy-email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.copy-hint {
+  margin-inline-start: .35em;
+  color: var(--muted);
+  font-size: .8em;
+}
+.field-error {
+  margin: .4rem 0 0;
+  color: #a43a23;
+  font-size: .875rem;
+}
+:root[data-theme="night"] .field-error { color: #ffad96; }
+.field-error:empty { display: none; }
+.hp {
+  position: absolute;
+  inset-inline-start: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.toast {
+  position: fixed;
+  z-index: 10;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  animation: toast-in .2s ease-out;
+}
+@keyframes toast-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .toast { animation: none; }
+}
+#contact-fallback {
+  margin: 0;
+  color: var(--ink);
+  text-decoration: underline;
+}
+#contact-form button[disabled] {
+  opacity: .6;
+  cursor: progress;
+  background: var(--ink);
+  transform: none;
+}
+#contact-form :is(input, textarea):focus-visible, #contact-status:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

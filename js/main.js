@@ -704,31 +704,130 @@
   motion.addEventListener('change', syncBars);
   showPick(0);
 
-  document.addEventListener('submit', event => {
+  // FormSubmit (formsubmit.co) AJAX endpoint. The first submission sends an activation email to this address.
+  // After activation FormSubmit offers a random alias string that can replace the email in this URL to hide it.
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hamezsheikhh@gmail.com';
+
+  document.addEventListener('submit', async event => {
     const form = event.target;
     if (form.id !== 'contact-form') return;
     event.preventDefault();
+    if (form.hasAttribute('aria-busy')) return;
 
-    const fields = ['first', 'last', 'email', 'message'].map(name => form.elements.namedItem(name));
-    const [first, last, email, message] = fields.map(field => field.value.trim());
-    const status = form.querySelector('#contact-status');
-    fields.forEach(field => field.removeAttribute('aria-invalid'));
+    const status = $('#contact-status', form);
+    const fallback = $('#contact-fallback', form);
+    const fields = $$('[required]', form);
+    const values = fields.map(field => field.value.trim());
+    let firstInvalid;
+    status.textContent = '';
+    fallback.hidden = true;
 
-    const invalid = fields.find(field => !field.value.trim() || !field.validity.valid);
-    if (invalid) {
-      invalid.setAttribute('aria-invalid', 'true');
-      status.textContent = invalid.value.trim()
-        ? 'Enter a valid email address.'
-        : 'Fill in ' + invalid.labels[0].textContent.toLowerCase() + '.';
-      invalid.focus();
+    fields.forEach((field, index) => {
+      const error = $('#' + field.id + '-error', form);
+      field.removeAttribute('aria-invalid');
+      error.textContent = '';
+      if (!values[index]) {
+        error.textContent = 'Please add your ' + field.labels[0].textContent.toLowerCase() + '.';
+      } else if (!field.validity.valid) {
+        error.textContent = 'That email doesn’t look right.';
+      }
+      if (error.textContent) {
+        field.setAttribute('aria-invalid', 'true');
+        firstInvalid ??= field;
+      }
+    });
+
+    if (firstInvalid) {
+      status.textContent = 'Please fix the highlighted fields.';
+      firstInvalid.focus();
       return;
     }
 
-    const name = first + ' ' + last;
-    const subject = encodeURIComponent('Website message from ' + name);
-    const body = encodeURIComponent(message + '\n\nFrom: ' + name + ' <' + email + '>');
-    location.href = 'mailto:hamezsheikhh@gmail.com?subject=' + subject + '&body=' + body;
-    status.textContent = 'Thanks! Your email app should open with the message ready to send.';
+    const [first, last, email, message] = values;
+    const honey = form.elements.namedItem('_honey').value;
+    const button = $('button[type="submit"]', form);
+    button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    button.textContent = 'Sending...';
+
+    let timeout;
+    try {
+      if (!honey) {
+        if (navigator.onLine === false) throw new Error('Offline');
+        const controller = new AbortController();
+        timeout = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: first + ' ' + last,
+            email,
+            message,
+            _replyto: email,
+            _subject: 'New message from hamezsheikh.com',
+            _template: 'table',
+            _captcha: 'false',
+            _honey: honey
+          }),
+          signal: controller.signal
+        });
+        const { success } = await response.json();
+        if (!response.ok || (success !== true && success !== 'true')) throw new Error('Submission failed');
+      }
+
+      form.reset();
+      status.textContent = 'Thanks, your message is on its way. I’ll get back to you soon.';
+    } catch {
+      status.textContent = 'That didn’t send. You can email me at hamezsheikhh@gmail.com instead.';
+      fallback.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      button.textContent = 'Send message';
+      button.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+    status.focus();
+  });
+
+  document.addEventListener('click', async event => {
+    const button = event.target.closest('.copy-email');
+    if (!button) return;
+    const address = button.dataset.copy;
+
+    try {
+      await navigator.clipboard.writeText(address);
+    } catch {
+      const input = document.createElement('input');
+      const focused = document.activeElement;
+      input.className = 'hp';
+      input.value = address;
+      input.readOnly = true;
+      input.tabIndex = -1;
+      document.body.append(input);
+      try {
+        input.select();
+        if (!document.execCommand('copy')) return;
+      } catch {
+        return;
+      } finally {
+        input.remove();
+        focused.focus({ preventScroll: true });
+      }
+    }
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.setAttribute('role', 'status');
+    document.body.append(toast);
+    toast.textContent = 'Copied';
+
+    const hint = $('.copy-hint', button) || button;
+    const original = hint === button ? 'Copy email' : 'Copy';
+    hint.textContent = 'Copied';
+    setTimeout(() => {
+      toast.remove();
+      hint.textContent = original;
+    }, 2000);
   });
 
   main.addEventListener('click', event => {
