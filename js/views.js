@@ -54,7 +54,7 @@ const views = {
         <div>
           <p class="contact-intro">I'm open to internships, project collaborations and good conversations about robotics. Pick a channel or send a note.</p>
           <dl class="contact-details">
-            <div><dt>Email</dt><dd><a href="mailto:hamezsheikhh@gmail.com">hamezsheikhh@gmail.com</a></dd></div>
+            <div><dt>Email</dt><dd><button type="button" class="copy-email" data-copy="hamezsheikhh@gmail.com" aria-label="Copy email address hamezsheikhh@gmail.com">hamezsheikhh@gmail.com <span class="copy-hint" aria-hidden="true">Copy</span></button></dd></div>
             <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hamezsheikh/">linkedin.com/in/hamezsheikh</a></dd></div>
             <div><dt>GitHub</dt><dd><a href="https://github.com/hamez-sheikh">github.com/hamez-sheikh</a></dd></div>
             <div><dt>Location</dt><dd>Hamilton, ON</dd></div>
@@ -62,13 +62,15 @@ const views = {
         </div>
         <form id="contact-form" novalidate>
           <div class="contact-names">
-            <div><label for="contact-first">First name</label><input id="contact-first" name="first" autocomplete="given-name" placeholder="Alex" required></div>
-            <div><label for="contact-last">Last name</label><input id="contact-last" name="last" autocomplete="family-name" placeholder="Lee" required></div>
+            <div><label for="contact-first">First name</label><input id="contact-first" name="first" autocomplete="given-name" placeholder="Alex" aria-describedby="contact-first-error" required><p class="field-error" id="contact-first-error"></p></div>
+            <div><label for="contact-last">Last name</label><input id="contact-last" name="last" autocomplete="family-name" placeholder="Lee" aria-describedby="contact-last-error" required><p class="field-error" id="contact-last-error"></p></div>
           </div>
-          <div><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
-          <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Your message" required></textarea></div>
+          <div><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="contact-email-error" required><p class="field-error" id="contact-email-error"></p></div>
+          <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Your message" aria-describedby="contact-message-error" required></textarea><p class="field-error" id="contact-message-error"></p></div>
+          <div class="hp" aria-hidden="true"><label for="contact-honey">Leave empty</label><input id="contact-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
           <button type="submit">Send message</button>
-          <p id="contact-status" role="status"></p>
+          <p id="contact-status" role="status" aria-live="polite" tabindex="-1"></p>
+          <p id="contact-fallback" hidden><button type="button" class="copy-email" data-copy="hamezsheikhh@gmail.com">Copy email</button></p>
         </form>
       </div>
     </section>`;
