@@ -241,6 +241,7 @@ dialog::backdrop { background: #070d19bd; backdrop-filter: blur(4px); }
 .image-stage.zoomed { touch-action: none; }
 #large-image { width: auto; height: auto; max-width: 100%; max-height: min(65vh, 680px); object-fit: contain; }
 .image-footer { display: grid; grid-template-columns: auto 1fr auto; gap: .75rem; align-items: center; text-align: center; margin-top: .7rem; }
+#music-yt { position: fixed; width: 1px; height: 1px; left: -9999px; opacity: 0; pointer-events: none; }
 #mini-player {
   position: fixed;
   z-index: 6;
