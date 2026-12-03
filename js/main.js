@@ -192,7 +192,7 @@
     function synchronize() {
       button.hidden = motion.matches;
       button.setAttribute('aria-pressed', String(paused));
-      button.textContent = paused ? 'â–¶' : 'â…¡';
+      button.textContent = paused ? '\u25B6' : '\u2161';
     }
     function setPaused(value) {
       paused = value;
