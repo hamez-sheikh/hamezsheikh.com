@@ -67,8 +67,8 @@ const views = {
           </div>
           <div><label for="contact-email">Email</label><input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" aria-describedby="contact-email-error" required><p class="field-error" id="contact-email-error"></p></div>
           <div><label for="contact-message">Message</label><textarea id="contact-message" name="message" placeholder="Your message" aria-describedby="contact-message-error" required></textarea><p class="field-error" id="contact-message-error"></p></div>
-          <div class="hp" aria-hidden="true"><label for="contact-honey">Leave empty</label><input id="contact-honey" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
-          <button type="submit">Send with Gmail</button>
+          <div class="hp" aria-hidden="true"><label for="contact-honey">Leave unchecked</label><input id="contact-honey" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
+          <button type="submit">Send message</button>
           <p id="contact-status" role="status" aria-live="polite" tabindex="-1"></p>
           <p id="contact-fallback" hidden><button type="button" class="copy-email" data-copy="hamezsheikhh@gmail.com">Copy email</button></p>
         </form>
