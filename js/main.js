@@ -115,7 +115,7 @@
     const activePage = pageNames.get(next.active);
     document.title = (next.type === 'missing' ? '404' : activePage && next.type !== 'detail' ? activePage : h1.textContent) + ' | Hamez Sheikh';
     const lead = $('.lead', main);
-    $('meta[name=description]').content = lead?.textContent || h1.textContent + ' in Hamez Sheikhâ€™s portfolio.';
+    $('meta[name=description]').content = lead?.textContent || h1.textContent + ' in Hamez Sheikh’s portfolio.';
     $$('.tabs a').forEach(link => {
       if (link.hash === '#' + next.active) {
         link.setAttribute('aria-current', 'page');
@@ -830,9 +830,8 @@
   if (window.requestIdleCallback) requestIdleCallback(warmPlayer, { timeout: 4000 });
   else setTimeout(warmPlayer, 2500);
 
-  // FormSubmit (formsubmit.co) AJAX endpoint. The first submission sends an activation email to this address.
-  // After activation FormSubmit offers a random alias string that can replace the email in this URL to hide it.
-  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/hamezsheikhh@gmail.com';
+  // Contact form: opens Gmail's compose window prefilled from the form (no form service or mailto).
+  const CONTACT_EMAIL = 'hamezsheikhh@gmail.com';
 
   document.addEventListener('submit', async event => {
     const form = event.target;
@@ -855,7 +854,7 @@
       if (!values[index]) {
         error.textContent = 'Please add your ' + field.labels[0].textContent.toLowerCase() + '.';
       } else if (!field.validity.valid) {
-        error.textContent = 'That email doesnâ€™t look right.';
+        error.textContent = 'That email doesn’t look right.';
       }
       if (error.textContent) {
         field.setAttribute('aria-invalid', 'true');
@@ -870,48 +869,38 @@
     }
 
     const [first, last, email, message] = values;
-    const honey = form.elements.namedItem('_honey').value;
-    const button = $('button[type="submit"]', form);
-    button.disabled = true;
-    form.setAttribute('aria-busy', 'true');
-    button.textContent = 'Sending...';
-
-    let timeout;
-    try {
-      if (!honey) {
-        if (navigator.onLine === false) throw new Error('Offline');
-        const controller = new AbortController();
-        timeout = setTimeout(() => controller.abort(), 15000);
-        const response = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            name: first + ' ' + last,
-            email,
-            message,
-            _replyto: email,
-            _subject: 'New message from hamezsheikh.com',
-            _template: 'table',
-            _captcha: 'false',
-            _honey: honey
-          }),
-          signal: controller.signal
-        });
-        const { success } = await response.json();
-        if (!response.ok || (success !== true && success !== 'true')) throw new Error('Submission failed');
-      }
-
+    if (form.elements.namedItem('_honey').value) {
       form.reset();
-      status.textContent = 'Thanks, your message is on its way. Iâ€™ll get back to you soon.';
-    } catch {
-      status.textContent = 'That didnâ€™t send. You can email me at hamezsheikhh@gmail.com instead.';
-      fallback.hidden = false;
-    } finally {
-      clearTimeout(timeout);
-      button.textContent = 'Send message';
-      button.disabled = false;
-      form.removeAttribute('aria-busy');
+      status.textContent = 'Thanks, Gmail is open with your message.';
+      status.focus();
+      return;
     }
+    // Open a Gmail compose window, already filled in, so the visitor sends it from their own Gmail.
+    const composeUrl = 'https://mail.google.com/mail/?' + new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: CONTACT_EMAIL,
+      su: 'Hello from ' + first + ' ' + last + ' (hamezsheikh.com)',
+      body: message + '\n\n' + first + ' ' + last + '\n' + email
+    });
+    const gmail = window.open(composeUrl, '_blank');
+    let link = $('.gmail-link', fallback);
+    if (!link) {
+      link = document.createElement('a');
+      link.className = 'gmail-link';
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Open Gmail';
+      fallback.prepend(link, ' ');
+    }
+    link.href = composeUrl;
+    if (gmail) {
+      gmail.opener = null;
+      status.textContent = 'Gmail opened in a new tab with your message ready. Press Send there and it’s on its way.';
+    } else {
+      status.textContent = 'Your browser blocked the new tab. Use Open Gmail below, or copy my email.';
+    }
+    fallback.hidden = false;
     status.focus();
   });
 
