@@ -506,7 +506,7 @@
 
   function updateDebug() {
     const [name, , , videoId] = picks[current];
-    window.__musicDebug = { current: name, playing, time, videoId, state };
+    window.__musicDebug = { current: name, playing, time, videoId, state, bridging };
   }
 
   function formatTime(value) {
@@ -573,6 +573,75 @@
     updateControls();
   }
 
+  // YouTube often plays a pre-roll ad (about 35s) before the song. The ad would be heard but not seen,
+  // so the player stays muted until the song itself starts, and a 30s iTunes preview fills the gap.
+  const bridge = new Audio();
+  bridge.preload = 'auto';
+  bridge.loop = true;
+  const previews = new Map();
+  let bridgeTimer;
+  let bridging = false;
+  let callbackId = 0;
+  let retries = 0;
+  let songStarted = false;
+
+  function findPreview(index) {
+    if (previews.has(index)) return previews.get(index);
+    const name = picks[index][0];
+    const clean = value => value.toLowerCase().replace(/\(.*?\)|\[.*?\]/g, '').replace(/[^a-z0-9]/g, '');
+    const lookup = new Promise(resolve => {
+      const callback = '_hamezPreview' + Date.now() + '_' + ++callbackId;
+      const script = document.createElement('script');
+      const finish = results => {
+        clearTimeout(timeout);
+        script.remove();
+        delete window[callback];
+        const track = (results || []).find(item => item.previewUrl &&
+          item.artistName?.toLowerCase().includes('drake') && item.trackName && clean(item.trackName) === clean(name));
+        resolve(track ? track.previewUrl : null);
+      };
+      const timeout = setTimeout(() => finish(), 8000);
+      window[callback] = data => finish(data?.results);
+      script.onerror = () => finish();
+      script.src = 'https://itunes.apple.com/search?' + new URLSearchParams({
+        term: 'drake ' + name, entity: 'song', limit: '10', country: 'US', callback
+      });
+      document.head.append(script);
+    });
+    previews.set(index, lookup);
+    lookup.then(url => { if (!url) previews.delete(index); });
+    return lookup;
+  }
+
+  function stopBridge() {
+    clearTimeout(bridgeTimer);
+    if (bridging || !bridge.paused) bridge.pause();
+    bridging = false;
+  }
+
+  function startBridge(index, selection) {
+    stopBridge();
+    findPreview(index);
+    bridgeTimer = setTimeout(async () => {
+      const url = await findPreview(index);
+      if (!url || songStarted || selection !== generation || state === window.YT?.PlayerState.PLAYING) return;
+      bridge.src = url;
+      try {
+        await bridge.play();
+      } catch {
+        return;
+      }
+      if (songStarted || selection !== generation || state === window.YT?.PlayerState.PLAYING) {
+        bridge.pause();
+        return;
+      }
+      bridging = true;
+      pending = false;
+      status.textContent = 'Playing a preview while YouTube gets the full song ready.';
+      setPlaying(true);
+    }, 2500);
+  }
+
   function handleStateChange({ data }) {
     if (loaded !== current) return;
     state = data;
@@ -583,9 +652,14 @@
         updateDebug();
         return;
       }
+      stopBridge();
+      songStarted = true;
+      player.unMute();
       pending = false;
       status.textContent = '';
       setPlaying(true);
+    } else if (bridging) {
+      updateDebug();
     } else if (data === states.PAUSED) {
       setPlaying(false);
       updateProgress();
@@ -600,6 +674,7 @@
   }
 
   function showUnavailable() {
+    stopBridge();
     loaded = undefined;
     state = null;
     wantsPlayback = pending = false;
@@ -610,7 +685,19 @@
 
   function handleVideoError({ data }) {
     if (loaded !== current) return;
-    if ([2, 5, 100, 101, 150].includes(data)) {
+    // Error 5 usually means YouTube's pre-roll ad failed, not the song: load the song again
+    // (the preview keeps playing meanwhile) and never disable the pick for it.
+    if (data === 5 && wantsPlayback && retries < 2) {
+      retries++;
+      const [, , , videoId, startSeconds] = picks[current];
+      player.loadVideoById({ videoId, startSeconds });
+      return;
+    }
+    if (data === 5 && wantsPlayback) {
+      movePick(direction);
+      return;
+    }
+    if ([2, 100, 101, 150].includes(data)) {
       buttons[current].disabled = true;
       if (wantsPlayback) {
         movePick(direction);
@@ -623,6 +710,7 @@
   function pauseMusic() {
     generation++;
     wantsPlayback = pending = false;
+    stopBridge();
     if (loaded !== undefined) player.pauseVideo();
     setPlaying(false);
     updateProgress();
@@ -649,18 +737,25 @@
       renderProgress(0, 0);
     }
     showPick(index);
+    startBridge(index, selection);
     try {
       const readyPlayer = player || await getPlayer();
       if (selection !== generation) return;
       if (load) {
         loaded = index;
+        retries = 0;
+        songStarted = false;
         const [, , , videoId, startSeconds] = picks[index];
+        readyPlayer.mute();
         readyPlayer.loadVideoById({ videoId, startSeconds });
       } else {
         readyPlayer.playVideo();
       }
     } catch {
-      if (selection === generation) showUnavailable();
+      if (selection === generation) {
+        stopBridge();
+        showUnavailable();
+      }
     }
   }
 
@@ -705,6 +800,7 @@
   $('#music-stop').addEventListener('click', () => {
     generation++;
     wantsPlayback = pending = false;
+    stopBridge();
     if (loaded !== undefined) player.stopVideo();
     loaded = undefined;
     state = null;
@@ -728,6 +824,11 @@
   syncBars();
   renderProgress(0, 0);
   showPick(0);
+  // Build the hidden YouTube player once the page is idle, so a tap on the vinyl can start the song
+  // straight away inside the tap itself (phones block sound that starts later).
+  const warmPlayer = () => { getPlayer().catch(() => {}); findPreview(0); };
+  if (window.requestIdleCallback) requestIdleCallback(warmPlayer, { timeout: 4000 });
+  else setTimeout(warmPlayer, 2500);
 
   // FormSubmit (formsubmit.co) AJAX endpoint. The first submission sends an activation email to this address.
   // After activation FormSubmit offers a random alias string that can replace the email in this URL to hide it.
