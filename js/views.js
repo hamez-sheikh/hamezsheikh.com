@@ -145,7 +145,7 @@ const views = {
       return `<a href="${noteRoute(note)}"><span class="note-meta"><span class="meta">${noteDate(note)} · ${note.category} · ${readTime(note)} min read</span>${note.mood ? `<span class="note-mood">${note.mood}</span>` : ''}</span><strong>${note.title} ${arrow}</strong>${teaser ? `<span class="note-teaser">${teaser}</span>` : ''}</a>`;
     }).join('') || '<p>No notes match this filter.</p>'}</div></section>
     <section><header class="section-head"><h2>Photography & drawings</h2></header><div class="project-grid">${projects.map(project => `<a class="album-card project-card" href="${albumRoute(project)}">${itemImage(project)}<span class="card-body"><span class="meta">${project.date ? time(project.date) + ' · ' : ''}${project.images.length} images</span><strong>${project.title} ${arrow}</strong></span></a>`).join('')}
-    <a class="album-card project-card finals-card" href="#logbook/trips/mooncake-finals"><span class="trip-art" aria-hidden="true">✳</span><span class="card-body"><span class="meta">McMaster University · 2 days</span><strong>Re-Engineering finals ${arrow}</strong></span></a></div></section>`;
+    <a class="album-card project-card finals-card" href="#logbook/trips/mooncake-finals"><div class="project-art photo"><img src="assets/re-eng/mooncake-presenting-team.jpg" alt="Presenting at the Re-Engineering finals" loading="lazy" decoding="async"></div><span class="card-body"><span class="meta">McMaster University · 2 days</span><strong>Re-Engineering finals ${arrow}</strong></span></a></div></section>`;
   },
   note(note, index) {
     const project = projects[note.project];
