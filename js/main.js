@@ -830,8 +830,9 @@
   if (window.requestIdleCallback) requestIdleCallback(warmPlayer, { timeout: 4000 });
   else setTimeout(warmPlayer, 2500);
 
-  // Contact form: opens Gmail's compose window prefilled from the form (no form service or mailto).
-  const CONTACT_EMAIL = 'hamezsheikhh@gmail.com';
+  // Contact form: sends in the page through Web3Forms (api.web3forms.com). The access key is meant to be public.
+  const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  const WEB3FORMS_KEY = 'c05906e1-8a75-4b10-9d58-609fd262b680';
 
   document.addEventListener('submit', async event => {
     const form = event.target;
@@ -869,38 +870,48 @@
     }
 
     const [first, last, email, message] = values;
-    if (form.elements.namedItem('_honey').value) {
+    const botcheck = form.elements.namedItem('botcheck').checked;
+    const button = $('button[type="submit"]', form);
+    button.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    button.textContent = 'Sending...';
+    status.textContent = 'Sending...';
+
+    let timeout;
+    try {
+      if (!botcheck) {
+        if (!WEB3FORMS_KEY) throw new Error('No key');
+        if (navigator.onLine === false) throw new Error('Offline');
+        const controller = new AbortController();
+        timeout = setTimeout(() => controller.abort(), 15000);
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          // Plain form data (no custom headers) keeps this a simple request with no CORS preflight.
+          body: Object.entries({
+            access_key: WEB3FORMS_KEY,
+            name: first + ' ' + last,
+            email,
+            message,
+            subject: 'New message from hamezsheikh.com',
+            from_name: 'hamezsheikh.com',
+            replyto: email
+          }).reduce((data, [key, value]) => (data.append(key, value), data), new FormData()),
+          signal: controller.signal
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) throw new Error(result.message || 'Submission failed');
+      }
       form.reset();
-      status.textContent = 'Thanks, Gmail is open with your message.';
-      status.focus();
-      return;
+      status.textContent = 'Message sent. Thanks, I’ll get back to you soon.';
+    } catch {
+      status.textContent = 'That didn’t send. Please try again, or copy my email below.';
+      fallback.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      button.textContent = 'Send message';
+      button.disabled = false;
+      form.removeAttribute('aria-busy');
     }
-    // Open a Gmail compose window, already filled in, so the visitor sends it from their own Gmail.
-    const composeUrl = 'https://mail.google.com/mail/?' + new URLSearchParams({
-      view: 'cm',
-      fs: '1',
-      to: CONTACT_EMAIL,
-      su: 'Hello from ' + first + ' ' + last + ' (hamezsheikh.com)',
-      body: message + '\n\n' + first + ' ' + last + '\n' + email
-    });
-    const gmail = window.open(composeUrl, '_blank');
-    let link = $('.gmail-link', fallback);
-    if (!link) {
-      link = document.createElement('a');
-      link.className = 'gmail-link';
-      link.target = '_blank';
-      link.rel = 'noopener';
-      link.textContent = 'Open Gmail';
-      fallback.prepend(link, ' ');
-    }
-    link.href = composeUrl;
-    if (gmail) {
-      gmail.opener = null;
-      status.textContent = 'Gmail opened in a new tab with your message ready. Press Send there and it’s on its way.';
-    } else {
-      status.textContent = 'Your browser blocked the new tab. Use Open Gmail below, or copy my email.';
-    }
-    fallback.hidden = false;
     status.focus();
   });
 
