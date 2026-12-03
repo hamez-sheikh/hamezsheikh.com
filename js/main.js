@@ -115,7 +115,7 @@
     const activePage = pageNames.get(next.active);
     document.title = (next.type === 'missing' ? '404' : activePage && next.type !== 'detail' ? activePage : h1.textContent) + ' | Hamez Sheikh';
     const lead = $('.lead', main);
-    $('meta[name=description]').content = lead?.textContent || h1.textContent + ' in Hamez Sheikh’s portfolio.';
+    $('meta[name=description]').content = lead?.textContent || h1.textContent + ' in Hamez Sheikhâ€™s portfolio.';
     $$('.tabs a').forEach(link => {
       if (link.hash === '#' + next.active) {
         link.setAttribute('aria-current', 'page');
@@ -192,7 +192,7 @@
     function synchronize() {
       button.hidden = motion.matches;
       button.setAttribute('aria-pressed', String(paused));
-      button.textContent = paused ? '▶' : 'Ⅱ';
+      button.textContent = paused ? 'â–¶' : 'â…¡';
     }
     function setPaused(value) {
       paused = value;
@@ -389,115 +389,147 @@
   }
 
   const picks = [
-    ['Passionfruit', '#eaa569', '#b76998'],
-    ['Controlla', '#4ac6a2', '#ed9d58'],
-    ['Hotline Bling', '#fb88b2', '#a789f4'],
-    ["God's Plan", '#ebac51', '#6ea4ec'],
-    ['One Dance', '#58bbb0', '#db7952'],
-    ['Nice For What', '#f4899f', '#b69dec'],
-    ["Hold On, We're Going Home", '#c48bdb', '#ed9e75'],
-    ['Started From the Bottom', '#78a2c6', '#8bb59a'],
-    ['Marvins Room', '#856fbf', '#5b8fbb'],
-    ['Jimmy Cooks', '#e17b62', '#e5b458'],
-    ['Headlines', '#d2a760', '#8693c4'],
-    ['In My Feelings', '#f37c9b', '#f2ab65'],
-    ['Too Good', '#5cb5bb', '#b7ce76'],
-    ['Find Your Love', '#da79a2', '#867dc8']
+    ['Passionfruit', '#eaa569', '#b76998', 'COz9lDCFHjw', 72],
+    ['Controlla', '#4ac6a2', '#ed9d58', 'PsW85VbSau0', 81],
+    ['Hotline Bling', '#fb88b2', '#a789f4', 'uxpDa-c-4Mc', 33],
+    ["God's Plan", '#ebac51', '#6ea4ec', 'm1a_GqJf02M', 89],
+    ['One Dance', '#58bbb0', '#db7952', 'FOqKN-ouAUE', 96],
+    ['Nice For What', '#f4899f', '#b69dec', '1Jx4Dv269uE', 63],
+    ["Hold On, We're Going Home", '#c48bdb', '#ed9e75', 'YO6GumG9UUQ', 18],
+    ['Started From the Bottom', '#78a2c6', '#8bb59a', 'RubBzkZzpUA', 10],
+    ['Marvins Room', '#856fbf', '#5b8fbb', '5R3lRLUIqMI', 91],
+    ['Jimmy Cooks', '#e17b62', '#e5b458', 'V7UgPHjN9qE', 24],
+    ['Headlines', '#d2a760', '#8693c4', '6eZDX_CFYmQ', 64],
+    ['In My Feelings', '#f37c9b', '#f2ab65', 'SD1tkI5-3dI', 6],
+    ['Too Good', '#5cb5bb', '#b7ce76', 'AUhFc013oSw', 127],
+    ['Find Your Love', '#da79a2', '#867dc8', 'Xyv4Bjja8yc', 88]
   ];
   const music = $('#music-panel');
   const vinyl = $('#music-open');
-  const audio = $('#music-audio');
   const seek = $('#music-seek');
   const play = $('#music-play');
   const status = $('#music-status');
   const art = $('#music-art');
   const ambient = $('#music-ambient');
   const meter = $('#music-eq');
-  const bars = Array.from(meter.children);
+  const elapsedLabel = $('#music-elapsed');
+  const durationLabel = $('#music-duration');
   const unavailable = 'Music is unavailable offline right now.';
-  const tracks = new Map();
-  const searches = new Map();
   let current = 0;
   let loaded;
+  let player;
+  let playerReady;
   let generation = 0;
-  let callbackId = 0;
   let pending = false;
   let playing = false;
-  let backgroundStarted = false;
-  let context;
-  let analyser;
-  let frequencies;
-  let animation;
+  let wantsPlayback = false;
+  let direction = 1;
+  let state = null;
+  let time = 0;
+  let progressTimer;
 
   const buttons = picks.map(([name], index) => {
     const item = document.createElement('li');
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = name;
-    button.addEventListener('click', () => {
-      prepareAudio();
-      playPick(index);
-    });
+    button.addEventListener('click', () => playPick(index));
     item.append(button);
     $('#music-picks').append(item);
     return button;
   });
 
-  function normalizeTrack(name) {
-    return name.toLowerCase().replace(/\(\s*(?:feat\.?|ft\.?)\s+[^)]*\)/g, '').replace(/[^a-z0-9]/g, '');
+  function loadYouTubeAPI() {
+    if (window.YT?.Player) return Promise.resolve();
+    return new Promise((resolve, reject) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      const script = document.createElement('script');
+      function restoreCallback() {
+        clearTimeout(timeout);
+        if (window.onYouTubeIframeAPIReady === ready) {
+          window.onYouTubeIframeAPIReady = previous;
+        }
+      }
+      function ready(...args) {
+        restoreCallback();
+        try {
+          if (typeof previous === 'function') previous.apply(this, args);
+        } finally {
+          resolve();
+        }
+      }
+      function fail() {
+        restoreCallback();
+        script.remove();
+        reject(new Error(unavailable));
+      }
+      const timeout = setTimeout(fail, 10000);
+      window.onYouTubeIframeAPIReady = ready;
+      script.onerror = fail;
+      script.src = 'https://www.youtube.com/iframe_api';
+      document.head.append(script);
+    });
   }
 
-  function resolveTrack(index) {
-    if (searches.has(index)) return searches.get(index);
-    const name = picks[index][0];
-    const search = new Promise(resolve => {
-      const callback = '_hamezMusic' + Date.now() + '_' + ++callbackId;
-      const script = document.createElement('script');
-      function finish(results) {
-        clearTimeout(timeout);
-        script.remove();
-        delete window[callback];
-        if (!Array.isArray(results)) {
-          resolve(undefined);
-          return;
-        }
-        const track = results.find(item => item.previewUrl &&
-          item.artistName?.toLowerCase().includes('drake') &&
-          item.trackName && normalizeTrack(item.trackName) === normalizeTrack(name));
-        if (track) tracks.set(index, track);
-        else buttons[index].disabled = true;
-        updateDebug();
-        resolve(track || null);
-      }
-      const timeout = setTimeout(() => finish(), 8000);
-      window[callback] = data => finish(data?.results);
-      script.onerror = () => finish();
-      script.src = 'https://itunes.apple.com/search?' + new URLSearchParams({
-        term: 'drake ' + name, entity: 'song', limit: '10', country: 'US', callback
+  function getPlayer() {
+    if (!playerReady) {
+      playerReady = loadYouTubeAPI().then(() => new Promise(resolve => {
+        const playerVars = { playsinline: 1, controls: 0, disablekb: 1, rel: 0, modestbranding: 1 };
+        if (location.origin !== 'null') playerVars.origin = location.origin;
+        new window.YT.Player('music-yt', {
+          playerVars,
+          events: {
+            onReady({ target }) {
+              const iframe = target.getIframe();
+              iframe.setAttribute('aria-hidden', 'true');
+              iframe.tabIndex = -1;
+              player = target;
+              resolve(player);
+            },
+            onStateChange: handleStateChange,
+            onError: handleVideoError,
+            onAutoplayBlocked() {
+              if (!wantsPlayback) return;
+              wantsPlayback = pending = false;
+              status.textContent = 'Press Play to start the song.';
+              setPlaying(false);
+            }
+          }
+        });
+      })).catch(error => {
+        playerReady = undefined;
+        throw error;
       });
-      document.head.append(script);
-    }).then(track => {
-      if (track === undefined) searches.delete(index);
-      return track;
-    });
-    searches.set(index, search);
-    return search;
+    }
+    return playerReady;
   }
 
   function updateDebug() {
-    window.__musicDebug = { current: picks[current][0], resolved: tracks.size, playing, time: audio.currentTime };
+    const [name, , , videoId] = picks[current];
+    window.__musicDebug = { current: name, playing, time, videoId, state };
+  }
+
+  function formatTime(value) {
+    const seconds = Math.floor(value);
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
+
+  function renderProgress(currentTime, duration) {
+    time = currentTime;
+    seek.max = duration;
+    seek.disabled = duration <= 0;
+    seek.value = time;
+    const elapsed = formatTime(time);
+    elapsedLabel.textContent = elapsed;
+    durationLabel.textContent = formatTime(duration);
+    seek.setAttribute('aria-valuetext', elapsed + ' elapsed');
+    updateDebug();
   }
 
   function updateProgress() {
-    const seconds = Math.floor(audio.currentTime);
-    const hasDuration = Number.isFinite(audio.duration);
-    seek.max = hasDuration ? audio.duration : 30;
-    seek.disabled = loaded === undefined || !hasDuration;
-    seek.value = audio.currentTime;
-    const elapsed = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-    $('#music-elapsed').textContent = elapsed;
-    seek.setAttribute('aria-valuetext', elapsed + ' elapsed');
-    updateDebug();
+    if (loaded === current) {
+      renderProgress(player.getCurrentTime() || 0, player.getDuration() || 0);
+    }
   }
 
   function updateControls() {
@@ -510,17 +542,16 @@
     updateDebug();
   }
 
-  function showPick(index, track) {
+  function showPick(index) {
     current = index;
-    const [name, color, secondColor] = picks[index];
+    const [name, color, secondColor, videoId] = picks[index];
+    const artwork = 'https://i.ytimg.com/vi/' + videoId + '/hqdefault.jpg';
     $('#music-name').textContent = name;
     ambient.style.setProperty('--music-color', color);
     ambient.style.setProperty('--music-color-secondary', secondColor);
-    const artwork = track?.artworkUrl100;
-    art.hidden = !artwork;
-    if (artwork) art.src = artwork;
-    else art.removeAttribute('src');
-    $('.disc', vinyl).style.setProperty('--record-label', artwork ? 'url(' + JSON.stringify(artwork) + ')' : 'none');
+    art.hidden = false;
+    art.src = artwork;
+    $('.disc', vinyl).style.setProperty('--record-label', 'url(' + JSON.stringify(artwork) + ')');
     buttons.forEach((button, pick) => {
       if (pick === index) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
@@ -528,99 +559,109 @@
     updateControls();
   }
 
-  function prepareAudio() {
-    if (!context) {
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        context = new AudioContext();
-        const node = context.createAnalyser();
-        node.fftSize = 256;
-        node.connect(context.destination);
-        context.createMediaElementSource(audio).connect(node);
-        analyser = node;
-        frequencies = new Uint8Array(node.frequencyBinCount);
-        context.addEventListener('statechange', syncBars);
-      } catch {}
-    }
-    if (analyser) context.resume().catch(() => {});
-  }
-
-  function drawBars() {
-    if (!playing || motion.matches || !analyser || context.state !== 'running') return;
-    analyser.getByteFrequencyData(frequencies);
-    const bins = [2, 5, 10, 20];
-    bars.forEach((bar, index) => {
-      bar.style.setProperty('--bar-level', .22 + .78 * frequencies[bins[index]] / 255);
-    });
-    animation = requestAnimationFrame(drawBars);
-  }
-
   function syncBars() {
-    cancelAnimationFrame(animation);
-    meter.classList.toggle('is-fallback', !analyser || context.state !== 'running');
-    if (motion.matches) bars.forEach(bar => bar.style.removeProperty('--bar-level'));
-    drawBars();
+    meter.classList.toggle('is-fallback', !motion.matches);
   }
 
   function setPlaying(value) {
     playing = value;
+    clearInterval(progressTimer);
+    if (playing) {
+      updateProgress();
+      progressTimer = setInterval(updateProgress, 250);
+    }
     updateControls();
-    syncBars();
+  }
+
+  function handleStateChange({ data }) {
+    if (loaded !== current) return;
+    state = data;
+    const states = window.YT.PlayerState;
+    if (data === states.PLAYING) {
+      if (!wantsPlayback) {
+        player.pauseVideo();
+        updateDebug();
+        return;
+      }
+      pending = false;
+      status.textContent = '';
+      setPlaying(true);
+    } else if (data === states.PAUSED) {
+      setPlaying(false);
+      updateProgress();
+    } else if (data === states.ENDED && wantsPlayback) {
+      movePick(1);
+    } else if (data === states.BUFFERING && wantsPlayback) {
+      pending = true;
+      setPlaying(false);
+    } else {
+      updateDebug();
+    }
+  }
+
+  function showUnavailable() {
+    loaded = undefined;
+    state = null;
+    wantsPlayback = pending = false;
+    status.textContent = unavailable;
+    setPlaying(false);
+    renderProgress(0, 0);
+  }
+
+  function handleVideoError({ data }) {
+    if (loaded !== current) return;
+    if ([2, 5, 100, 101, 150].includes(data)) {
+      buttons[current].disabled = true;
+      if (wantsPlayback) {
+        movePick(direction);
+        return;
+      }
+    }
+    showUnavailable();
   }
 
   function pauseMusic() {
     generation++;
-    pending = false;
-    audio.pause();
+    wantsPlayback = pending = false;
+    if (loaded !== undefined) player.pauseVideo();
     setPlaying(false);
+    updateProgress();
   }
 
-  async function playPick(start, direction = 1, restart = true) {
+  async function playPick(index, step = 1, restart = true) {
     const selection = ++generation;
-    pending = true;
-    status.textContent = '';
-    if (restart || loaded !== start) {
-      audio.pause();
-      if (loaded !== undefined) audio.currentTime = 0;
-      setPlaying(false);
-    }
-    showPick(start, tracks.get(start));
-    for (let offset = 0; offset < picks.length; offset++) {
-      const index = (start + offset * direction + picks.length) % picks.length;
-      if (buttons[index].disabled) continue;
-      const track = tracks.get(index) || await resolveTrack(index);
-      if (selection !== generation) return;
-      if (!backgroundStarted && track !== undefined) {
-        backgroundStarted = true;
-        picks.forEach((_, pick) => { if (pick !== index) resolveTrack(pick); });
-      }
-      if (track === undefined) break;
-      if (!track) continue;
-      showPick(index, track);
-      if (loaded !== index) {
-        audio.src = track.previewUrl;
-        loaded = index;
-        updateProgress();
-      }
-      try {
-        await audio.play();
-        if (selection === generation) {
-          pending = false;
-          updateControls();
-        }
-      } catch (error) {
-        if (selection !== generation) return;
-        pending = false;
-        status.textContent = error.name === 'NotAllowedError' ? 'Press Play to start the preview.' : unavailable;
-        if (error.name !== 'NotAllowedError') loaded = undefined;
-        setPlaying(false);
-        updateProgress();
-      }
+    const next = picks.findIndex((_, offset) =>
+      !buttons[(index + offset * step + picks.length) % picks.length].disabled);
+    if (next === -1) {
+      showUnavailable();
       return;
     }
-    pending = false;
-    status.textContent = unavailable;
-    setPlaying(false);
+
+    index = (index + next * step + picks.length) % picks.length;
+    direction = step;
+    wantsPlayback = pending = true;
+    status.textContent = '';
+    const load = restart || loaded !== index;
+    if (load) {
+      loaded = undefined;
+      state = null;
+      setPlaying(false);
+      renderProgress(0, 0);
+    }
+    showPick(index);
+    try {
+      const readyPlayer = player || await getPlayer();
+      if (selection !== generation) return;
+      if (load) {
+        loaded = index;
+        const [, , , videoId, startSeconds] = picks[index];
+        readyPlayer.loadVideoById({ videoId, startSeconds });
+      } else {
+        readyPlayer.playVideo();
+      }
+    } catch {
+      if (selection === generation) showUnavailable();
+    }
   }
 
   const panelKey = 'hamez-music-open';
@@ -637,11 +678,8 @@
   }
 
   function togglePlayback() {
-    if (playing || pending || !audio.paused) pauseMusic();
-    else {
-      prepareAudio();
-      playPick(current, 1, false);
-    }
+    if (playing || pending) pauseMusic();
+    else playPick(current, direction, false);
   }
 
   function movePick(direction) {
@@ -662,12 +700,16 @@
   });
   try { if (sessionStorage.getItem(panelKey) === '1') setMusicExpanded(true); } catch {}
   play.addEventListener('click', togglePlayback);
-  $('#music-prev').addEventListener('click', () => { prepareAudio(); movePick(-1); });
-  $('#music-next').addEventListener('click', () => { prepareAudio(); movePick(1); });
+  $('#music-prev').addEventListener('click', () => movePick(-1));
+  $('#music-next').addEventListener('click', () => movePick(1));
   $('#music-stop').addEventListener('click', () => {
-    pauseMusic();
-    if (loaded !== undefined) audio.currentTime = 0;
-    updateProgress();
+    generation++;
+    wantsPlayback = pending = false;
+    if (loaded !== undefined) player.stopVideo();
+    loaded = undefined;
+    state = null;
+    setPlaying(false);
+    renderProgress(0, 0);
     status.textContent = '';
     setMusicExpanded(false);
     vinyl.focus();
@@ -677,31 +719,14 @@
     closeMusicPanel(music.contains(document.activeElement) || document.activeElement === vinyl);
   });
   seek.addEventListener('input', () => {
-    audio.currentTime = Number(seek.value);
-    updateProgress();
+    if (loaded !== current || seek.disabled) return;
+    const value = Number(seek.value);
+    player.seekTo(value, true);
+    renderProgress(value, Number(seek.max));
   });
-  audio.addEventListener('playing', () => {
-    if (audio.paused) return;
-    pending = false;
-    status.textContent = '';
-    setPlaying(true);
-  });
-  audio.addEventListener('pause', () => { if (audio.paused) setPlaying(false); });
-  audio.addEventListener('ended', () => {
-    if (!audio.ended || pending) return;
-    setPlaying(false);
-    movePick(1);
-  });
-  audio.addEventListener('error', () => {
-    if (!audio.error) return;
-    loaded = undefined;
-    pending = false;
-    status.textContent = unavailable;
-    setPlaying(false);
-    updateProgress();
-  });
-  ['timeupdate', 'durationchange', 'emptied'].forEach(event => audio.addEventListener(event, updateProgress));
   motion.addEventListener('change', syncBars);
+  syncBars();
+  renderProgress(0, 0);
   showPick(0);
 
   // FormSubmit (formsubmit.co) AJAX endpoint. The first submission sends an activation email to this address.
@@ -729,7 +754,7 @@
       if (!values[index]) {
         error.textContent = 'Please add your ' + field.labels[0].textContent.toLowerCase() + '.';
       } else if (!field.validity.valid) {
-        error.textContent = 'That email doesn’t look right.';
+        error.textContent = 'That email doesnâ€™t look right.';
       }
       if (error.textContent) {
         field.setAttribute('aria-invalid', 'true');
@@ -776,9 +801,9 @@
       }
 
       form.reset();
-      status.textContent = 'Thanks, your message is on its way. I’ll get back to you soon.';
+      status.textContent = 'Thanks, your message is on its way. Iâ€™ll get back to you soon.';
     } catch {
-      status.textContent = 'That didn’t send. You can email me at hamezsheikhh@gmail.com instead.';
+      status.textContent = 'That didnâ€™t send. You can email me at hamezsheikhh@gmail.com instead.';
       fallback.hidden = false;
     } finally {
       clearTimeout(timeout);
