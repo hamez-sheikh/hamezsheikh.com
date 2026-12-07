@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Flashcards</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="flashcards.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="study">
+    <nav aria-label="Study navigation">
+      <a href="../#logbook">Back to site</a>
+      <button hidden id="courses">Courses</button>
+      <button hidden id="course"></button>
+    </nav>
+    <h1 tabindex="-1">Flashcards</h1>
+    <form id="gate">
+      <label for="password">Password</label>
+      <div class="actions"><input id="password" type="password" autocomplete="off" required><button class="primary">Unlock</button></div>
+      <p id="message" role="status"></p>
+    </form>
+    <div id="tiles"></div>
+    <section id="deck" aria-label="Deck" hidden>
+      <div class="deck-info"><span id="side"></span><span id="position"></span></div>
+      <button id="card" aria-describedby="hint"></button>
+      <p id="hint">Tap the card or press Space to flip.</p>
+      <div class="actions"><button id="prev">Back</button><button id="next">Next</button><button id="shuffle" aria-pressed="false">Shuffle</button></div>
+    </section>
+  </main>
+</body>
+</html>

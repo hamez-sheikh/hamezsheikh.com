@@ -1,0 +1,28 @@
+.study { width: min(680px, calc(100% - 36px)); margin: 0 auto; padding: 24px 0 56px; overflow-wrap: anywhere; }
+.study [hidden] { display: none; }
+.study nav, .actions, .deck-info { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.study nav { border-bottom: 1px solid var(--line); margin-bottom: clamp(28px, 6vw, 52px); padding-bottom: 8px; }
+.study nav a, .study nav button { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; }
+.study nav button { background: transparent; color: var(--accent); border: 0; text-decoration: underline; text-underline-offset: .25em; }
+.study h1 { font-size: clamp(2.25rem, 7vw, 4rem); }
+.study button, .study input { min-height: 44px; padding: .55rem .95rem; }
+.study input { min-width: 0; flex: 1; }
+#gate { max-width: 28rem; }
+#gate label { display: block; margin-bottom: .4rem; }
+#message { color: var(--copper); margin-top: .5rem; }
+#tiles { display: grid; gap: .6rem; }
+.tile small { white-space: nowrap; flex: none; }
+.tile, .deck-info { justify-content: space-between; }
+.tile { display: flex; align-items: center; gap: 1rem; text-align: left; font-weight: 650; }
+.tile small, .deck-info, #hint, .tag { color: var(--muted); font: .8rem/1.5 var(--mono); }
+.deck-info { border-top: 1px solid var(--line); padding: .8rem 0; }
+#card { width: 100%; min-height: clamp(210px, 38vh, 360px); display: grid; align-content: center; justify-items: center; gap: .65rem; padding: 1.5rem; font: 600 clamp(1.4rem, 4vw, 2.25rem)/1.35 var(--heading); touch-action: pan-y; white-space: pre-wrap; }
+#card small { color: var(--muted); font: 400 1rem/1.5 var(--body); }
+.tag { color: var(--copper); border: 1px solid var(--line); border-radius: 3px; padding: .1rem .45rem; }
+#hint { margin: .65rem 0 1.25rem; }
+#shuffle { margin-left: auto; }
+#shuffle[aria-pressed="true"] { background: var(--tint); color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  #card.flip { animation: flip .22s ease-out; }
+  @keyframes flip { from { transform: perspective(700px) rotateY(35deg); opacity: .55; } }
+}

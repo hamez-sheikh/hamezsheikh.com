@@ -1,0 +1,1477 @@
+{
+  "course": "linalg",
+  "title": "Lin Alg",
+  "lessons": [
+    {
+      "id": "1.1",
+      "title": "1.1 Introduction to Systems of Linear Equations",
+      "cards": [
+        {
+          "front": "What makes an equation linear in its unknowns",
+          "back": "It can be written a1*x1 + ... + an*xn = b with constant coefficients. | Use: Check the unknowns, not the names of the symbols: no products, roots or powers of unknowns other than 1.",
+          "main": false
+        },
+        {
+          "front": "What counts as a solution of a system",
+          "back": "One ordered list of values must satisfy every equation simultaneously. | Use: Reject an answer choice as soon as it fails one equation.",
+          "main": false
+        },
+        {
+          "front": "How many solutions can a real linear system have",
+          "back": "None (inconsistent), one, or infinitely many (both consistent). | Use: For two lines in the plane, these cases correspond to parallel distinct, intersecting, or coincident lines.",
+          "main": false
+        },
+        {
+          "front": "How do you build an augmented matrix",
+          "back": "Fix an unknown order; record its coefficients in every row, then append the right-hand side. Use 0 for a missing variable. | Use: Translate equations without carrying variable names through elimination.",
+          "main": true
+        },
+        {
+          "front": "What are the three elementary row operations",
+          "back": "Swap two rows, multiply a row by a nonzero constant, or add a multiple of one row to another. | Use: Apply to the entire augmented row to preserve the solution set.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: fit a polynomial without solving for its coefficients",
+          "back": "For each point (t,y), enter the proposed basis terms evaluated at t, then y after the bar. | Works when: the unknowns are coefficients and only the system is requested. | Does NOT work when: the unknown occurs in an exponent or otherwise nonlinearly.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "1.2 Gaussian Elimination",
+      "cards": [
+        {
+          "front": "What is row echelon form in Anton's convention",
+          "back": "Zero rows are last. Each nonzero row starts with a leading 1 strictly farther right than the one above. | Use: Identify a staircase; entries above a leading 1 need not vanish.",
+          "main": false
+        },
+        {
+          "front": "What extra condition makes echelon form reduced",
+          "back": "Each leading 1 is the only nonzero entry in its column. | Use: Distinguish RREF from a staircase that still needs back substitution.",
+          "main": false
+        },
+        {
+          "front": "Is the echelon form unique",
+          "back": "RREF is unique for each matrix; ordinary echelon form need not be. | Use: Compare RREFs to decide row equivalence.",
+          "main": false
+        },
+        {
+          "front": "How does Gaussian elimination finish a system",
+          "back": "Reduce the augmented matrix to echelon form; solve pivot equations from bottom to top. | Use: Use when the goal is solutions rather than RREF itself.",
+          "main": false
+        },
+        {
+          "front": "How does Gauss-Jordan elimination finish",
+          "back": "Clear above each leading 1 as well as below, working back up the staircase. | Use: Read leading variables directly in terms of free variables.",
+          "main": false
+        },
+        {
+          "front": "Which unknowns are free",
+          "back": "A coefficient column with a leading 1 gives a leading variable; every other variable is free. | Use: Assign a separate parameter to each free variable in a consistent system.",
+          "main": false
+        },
+        {
+          "front": "Which augmented row signals inconsistency",
+          "back": "[0 ... 0 : c] with c nonzero says 0=c. A completely zero row imposes no restriction. | Use: Look for a pivot in the augmented column before counting free variables.",
+          "main": true
+        },
+        {
+          "front": "Unique or infinitely many after consistency is known",
+          "back": "One pivot per unknown gives a unique solution; at least one free variable gives infinitely many. | Use: Count coefficient pivots, not equations or nonzero entries.",
+          "main": true
+        },
+        {
+          "front": "How do you write a parametric vector solution",
+          "back": "Collect the constant terms as one vector and each parameter's coefficients as a direction vector. | Use: Keep the original variable order, including the free variables themselves.",
+          "main": false
+        },
+        {
+          "front": "What is guaranteed for a homogeneous system",
+          "back": "Ax=0 always has the trivial solution x=0. It has a nontrivial solution exactly when there is a free variable. | Use: More unknowns than equations guarantees a free variable here.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: eliminate without introducing early fractions",
+          "back": "Swap a row with coefficient 1 or -1 into the pivot position; use integer row additions first. | Works when: a convenient nonzero pivot is available. | Does NOT work when: the candidate pivot is zero or you swap only part of a row.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: split a parameter-dependent pivot into cases",
+          "back": "Before dividing by an expression, set it to zero as a separate case and inspect the resulting row, including its RHS. | Works when: a pivot can vanish for special parameter values. | Does NOT work when: you use the generic reduced row in the exceptional case.",
+          "main": false
+        },
+        {
+          "front": "How do you reconstruct a pivot row from a parametric solution",
+          "back": "If x2=c+a*x3+b*x5 with x3,x5 free, the pivot equation is x2-a*x3-b*x5=c. Put zeros in other pivot columns. | Use: Move all variable terms to the left before reading off the augmented row.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: test proportional equations for consistency",
+          "back": "If row 2's coefficients are k times row 1's, require b2=k*b1. A match makes row 2 redundant; a mismatch is impossible. | Works when: coefficient rows are exactly proportional. | Does NOT work when: a match is taken as proof that the entire system is consistent.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "1.3 Matrices and Matrix Operations",
+      "cards": [
+        {
+          "front": "When are two matrices equal",
+          "back": "Same size and equal corresponding entries. | Use: Equate entries to solve for unknown parameters.",
+          "main": false
+        },
+        {
+          "front": "When can matrices be added or subtracted",
+          "back": "Their sizes must agree; operate entry by entry. A scalar multiplies every entry. | Use: Check shapes before simplifying a sum.",
+          "main": false
+        },
+        {
+          "front": "What size is a matrix product",
+          "back": "An m by n matrix times an n by p matrix gives an m by p matrix. | Use: Match the inner dimensions and keep the outer dimensions, in order.",
+          "main": true
+        },
+        {
+          "front": "Shortcut: compute just one product entry",
+          "back": "For (AB)ij, multiply entries of row i of A by corresponding entries of column j of B and sum. | Works when: the product is defined and only selected entries are needed. | Does NOT work when: you pair two rows without a transpose that calls for it.",
+          "main": true
+        },
+        {
+          "front": "How are columns of AB formed",
+          "back": "Column j is A times column j of B: its entries weight the columns of A. | Use: Recognize Ax as a linear combination of columns.",
+          "main": false
+        },
+        {
+          "front": "What is the column-row expansion of AB",
+          "back": "Sum (column k of A)(row k of B) over the common index k. | Use: Use when most paired columns or rows are zero.",
+          "main": false
+        },
+        {
+          "front": "How does transposition move an entry",
+          "back": "If A is m by n, A^T is n by m and (A^T)ij = Aji. | Use: Track dimensions or a specified entry after swapping indices.",
+          "main": false
+        },
+        {
+          "front": "Which trace rules are safe",
+          "back": "For square A, tr(A) is the diagonal sum. Trace is linear and tr(A^T)=tr(A); generally tr(AB) is not tr(A)tr(B). | Use: Check trace identities without confusing trace and determinant.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.4",
+      "title": "1.4 Inverses; Algebraic Properties of Matrices",
+      "cards": [
+        {
+          "front": "What does it mean for B to be the inverse of A",
+          "back": "For square A, AB=BA=I; the inverse is unique and written A^-1. | Use: Test a proposed inverse; noninvertible means singular.",
+          "main": false
+        },
+        {
+          "front": "How does the identity act on a rectangular matrix",
+          "back": "For m by n A, I_m A=A=A I_n. | Use: Choose the identity size on the side where it multiplies.",
+          "main": false
+        },
+        {
+          "front": "Which familiar algebra laws hold for matrix products",
+          "back": "Products associate and distribute over sums, but AB need not equal BA. | Use: Regroup factors without reordering them.",
+          "main": false
+        },
+        {
+          "front": "What is (A+B)^2 for square matrices",
+          "back": "A^2+AB+BA+B^2. The middle terms combine to 2AB only if AB=BA. | Use: Avoid the scalar binomial rule on noncommuting matrices.",
+          "main": false
+        },
+        {
+          "front": "Can a product of nonzero matrices be zero",
+          "back": "Yes. AB=0 does not force either factor to vanish. | Use: Reject scalar zero-product reasoning unless an appropriate factor is invertible.",
+          "main": false
+        },
+        {
+          "front": "When can you cancel a matrix factor",
+          "back": "If A is invertible, AB=AC implies B=C by multiplying on the left by A^-1; right cancellation is analogous. | Use: Cancel on the side occupied by the common factor.",
+          "main": false
+        },
+        {
+          "front": "Inverse of a product of invertible matrices",
+          "back": "(ABC)^-1=C^-1 B^-1 A^-1. | Use: Undo factors in reverse order, not entry by entry.",
+          "main": true
+        },
+        {
+          "front": "How do inverses interact with scalar multiples and powers",
+          "back": "(kA)^-1=(1/k)A^-1 for k nonzero; (A^-1)^-1=A and (A^m)^-1=(A^-1)^m for positive integers m. | Use: Simplify nested inverses of invertible A.",
+          "main": false
+        },
+        {
+          "front": "What happens when a matrix expression is transposed",
+          "back": "(AB)^T=B^T A^T; (A+B)^T=A^T+B^T; (kA)^T=kA^T; (A^T)^T=A. | Use: Reverse products, not sums.",
+          "main": true
+        },
+        {
+          "front": "Transpose of an invertible matrix's inverse",
+          "back": "(A^-1)^T=(A^T)^-1. | Use: Move a transpose through an inverse without changing its meaning.",
+          "main": false
+        },
+        {
+          "front": "What does a constant term mean in a matrix polynomial",
+          "back": "Replace the scalar constant c by cI, e.g. p(A)=A^2-3A+2I. | Use: Evaluate a polynomial at a square matrix without adding a scalar to every entry.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: invert a 2 by 2 matrix",
+          "back": "For [[a,b],[c,d]], swap a,d and negate b,c; divide the resulting matrix by ad-bc. | Works when: ad-bc is nonzero. | Does NOT work when: ad-bc=0 or the matrix is larger than 2 by 2.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: isolate a matrix between two factors",
+          "back": "From LXR=S obtain X=L^-1 S R^-1. Undo each factor on its own side. | Works when: L and R are invertible. | Does NOT work when: you move an inverse across S or divide by a singular factor.",
+          "main": false
+        },
+        {
+          "front": "How can a matrix polynomial reveal an inverse",
+          "back": "Rearrange to A*q(A)=cI with c nonzero. Then A^-1=q(A)/c because polynomials in A commute with A. | Use: Isolate the nonzero constant term rather than trying to invert a sum term by term.",
+          "main": false
+        },
+        {
+          "front": "What identities follow from P^2=P or S^2=I",
+          "back": "Idempotent P: I-P is idempotent and (I-2P)^2=I. Self-inverse S: S^-1=S. An invertible idempotent must be I. | Use: Reduce all powers first when testing a proposed identity.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: invert I-N when a power of N vanishes",
+          "back": "If N^m=0, (I-N)^-1=I+N+...+N^(m-1); multiplying cancels all intermediate powers. | Works when: the stated power is exactly zero. | Does NOT work when: the power is merely small or you stop before the last needed term.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "title": "1.5 Elementary Matrices and a Method for Finding A⁻¹",
+      "cards": [
+        {
+          "front": "What is an elementary matrix",
+          "back": "It is I after one elementary row operation. | Use: Count operations from I, not the number of entries that look simple.",
+          "main": false
+        },
+        {
+          "front": "How do you construct E for a row operation on A",
+          "back": "Perform the desired operation on the identity of size equal to the number of rows of A. Then EA is the changed matrix. | Use: Place E on the left for a row operation.",
+          "main": true
+        },
+        {
+          "front": "How do you invert an elementary matrix",
+          "back": "Undo its operation on I: repeat a swap, use the reciprocal scale, or negate the row-addition multiplier. | Use: Write E^-1 without elimination.",
+          "main": false
+        },
+        {
+          "front": "In what order do successive row operations multiply",
+          "back": "If E1 acts first, then E2, the result is E2 E1 A. | Use: Read the operation sequence from right to left in a product.",
+          "main": false
+        },
+        {
+          "front": "How does the augmented inverse algorithm work",
+          "back": "Reduce [A : I] to [I : A^-1] using entire rows. If the left side cannot become I, A is singular. | Use: Find an inverse without cofactors.",
+          "main": true
+        },
+        {
+          "front": "How do you factor A from its reduction to I",
+          "back": "If Ek ... E1 A=I, then A=E1^-1 ... Ek^-1. Exactly the invertible matrices are products of elementary matrices. | Use: Reconstruct A by undoing the reduction.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: find only column j of an inverse",
+          "back": "Solve Ax=e_j, where e_j is column j of I. The solution is column j of A^-1. | Works when: A is invertible and one column suffices. | Does NOT work when: A is singular or you use a row of the inverse instead.",
+          "main": false
+        },
+        {
+          "front": "How do you find row i of an inverse without all other rows",
+          "back": "Solve A^T y=e_i. Then y^T is row i of A^-1, since y^T A equals row i of I. | Use: For a triangular A, solve the transposed triangular system by substitution.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.6",
+      "title": "1.6 More on Linear Systems and Invertible Matrices",
+      "cards": [
+        {
+          "front": "Which linear-system statements are equivalent to square A being invertible",
+          "back": "RREF(A)=I; Ax=0 has only x=0; Ax=b is consistent for every b; Ax=b has exactly one solution for every b. | Use: Use any one condition to infer the others for square A.",
+          "main": true
+        },
+        {
+          "front": "What is the solution formula for nonsingular Ax=b",
+          "back": "x=A^-1 b, with b on the right. | Use: Reuse an available inverse for several right-hand sides.",
+          "main": false
+        },
+        {
+          "front": "How do you solve several systems with the same A at once",
+          "back": "Reduce [A : b1 : b2 : ...] together and interpret each right-hand side separately. | Use: Reuse row operations even when only some systems are consistent.",
+          "main": false
+        },
+        {
+          "front": "How do all solutions of Ax=b relate",
+          "back": "If p is one solution, all solutions are p+h with Ah=0. The difference of any two solutions is homogeneous. | Use: Generate another solution without fresh elimination.",
+          "main": false
+        },
+        {
+          "front": "What does a one-sided inverse prove for square matrices",
+          "back": "If square matrices of the same size satisfy AB=I, then BA=I and B=A^-1. | Use: Do not extend this implication to rectangular matrices.",
+          "main": false
+        },
+        {
+          "front": "What does an invertible square product imply about its factors",
+          "back": "For square A,B of equal size, AB is invertible exactly when both factors are invertible. | Use: Infer singularity of a product from either singular factor.",
+          "main": true
+        },
+        {
+          "front": "Shortcut: find conditions on a right-hand side",
+          "back": "Row-reduce [A : b] symbolically. For every zero coefficient row, set its transformed RHS to zero. | Works when: b contains parameters and consistency is the question. | Does NOT work when: you impose conditions using the original rather than transformed RHS.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.7",
+      "title": "1.7 Diagonal, Triangular, and Symmetric Matrices",
+      "cards": [
+        {
+          "front": "How do diagonal matrices multiply and take powers",
+          "back": "Multiply matching diagonal entries; D^k has each diagonal entry raised to k for positive integers k. | Use: Compute powers without full matrix multiplication.",
+          "main": false
+        },
+        {
+          "front": "When is a diagonal matrix invertible",
+          "back": "Exactly when every diagonal entry is nonzero; its inverse has their reciprocals on the diagonal. | Use: Invert diagonal matrices entry by entry, but only on the diagonal.",
+          "main": false
+        },
+        {
+          "front": "What makes a matrix upper or lower triangular",
+          "back": "Upper means all entries below the diagonal vanish; lower means all above vanish. Transposing exchanges the two classes. | Use: A zero on the diagonal does not disqualify a triangular matrix.",
+          "main": false
+        },
+        {
+          "front": "Which operations preserve triangular shape",
+          "back": "Sums and products of upper triangular matrices stay upper triangular; similarly for lower. An invertible triangular matrix's inverse keeps its type. | Use: Rule out impossible product or inverse shapes.",
+          "main": true
+        },
+        {
+          "front": "How do you recognize symmetry or skew-symmetry",
+          "back": "Symmetric: A^T=A. Skew-symmetric: A^T=-A, so real diagonal entries must be zero. | Use: Match entries across the diagonal to solve for parameters.",
+          "main": true
+        },
+        {
+          "front": "When is a product of two real symmetric matrices symmetric",
+          "back": "AB is symmetric exactly when AB=BA, since (AB)^T=BA. | Use: Do not assume a product inherits symmetry from its factors.",
+          "main": false
+        },
+        {
+          "front": "Which transpose-products are automatically symmetric",
+          "back": "A^T A and AA^T are symmetric for every real rectangular A. | Use: Rule out restrictions on A's entries when symmetry alone is requested.",
+          "main": false
+        },
+        {
+          "front": "How do sums, inverses and powers behave for symmetric matrices",
+          "back": "Sums and scalar multiples are symmetric; integer positive powers are symmetric, and A^-1 is symmetric if it exists. | Use: Check structure without multiplying entries.",
+          "main": false
+        },
+        {
+          "front": "Which combinations of a real square matrix with its transpose have fixed symmetry",
+          "back": "A+A^T is symmetric; A-A^T is skew-symmetric. A=(A+A^T)/2+(A-A^T)/2 splits into symmetric and skew parts. | Use: Recognize these patterns even if A is neither symmetric nor skew-symmetric.",
+          "main": false
+        },
+        {
+          "front": "When does a diagonal matrix commute with every matrix of its size",
+          "back": "Exactly when every diagonal entry is equal, so D=cI. Left multiplication scales rows; right multiplication scales columns. | Use: Compare a single off-diagonal matrix unit to see why unequal factors fail.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "2.1",
+      "title": "2.1 Determinants by Cofactor Expansion",
+      "cards": [
+        {
+          "front": "Determinant of a 1 by 1 or 2 by 2 matrix",
+          "back": "det([a])=a; det([[a,b],[c,d]])=ad-bc. | Use: Use these as the base cases of cofactor expansion.",
+          "main": false
+        },
+        {
+          "front": "What is the minor Mij",
+          "back": "Delete row i and column j, then take the determinant of what remains. | Use: Keep the original matrix order; the minor is a number, not the remaining matrix.",
+          "main": false
+        },
+        {
+          "front": "How do you get cofactor Cij from Mij",
+          "back": "Cij=(-1)^(i+j) Mij; signs start + in the top left and alternate in both directions. | Use: Apply the sign after computing the minor, even if the original entry is zero.",
+          "main": true
+        },
+        {
+          "front": "What is a cofactor expansion",
+          "back": "Along row i, sum aij*Cij over j; along column j, sum aij*Cij over i. | Use: Use entries and cofactors from the same row or column.",
+          "main": true
+        },
+        {
+          "front": "What does the 3 by 3 diagonal pattern compute",
+          "back": "For rows (a,b,c),(d,e,f),(g,h,i), det=aei+bfg+cdh-ceg-bdi-afh. | Use: Use this six-term pattern only for 3 by 3 determinants.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: choose the cheapest cofactor expansion",
+          "back": "Pick the row or column with the most zeros. For its nonzero entries only, multiply entry, checkerboard sign and minor. | Works when: a sparse row or column makes the minors cheap. | Does NOT work when: you omit the sign or choose entries from mixed rows and columns.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: determinant of a triangular matrix",
+          "back": "Multiply the main diagonal entries, including their signs. | Works when: the square matrix is upper or lower triangular, including diagonal. | Does NOT work when: there are nonzero entries on both sides and no further justification.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "2.2 Evaluating Determinants by Row Reduction",
+      "cards": [
+        {
+          "front": "How does interchanging rows affect a determinant",
+          "back": "One interchange reverses the sign. An even number leaves the sign unchanged. | Use: Track swap parity when pivoting; the same rule holds for columns.",
+          "main": false
+        },
+        {
+          "front": "How does scaling one row affect a determinant",
+          "back": "Replacing one row by k times itself multiplies the determinant by k. | Use: If a common factor is pulled outside one row, count that factor once.",
+          "main": true
+        },
+        {
+          "front": "Which row replacements preserve the determinant",
+          "back": "Adding a multiple of a different row to one row leaves the determinant unchanged. The column analogue also holds. | Use: Create zeros without rescaling pivots.",
+          "main": true
+        },
+        {
+          "front": "What is the determinant of an elementary matrix",
+          "back": "Start from det(I)=1: a swap gives -1, a scale by k gives k, and a row addition gives 1. | Use: Read det(E) from the operation defining E.",
+          "main": false
+        },
+        {
+          "front": "Does transposition change a determinant",
+          "back": "det(A^T)=det(A) for square A. | Use: Convert a column computation into a row computation without changing the value.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: recover the original determinant after elimination",
+          "back": "If the operations taking A to U multiply det by f, then det(A)=det(U)/f; f includes all swap signs and row scales. | Works when: U is triangular and each recorded scale is nonzero. | Does NOT work when: you multiply by f again or silently normalize pivots.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: spot a zero determinant before expanding",
+          "back": "A zero row or two proportional rows force det=0; the same holds for columns. | Works when: you can see an exact dependence. | Does NOT work when: rows merely share some entries or are nearly proportional.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "2.3",
+      "title": "2.3 Properties of Determinants; Cramer's Rule",
+      "cards": [
+        {
+          "front": "What is the determinant of a product",
+          "back": "det(AB)=det(A)det(B) for square matrices of the same size; in particular det(AB)=det(BA). | Use: Factor a determinant expression without computing the product.",
+          "main": true
+        },
+        {
+          "front": "What determinant test detects singularity",
+          "back": "Square A is invertible exactly when det(A) is nonzero. | Use: For a parameter-dependent matrix set det(A)=0 to find singular cases.",
+          "main": false
+        },
+        {
+          "front": "What are the determinant rules for inverse and powers",
+          "back": "det(A^-1)=1/det(A); det(A^m)=det(A)^m for positive integer m. Negative powers require invertibility. | Use: Reduce matrix powers and inverses to scalar arithmetic.",
+          "main": false
+        },
+        {
+          "front": "Is det(A+B) generally det(A)+det(B)",
+          "back": "No. The determinant is linear in just one row or column at a time when all others are fixed. | Use: Split one vector sum, not a whole matrix sum.",
+          "main": false
+        },
+        {
+          "front": "How does determinant linearity handle several column combinations",
+          "back": "Expand one column at a time, discard terms with repeated columns, and fix signs for permutations. | Use: Express a new determinant in terms of one known determinant.",
+          "main": false
+        },
+        {
+          "front": "What is the adjoint (adjugate) of A",
+          "back": "adj(A) is the transpose of the cofactor matrix; entry (i,j) is Cji. | Use: For one requested entry, delete row j and column i of A, not the reverse.",
+          "main": false
+        },
+        {
+          "front": "Which adjoint identity holds even if A is singular",
+          "back": "A adj(A)=adj(A) A=det(A) I. | Use: If det(A)=0 the product vanishes; adj(A) itself need not vanish.",
+          "main": false
+        },
+        {
+          "front": "What is the inverse formula using adj(A)",
+          "back": "A^-1=adj(A)/det(A). Equivalently, adj(A)=det(A) A^-1 when A is invertible. | Use: Use when cofactors or the inverse are already supplied.",
+          "main": true
+        },
+        {
+          "front": "What is det(adj(A)) for n by n A, n >= 2",
+          "back": "det(adj(A))=det(A)^(n-1). | Use: Evaluate nested adjoint determinants without constructing the cofactor matrix.",
+          "main": false
+        },
+        {
+          "front": "What does Cramer's rule replace",
+          "back": "For square nonsingular Ax=b, xi=det(Ai)/det(A), where Ai replaces column i of A with b. | Use: Use for one unknown when the two determinants are easy.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: scale an entire determinant",
+          "back": "det(kA)=k^n det(A), since each of the n rows contributes k. | Works when: A is n by n and every entry is scaled. | Does NOT work when: only one row was scaled or the exponent is taken from a matrix power.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: get one inverse entry from the opposite cofactor",
+          "back": "(A^-1)ij=Cji/det(A). Compute just that signed minor. | Works when: A is invertible and det(A) is known or cheap. | Does NOT work when: you use Cij for an off-diagonal entry or det(A)=0.",
+          "main": false
+        },
+        {
+          "front": "What determinant constraint holds for a real skew-symmetric matrix of odd size",
+          "back": "If A^T=-A and n is odd, det(A)=det(A^T)=det(-A)=-det(A), so det(A)=0. | Use: Odd size is essential: an even-size skew-symmetric matrix can be invertible.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "5.1 Eigenvalues and Eigenvectors",
+      "cards": [
+        {
+          "front": "What makes v an eigenvector with eigenvalue lambda",
+          "back": "v must be nonzero and Av=lambda*v; lambda may be zero. | Use: Check proportionality of the entire image, including components where v is zero.",
+          "main": false
+        },
+        {
+          "front": "What is Anton's characteristic polynomial",
+          "back": "p(lambda)=det(lambda*I-A), monic of degree n for n by n A. Its roots solve the characteristic equation p(lambda)=0. | Use: Use the degree for matrix size; keep the sign convention for odd n.",
+          "main": true
+        },
+        {
+          "front": "How do you find an eigenspace basis",
+          "back": "Solve (lambda*I-A)x=0. Write the solution with independent free parameters; their direction vectors form a basis. | Use: The eigenspace includes 0, but 0 is not an eigenvector.",
+          "main": true
+        },
+        {
+          "front": "When is zero an eigenvalue",
+          "back": "Exactly when A is singular; the eigenspace for 0 is the solution space of Ax=0. | Use: Test for zero without finding all other eigenvalues.",
+          "main": false
+        },
+        {
+          "front": "Which combinations stay in one eigenspace",
+          "back": "Linear combinations of vectors with the same eigenvalue stay in its eigenspace; only nonzero results are eigenvectors. | Use: Do not combine vectors from different eigenspaces as if their eigenvalues matched.",
+          "main": false
+        },
+        {
+          "front": "How does a matrix power act on an eigenvector",
+          "back": "If Av=lambda*v, A^k v=lambda^k v for positive integers k. For invertible A, A^-1 v=(1/lambda)v. | Use: Scale each eigenvector term separately in a sum.",
+          "main": false
+        },
+        {
+          "front": "What if A and B share an eigenvector v",
+          "back": "If Av=a*v and Bv=b*v, then (A+B)v=(a+b)v and ABv=ab*v. | Use: Pair eigenvalues only for the same v, not just from two unordered lists.",
+          "main": false
+        },
+        {
+          "front": "What does shifting or scaling A do to an eigenpair",
+          "back": "(cA+dI)v=(c*lambda+d)v for each eigenpair of A. | Use: Read eigenvalues after a scalar multiple or diagonal shift.",
+          "main": false
+        },
+        {
+          "front": "Are eigenvalues preserved by row reduction",
+          "back": "No. Row operations preserve solutions of a homogeneous system, not characteristic roots. | Use: Reduce lambda*I-A to find vectors after fixing lambda; do not read eigenvalues off RREF(A).",
+          "main": false
+        },
+        {
+          "front": "Shortcut: read eigenvalues without expanding",
+          "back": "The eigenvalues are the diagonal entries, with repeats counted. | Works when: A is triangular in its given form. | Does NOT work when: only a row-equivalent matrix is triangular.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: screen eigenvalue choices with trace and determinant",
+          "back": "Counting multiplicity, eigenvalues sum to tr(A) and multiply to det(A). For 2 by 2, p(t)=t^2-tr(A)t+det(A). | Works when: all n roots are counted, including complex ones. | Does NOT work when: you assume sum and product alone determine three or more roots.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: recover an eigenvalue from one row",
+          "back": "For vi nonzero, lambda=(row i of A times v)/vi. Choose the cheapest such row. | Works when: v is given as an eigenvector. | Does NOT work when: vi=0 or you treat one matching row as proof that v is an eigenvector.",
+          "main": false
+        },
+        {
+          "front": "How do the coefficients of p(t) reveal trace and determinant",
+          "back": "In p(t)=det(tI-A), the coefficient of t^(n-1) is -tr(A), and the constant term is (-1)^n det(A). | Use: Extract det(A) from a characteristic polynomial without factoring it.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "5.2 Diagonalization",
+      "cards": [
+        {
+          "front": "What does it mean to diagonalize A",
+          "back": "Find invertible P and diagonal D such that P^-1 A P=D, equivalently A=P D P^-1. | Use: Use the latter form to compute functions of A.",
+          "main": false
+        },
+        {
+          "front": "How are P and D paired",
+          "back": "Put independent eigenvectors in the columns of P; put their eigenvalues down D in the same order. AP=PD. | Use: Verify a proposed pair by testing its columns.",
+          "main": true
+        },
+        {
+          "front": "What is the eigenbasis criterion for diagonalizability",
+          "back": "An n by n matrix is diagonalizable over the chosen field exactly when it has n linearly independent eigenvectors there. | Use: Invertibility is a separate question: a diagonalizable matrix may have eigenvalue 0.",
+          "main": false
+        },
+        {
+          "front": "How do algebraic and geometric multiplicities differ",
+          "back": "Algebraic multiplicity is the root's multiplicity in p(t); geometric multiplicity is the eigenspace dimension, between 1 and the algebraic multiplicity. | Use: If p splits, A is diagonalizable exactly when they agree for every root.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: check only repeated eigenvalues for missing vectors",
+          "back": "Distinct eigenvalues have independent eigenvectors. Each simple root contributes one dimension automatically. | Works when: the characteristic polynomial splits over the working field. | Does NOT work when: you count a repeated root's multiplicity as its eigenspace dimension without checking.",
+          "main": false
+        },
+        {
+          "front": "How do you power a diagonalizable matrix",
+          "back": "A^k=P D^k P^-1. Only the diagonal entries are powered, not the entries of P. | Use: Handle a large positive integer power once P and D are known.",
+          "main": true
+        },
+        {
+          "front": "Which data are preserved by similarity",
+          "back": "If B=P^-1 A P, then A and B have the same characteristic polynomial, eigenvalues, trace and determinant. | Use: Distinguish similarity from arbitrary row equivalence.",
+          "main": false
+        },
+        {
+          "front": "How do eigenpairs solve a differential system y'=Ay",
+          "back": "Each real eigenpair gives a solution exp(lambda*t)v. With a real eigenbasis the general solution is the sum of ci*exp(lambda_i*t)vi. | Use: Given a mode with a missing component, impose Av=lambda*v; use y(0) to find the constants.",
+          "main": false
+        },
+        {
+          "front": "How do you find the modes of a coupled system y1'=a*y2, y2'=b*y1",
+          "back": "Use coefficient rows (0,a),(b,0). For ab>0 the two exponents are +/-sqrt(ab); choose a corresponding vector by solving a*v2=lambda*v1. | Use: Keep each vector with its own exponential when forming the general solution.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.5",
+      "title": "5.5 Dynamical Systems and Markov Chains",
+      "cards": [
+        {
+          "front": "How is a transition matrix oriented in Anton",
+          "back": "Pij is the probability of moving FROM state j TO state i. Entries are nonnegative and each column sums to 1. | Use: Fill one column at a time from the stated starting state.",
+          "main": false
+        },
+        {
+          "front": "What is a Markov state vector",
+          "back": "Its entries are nonnegative probabilities summing to 1. Certainty in state j is the unit column e_j. | Use: Translate an initial condition before multiplying by P.",
+          "main": false
+        },
+        {
+          "front": "How do you advance k transitions",
+          "back": "x(k)=P^k x(0), so x(k+1)=P x(k). Entry (i,j) of P^k is the k-step probability from j to i. | Use: Count elapsed steps, not named days; multiply vectors successively by hand.",
+          "main": true
+        },
+        {
+          "front": "What equations define a steady-state probability vector",
+          "back": "Solve (P-I)q=0 together with sum(qi)=1 and qi>=0. | Use: Normalize to total probability 1, not to Euclidean length 1.",
+          "main": true
+        },
+        {
+          "front": "What makes a stochastic matrix regular",
+          "back": "Some positive integer power has every entry strictly positive. P itself may contain zeros. | Use: Test small powers or show every state can reach every other in the same fixed number of steps.",
+          "main": false
+        },
+        {
+          "front": "What limit theorem holds for a regular stochastic matrix",
+          "back": "There is a unique steady-state q; every initial probability vector tends to q and each column of P^k tends to q. | Use: Read long-run fractions without computing large powers.",
+          "main": false
+        },
+        {
+          "front": "How do eigenmodes behave in a discrete dynamical system",
+          "back": "A mode c*v becomes c*lambda^k*v after k steps. Modes with abs(lambda)<1 decay; a lambda=1 mode persists. | Use: Track just the requested component or coefficient in a population model.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: balance a two-state chain",
+          "back": "If A switches to B with probability a, and B to A with b, balance a*qA=b*qB: qA=b/(a+b), qB=a/(a+b). | Works when: a+b>0; for a long-run limit check convergence. | Does NOT work when: you substitute stay probabilities for switch probabilities or assume an alternating chain converges.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "10.1",
+      "title": "10.1 Complex Numbers",
+      "cards": [
+        {
+          "front": "How do you read rectangular form",
+          "back": "For z=a+bi with a,b real, Re(z)=a and Im(z)=b, not bi. Two complex numbers agree exactly when both parts agree. | Use: Compare coefficients of 1 and i.",
+          "main": false
+        },
+        {
+          "front": "How do you add and multiply complex numbers",
+          "back": "Add real and imaginary parts separately. (a+bi)(c+di)=(ac-bd)+(ad+bc)i because i^2=-1. | Use: Reduce the result to rectangular form.",
+          "main": true
+        },
+        {
+          "front": "What is the complex conjugate",
+          "back": "For z=a+bi, conj(z)=a-bi; conjugating twice returns z. | Use: Reflect the point across the real axis.",
+          "main": false
+        },
+        {
+          "front": "How do z and its conjugate isolate its parts",
+          "back": "z+conj(z)=2Re(z); z-conj(z)=2i Im(z). | Use: Spot real or purely imaginary expressions without expanding them.",
+          "main": true
+        },
+        {
+          "front": "How does multiplication by i change rectangular components",
+          "back": "i(a+bi)=-b+ai. It rotates the point counterclockwise by pi/2. | Use: Track which part changes sign in a Re or Im identity.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: solve an equation involving z and conj(z)",
+          "back": "Set z=x+iy and conj(z)=x-iy; equate real parts and imaginary parts to get two real equations. | Works when: the unknown is complex and both coefficients x,y are real. | Does NOT work when: you treat z and its conjugate as unrelated unknowns without enforcing conjugacy.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: reduce an integer power of i",
+          "back": "Reduce the exponent modulo 4: remainders 0,1,2,3 give 1,i,-1,-i. | Works when: the base is exactly i. | Does NOT work when: the entire base is a sum such as 1+i.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "10.2",
+      "title": "10.2 Division of Complex Numbers",
+      "cards": [
+        {
+          "front": "What is the modulus of a complex number",
+          "back": "For z=a+bi, abs(z)=sqrt(a^2+b^2); z*conj(z)=abs(z)^2. | Use: Turn a conjugate product into a nonnegative real denominator.",
+          "main": false
+        },
+        {
+          "front": "What is the reciprocal of a nonzero complex number",
+          "back": "1/z=conj(z)/abs(z)^2. | Use: Invert a complex scalar without dividing its real and imaginary parts separately.",
+          "main": true
+        },
+        {
+          "front": "How do moduli behave under multiplication and division",
+          "back": "abs(zw)=abs(z)abs(w); abs(z/w)=abs(z)/abs(w) for w nonzero. | Use: Find a quotient's size without finding its argument.",
+          "main": false
+        },
+        {
+          "front": "How does conjugation distribute",
+          "back": "It respects sums and products, and conj(z/w)=conj(z)/conj(w) for w nonzero. | Use: Move conjugation inward before simplifying a quotient.",
+          "main": false
+        },
+        {
+          "front": "How do you recognize an always-real complex expression",
+          "back": "An expression E is real exactly when conj(E)=E. Real factors remain unchanged under conjugation. | Use: Check a proposed identity symbolically instead of trying a single example.",
+          "main": true
+        },
+        {
+          "front": "Shortcut: read off the parts of a complex quotient",
+          "back": "For (a+bi)/(c+di), the real numerator is ac+bd and the imaginary numerator is bc-ad; both divide by c^2+d^2. | Works when: a,b,c,d are real and c+di is nonzero. | Does NOT work when: you forget to change the sign of b first if the numerator is conjugated.",
+          "main": false
+        },
+        {
+          "front": "How do you divide a complex augmented row by its pivot",
+          "back": "Multiply the whole row, including its right-hand side, by the pivot's complex reciprocal. For pivot i use -i; for -i use i. | Use: Normalize complex pivots exactly during Gauss-Jordan elimination.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "10.3",
+      "title": "10.3 Polar Form of a Complex Number",
+      "cards": [
+        {
+          "front": "Rectangular to polar form: what determines r and theta",
+          "back": "z=r(cos(theta)+i sin(theta)); r=abs(z), cos(theta)=Re(z)/r and sin(theta)=Im(z)/r for z nonzero. | Use: Use both signs to locate the quadrant; tangent alone cannot distinguish opposite points.",
+          "main": false
+        },
+        {
+          "front": "Which argument does Anton call principal",
+          "back": "Choose -pi < theta <= pi. All arguments of nonzero z are theta+2*pi*k, k integer; 0 has no argument. | Use: Use pi rather than -pi on the negative real axis.",
+          "main": false
+        },
+        {
+          "front": "What exact values give the first-quadrant reference angles",
+          "back": "At pi/6, pi/4, pi/3 the cosine-sine pairs are (sqrt(3)/2,1/2), (sqrt(2)/2,sqrt(2)/2), (1/2,sqrt(3)/2). | Use: Restore signs from the quadrant before selecting an angle.",
+          "main": false
+        },
+        {
+          "front": "How do polar products and quotients combine",
+          "back": "Multiply radii and add angles for a product. Divide radii and subtract the denominator angle for a quotient with nonzero denominator. | Use: Use when both numbers are already in polar form.",
+          "main": false
+        },
+        {
+          "front": "What is De Moivre's formula",
+          "back": "[r(cos(theta)+i sin(theta))]^n=r^n(cos(n*theta)+i sin(n*theta)) for positive integers n. | Use: Raise a complex number to a power without a binomial expansion.",
+          "main": true
+        },
+        {
+          "front": "How do you list all nth roots of a nonzero number",
+          "back": "Use radius r^(1/n) and angles (theta+2*pi*k)/n for k=0,...,n-1. The roots are spaced 2*pi/n apart. | Use: Add 2*pi*k before dividing the angle, not after.",
+          "main": true
+        },
+        {
+          "front": "Shortcut: reduce a large power on the unit circle",
+          "back": "If theta=2*pi*p/q with integers p,q and q>0, reduce n modulo q before forming n*theta. | Works when: r=1, or you handle r^n separately. | Does NOT work when: you reduce the exponent on a nonunit radius as well.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.1",
+      "title": "3.1 Vectors in 2-Space, 3-Space, and n-Space",
+      "cards": [
+        {
+          "front": "Components of the vector from P to Q",
+          "back": "PQ=Q-P, terminal coordinates minus initial coordinates. | Use: Turn endpoints into a displacement; reversing them negates the vector.",
+          "main": false
+        },
+        {
+          "front": "How do vector addition and scalar multiplication act in R^n",
+          "back": "Add corresponding components; multiply every component by the scalar. A negative scalar reverses a nonzero vector's direction. | Use: Form linear combinations without mixing coordinate positions.",
+          "main": false
+        },
+        {
+          "front": "How do you recover an endpoint from a displacement",
+          "back": "If PQ=v, then Q=P+v and P=Q-v. | Use: Distinguish a point's position from a displacement.",
+          "main": false
+        },
+        {
+          "front": "Where is a point a fraction t of the way from P to Q",
+          "back": "P+t(Q-P)=(1-t)P+tQ. At t=0 you are at P; at t=1 you are at Q. | Use: Use a fraction from the named starting endpoint, not from the origin.",
+          "main": true
+        },
+        {
+          "front": "How do you recover a missing endpoint from its midpoint",
+          "back": "If M=(P+Q)/2, then Q=2M-P. | Use: Double the midpoint before subtracting the known endpoint.",
+          "main": true
+        },
+        {
+          "front": "Shortcut: reconstruct a parallelogram vertex",
+          "back": "Opposite vertices have equal diagonal sums: for cyclic A,B,C,D, A+C=B+D, so D=A+C-B. | Works when: the opposite pairs are correctly identified. | Does NOT work when: the points are not in cyclic order and you guess which ones are opposite.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "3.2 Norm, Dot Product, and Distance in Rn",
+      "cards": [
+        {
+          "front": "What are Euclidean length and distance",
+          "back": "For v=(v1,...,vn), norm(v)=sqrt(sum vi^2); d(u,v)=norm(u-v). | Use: Use differences, not absolute point coordinates, for distance.",
+          "main": false
+        },
+        {
+          "front": "How do you normalize a nonzero vector",
+          "back": "Divide v by norm(v); its negative is the opposite unit direction. norm(kv)=abs(k)norm(v). | Use: Keep the absolute value when scaling by a negative real number.",
+          "main": false
+        },
+        {
+          "front": "What are the two dot-product formulas",
+          "back": "u . v=sum ui*vi; for nonzero u,v it also equals norm(u)norm(v)cos(theta), 0<=theta<=pi. | Use: Compute from coordinates or recover the cosine from lengths.",
+          "main": true
+        },
+        {
+          "front": "What does the sign of a dot product tell you",
+          "back": "For nonzero vectors a positive dot gives an acute angle (or 0), zero gives a right angle, negative gives an obtuse angle (or pi). | Use: Classify an angle without evaluating arccos.",
+          "main": false
+        },
+        {
+          "front": "What algebra rules does the real dot product obey",
+          "back": "It is symmetric, distributes over sums, and scalar factors pull out. Also v . v=norm(v)^2. | Use: Expand a dot product when only norms and pairwise dots are known.",
+          "main": true
+        },
+        {
+          "front": "What does Cauchy-Schwarz bound",
+          "back": "abs(u . v)<=norm(u)norm(v); equality holds for linearly dependent vectors, including a zero vector. | Use: Reject impossible angle or dot-product choices.",
+          "main": false
+        },
+        {
+          "front": "What is the triangle inequality for vectors",
+          "back": "norm(u+v)<=norm(u)+norm(v). Equality requires the nonzero vectors to point in the same direction, or one vector to vanish. | Use: Bound a sum's length without coordinates.",
+          "main": false
+        },
+        {
+          "front": "What is the parallelogram identity",
+          "back": "norm(u+v)^2+norm(u-v)^2=2norm(u)^2+2norm(v)^2. | Use: Add squared lengths of sum and difference to eliminate the cross term.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: compute a norm from lengths and one dot product",
+          "back": "norm(a*u+b*v)^2=a^2 norm(u)^2+2ab(u . v)+b^2 norm(v)^2. Take the nonnegative square root last. | Works when: u,v are real Euclidean vectors. | Does NOT work when: you drop the cross term without knowing a*b*(u . v)=0.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "3.3 Orthogonality",
+      "cards": [
+        {
+          "front": "What does orthogonality to a spanning set imply",
+          "back": "If w is orthogonal to every generator, it is orthogonal to every linear combination of them. | Use: Check only generators; orthogonality itself is not transitive.",
+          "main": false
+        },
+        {
+          "front": "What is the projection of u along nonzero v",
+          "back": "proj_v(u)=((u . v)/(v . v))*v. The denominator is squared length, not length. | Use: Find a vector component parallel to v; the scalar multiplier alone is not the answer.",
+          "main": true
+        },
+        {
+          "front": "What is the component perpendicular to v",
+          "back": "u-proj_v(u) is perpendicular to v, and the two components sum to u. | Use: Subtract off the parallel part, not the perpendicular part.",
+          "main": false
+        },
+        {
+          "front": "What changes if the projection direction is rescaled",
+          "back": "proj_(kv)(u)=proj_v(u) for real k nonzero, even negative; the oriented unit direction flips when k<0. | Use: Compare projections onto the same line.",
+          "main": false
+        },
+        {
+          "front": "How do you reflect u across a line through the origin",
+          "back": "If v directs the line, the reflection is 2proj_v(u)-u. | Use: Keep the parallel component and reverse the perpendicular component.",
+          "main": false
+        },
+        {
+          "front": "What is the point-to-hyperplane distance",
+          "back": "For n . x=d with n nonzero, distance from p is abs(n . p-d)/norm(n). The closest point is p-((n . p-d)/(n . n))*n. | Use: Use the absolute value for distance but not for the signed correction.",
+          "main": false
+        },
+        {
+          "front": "How do you find distance to a line in any R^n",
+          "back": "For L=p+t*v, v nonzero, set w=q-p. Distance is norm(w-proj_v(w)); the nearest point is p+proj_v(w). | Use: For parallel lines, choose q anywhere on the other line.",
+          "main": true
+        },
+        {
+          "front": "Shortcut: test for a right angle at a specified vertex",
+          "back": "Form the two outgoing edge vectors at that vertex. They meet at a right angle exactly when their dot product is zero. | Works when: both edge vectors are nonzero. | Does NOT work when: you dot position vectors instead of edges from the vertex.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: simplify orthogonality of a sum and a difference",
+          "back": "(u+v) . (u-v)=norm(u)^2-norm(v)^2. It vanishes exactly when the lengths match. | Works when: the same two real vectors appear with opposite signs. | Does NOT work when: you infer that u and v themselves must be orthogonal.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "3.4 The Geometry of Linear Systems",
+      "cards": [
+        {
+          "front": "What is the vector equation of a line",
+          "back": "x=p+t*v, t real, v nonzero. Its parametric equations are xi=pi+t*vi. | Use: Use any known point p and a direction parallel to the required line.",
+          "main": false
+        },
+        {
+          "front": "What is the vector equation of a plane",
+          "back": "x=p+s*u+t*v with u,v independent and s,t real. | Use: Two parameters alone do not guarantee a plane: parallel directions collapse it to a line.",
+          "main": false
+        },
+        {
+          "front": "How does a normal give a Cartesian plane equation",
+          "back": "In R^3, n . (x-p)=0 or n . x=n . p, n nonzero. | Use: Use a known point to get the constant; the normal is not an in-plane direction.",
+          "main": true
+        },
+        {
+          "front": "How can a line lie entirely in a plane",
+          "back": "For x=p+t*v and plane n . x=d, both n . p=d and n . v=0 must hold. | Use: Test a candidate plane with one point and one direction instead of many substitutions.",
+          "main": false
+        },
+        {
+          "front": "How do you parametrize a plane from one linear equation",
+          "back": "Select two free coordinates and solve for a coordinate with nonzero coefficient; collect a point and two direction vectors. | Use: Convert ax+by+cz=d into vector or parametric form.",
+          "main": false
+        },
+        {
+          "front": "What does one nontrivial linear equation describe in R^n",
+          "back": "An (n-1)-dimensional hyperplane, through the origin exactly when its constant is zero. | Use: An absent variable is free: an equation in x,y alone can still describe a plane in R^3.",
+          "main": false
+        },
+        {
+          "front": "How do you build a plane through a line and an outside point",
+          "back": "Take the line direction and the displacement from a point on the line to the outside point as spanning directions. | Use: If the additional point is on the line, it does not determine a unique plane.",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "3.5 Cross Product",
+      "cards": [
+        {
+          "front": "What direction and size does u x v have",
+          "back": "In R^3 it is perpendicular to u and v, oriented by the right-hand rule; norm(u x v)=norm(u)norm(v)sin(theta) for nonzero vectors. | Use: Use a zero cross product to detect parallel nonzero directions.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: compute a cross product with cyclic pairs",
+          "back": "u x v=(u2*v3-u3*v2, u3*v1-u1*v3, u1*v2-u2*v1). | Works when: both are ordered vectors in R^3. | Does NOT work when: you use the same unsigned minor pattern in the middle slot of a determinant expansion.",
+          "main": false
+        },
+        {
+          "front": "Which algebra rules govern the cross product",
+          "back": "It distributes and scalar factors pull out; v x u=-(u x v) and u x u=0. It is not associative. | Use: Simplify before expanding components; preserve factor order.",
+          "main": false
+        },
+        {
+          "front": "How are triangle and parallelogram areas related to the cross product",
+          "back": "With adjacent sides u,v the parallelogram area is norm(u x v); the triangle area is half that. | Use: For three vertices, subtract one common vertex to form the two sides.",
+          "main": true
+        },
+        {
+          "front": "What is the scalar triple product",
+          "back": "u . (v x w) equals the determinant with rows u,v,w. Its absolute value is parallelepiped volume; zero means the vectors are coplanar. | Use: Keep its sign only when orientation matters.",
+          "main": true
+        },
+        {
+          "front": "How do you get tetrahedron volume or height from three edges",
+          "back": "From a common vertex, V=abs(u . (v x w))/6. Relative to base edges v,w, height=abs(u . (v x w))/norm(v x w) for a nondegenerate base. | Use: Do not confuse triangular base area with parallelogram base area.",
+          "main": false
+        },
+        {
+          "front": "How do you get a normal from three noncollinear points",
+          "back": "For points p,q,r take n=(q-p) x (r-p); either sign is valid. | Use: Build a plane equation without solving for three unknown normal components.",
+          "main": false
+        },
+        {
+          "front": "What is Lagrange's identity for cross and dot products",
+          "back": "norm(u x v)^2=norm(u)^2 norm(v)^2-(u . v)^2. | Use: For two unit vectors, the squared cross length and squared dot product sum to 1.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "4.1 Real Vector Spaces",
+      "cards": [
+        {
+          "front": "What must be checked for a real vector space",
+          "back": "Addition is closed, commutative and associative, with a zero and additive inverses. Scalar multiplication is closed, associative with scalar products, has identity 1, and satisfies both distributive laws. | Use: For unusual operations, test the stated definitions, not ordinary arithmetic.",
+          "main": false
+        },
+        {
+          "front": "How do you find the zero vector under unusual addition",
+          "back": "Solve u (+) z=u for a fixed z that works for every u. If addition is commutative this also gives z (+) u=u. | Use: Under multiplication-as-addition the identity may be 1 or I rather than ordinary zero.",
+          "main": true
+        },
+        {
+          "front": "How do you find an additive negative under unusual addition",
+          "back": "Solve u (+) w=z for w, using the space's own additive identity z. | Use: Do not negate each entry unless the addition law warrants it.",
+          "main": true
+        },
+        {
+          "front": "Which distributive laws must scalar multiplication satisfy",
+          "back": "k(u+v)=ku+kv and (k+m)u=ku+mu, using the vector operations defined in the problem. | Use: Evaluate the two sides separately; these are different tests.",
+          "main": false
+        },
+        {
+          "front": "Which scalar identities can quickly disprove a vector-space claim",
+          "back": "Every vector space satisfies 0u=0_V, k0_V=0_V, 1u=u and (-1)u=-u. | Use: After identifying the true zero, look for a violation under modified multiplication.",
+          "main": false
+        },
+        {
+          "front": "How do you test associativity with a modified operation",
+          "back": "Compute (u (+) v) (+) w and u (+) (v (+) w) by applying the operation twice on each side. For scalars compare k(mu) with (km)u. | Use: A single unequal pair disproves an axiom, but matching examples do not prove one.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "4.2 Subspaces",
+      "cards": [
+        {
+          "front": "What is the subspace test",
+          "back": "A nonempty subset W of V is a subspace if closed under addition and multiplication by every real scalar, using V's operations. | Use: Check a typical pair and an arbitrary scalar; checking zero alone is not enough.",
+          "main": true
+        },
+        {
+          "front": "How can both closure tests be combined",
+          "back": "For nonempty W, require a*u+b*v in W for every u,v in W and all real a,b. | Use: Use one substitution for a homogeneous linear constraint.",
+          "main": false
+        },
+        {
+          "front": "What scalar and sum tests often expose a restricted set",
+          "back": "Try k=-1 for a sign restriction; for addition, choose allowed vectors in different parts of the set and add them. | Use: Report exactly which closure law fails, since one can hold without the other.",
+          "main": true
+        },
+        {
+          "front": "Which polynomial evaluation constraints define subspaces",
+          "back": "Within P_n, p(c)=0 is homogeneous and closed under linear combinations; p(c)=d with d nonzero excludes the zero polynomial. | Use: Treat evaluation as linear even though a polynomial need not be linear in x.",
+          "main": false
+        },
+        {
+          "front": "Which polynomial degree condition is stable under cancellation",
+          "back": "Degree at most n, with the zero polynomial included, defines P_n. Degree exactly n does not form a subspace. | Use: Use p and -p to expose loss of exact degree.",
+          "main": false
+        },
+        {
+          "front": "How do intersections and unions of subspaces behave",
+          "back": "An intersection is a subspace. The union of two subspaces is a subspace exactly when one contains the other. | Use: For a failed union, add one vector exclusive to each subspace.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: reject a shifted solution set",
+          "back": "Test the actual zero vector first: for Ax=b with b nonzero, A0=0 cannot equal b. | Works when: one counterexample suffices to reject subspace status. | Does NOT work when: zero belongs and you claim this alone proves it is a subspace.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "4.3 Spanning Sets",
+      "cards": [
+        {
+          "front": "What is span{v1,...,vk}",
+          "back": "All linear combinations c1*v1+...+ck*vk with arbitrary scalars. It is the smallest subspace containing the generators. | Use: Separate the finite list of generators from the entire space they generate.",
+          "main": false
+        },
+        {
+          "front": "How do you test whether a particular target is in a span",
+          "back": "Set the linear combination equal to the target; solve for its coefficients. One solution suffices, even if it is not unique. | Use: With coordinate columns, test consistency of [v1 ... vk : target].",
+          "main": true
+        },
+        {
+          "front": "How do you test whether vectors span all of R^m",
+          "back": "Place them as columns; the matrix must have a pivot in every row so every right-hand side is attainable. | Use: Do not confuse spanning with having a pivot in every column.",
+          "main": true
+        },
+        {
+          "front": "How do you compare two spans for equality",
+          "back": "Show each generator of each list belongs to the other span; then each subspace contains the other. | Use: One inclusion alone is insufficient.",
+          "main": false
+        },
+        {
+          "front": "How do you translate a polynomial or matrix span problem into coordinates",
+          "back": "Use a fixed order for coefficients or entries and match them, including zero positions. Use the same unknown weights for all positions. | Use: Turn polynomial identities or matrix equations into one scalar system.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: remove a redundant generator",
+          "back": "If one listed vector is a combination of the others, drop it without changing their span. | Works when: the combination uses only retained vectors. | Does NOT work when: the vector has a component unattainable from the rest.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "4.4 Linear Independence",
+      "cards": [
+        {
+          "front": "What is the definition of linear independence",
+          "back": "c1*v1+...+ck*vk=0 must force all ci=0. One relation with a nonzero coefficient proves dependence. | Use: Look for a relation, not merely a combination that equals some nonzero target.",
+          "main": true
+        },
+        {
+          "front": "How does elimination test independence of a list",
+          "back": "Place vectors in columns and solve the homogeneous system. A pivot in every column gives independence; a free variable gives a dependence relation. | Use: Keep the vector order so relation coefficients match their vectors.",
+          "main": true
+        },
+        {
+          "front": "Which list changes preserve independence or dependence",
+          "back": "Every subset of an independent list is independent; every list containing a dependent sublist is dependent. | Use: Reject lists containing zero or a repeated vector immediately.",
+          "main": false
+        },
+        {
+          "front": "When are two vectors linearly dependent",
+          "back": "At least one is a scalar multiple of the other; this includes a zero vector. | Use: Compare multiples across all components, including zero positions.",
+          "main": false
+        },
+        {
+          "front": "What does a nonzero Wronskian at one point prove",
+          "back": "For n sufficiently differentiable functions, form the determinant with derivative orders 0 through n-1 in the rows. A nonzero value at one point implies independence on the interval. | Use: A zero value at one point cannot establish dependence.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: test combinations of known independent vectors",
+          "back": "Write each new vector as a column of coefficients relative to the original list. Test independence of these shorter columns; for two columns of length two, test their determinant. | Works when: the original list is independent. | Does NOT work when: the original list already has a nontrivial relation.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.5",
+      "title": "4.5 Coordinates and Basis",
+      "cards": [
+        {
+          "front": "What makes an ordered list a basis",
+          "back": "It spans the space and is linearly independent. Every vector then has exactly one expansion in that order. | Use: A spanning list with redundant vectors cannot give unique coordinates.",
+          "main": false
+        },
+        {
+          "front": "What is the coordinate vector relative to B",
+          "back": "If B=(v1,...,vn) and x=c1*v1+...+cn*vn, then [x]_B=(c1,...,cn) written as a column. | Use: The entries are weights, not necessarily x's standard components.",
+          "main": false
+        },
+        {
+          "front": "How do you convert between standard and B coordinates",
+          "back": "For a basis of R^n let P=[v1 ... vn]. Then x=P[x]_B; solve Pc=x to get [x]_B. | Use: Use multiplication one way and a solve the other.",
+          "main": true
+        },
+        {
+          "front": "What are the standard bases for matrices and polynomials",
+          "back": "For M_mn use one matrix unit per entry (one 1, other entries 0); for P_n use (1,x,...,x^n). | Use: Write coefficient vectors in the stated order; include the constant term.",
+          "main": false
+        },
+        {
+          "front": "How do free parameters produce a basis of a constrained space",
+          "back": "Write every allowed object as a linear combination of its parameter objects; check that coefficients are unique and every object is covered. | Use: For patterned matrices, switch on one independent parameter at a time.",
+          "main": true
+        },
+        {
+          "front": "What happens to coordinates when the basis is reordered",
+          "back": "The same vector has its coefficients permuted to follow the new basis order. | Use: Match each weight to its basis vector before comparing choices.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.6",
+      "title": "4.6 Dimension",
+      "cards": [
+        {
+          "front": "What is the dimension of a finite-dimensional space",
+          "back": "The number of vectors in any basis; different bases have the same size, not necessarily the same elements. The zero space has dimension 0. | Use: Count basis vectors, not coordinates in the ambient space.",
+          "main": true
+        },
+        {
+          "front": "What dimensions should you know without reduction",
+          "back": "dim(R^n)=n, dim(P_n)=n+1 and dim(M_mn)=mn. | Use: Count standard basis objects, remembering the constant polynomial.",
+          "main": false
+        },
+        {
+          "front": "What happens to sets larger or smaller than dimension n",
+          "back": "More than n vectors must be dependent; fewer than n cannot span the whole space. | Use: Neither converse follows just by counting.",
+          "main": false
+        },
+        {
+          "front": "What can you infer about exactly n vectors in dimension n",
+          "back": "Spanning, independence and being a basis are equivalent for that list. | Use: Prove only the easiest one once the count matches the dimension.",
+          "main": true
+        },
+        {
+          "front": "How can you extend or shrink a list to a basis",
+          "back": "Extend an independent list by adding vectors outside its span; shrink a finite spanning list by removing dependent generators. | Use: Preserve independence while extending or preserve span while shrinking.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: count independent parameters in a patterned space",
+          "back": "Count free entries. For real n by n matrices, skew-symmetric gives n(n-1)/2; symmetric gives n(n+1)/2. | Works when: free entries determine the matrix uniquely and linearly. | Does NOT work when: the parameters are redundant or still constrained.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.8",
+      "title": "4.8 Row Space, Column Space, and Null Space",
+      "cards": [
+        {
+          "front": "Where do row, column and null spaces live",
+          "back": "For m by n A, row(A) is the span of its rows in R^n; col(A) is the span of its columns in R^m; null(A) consists of x in R^n with Ax=0. | Use: Use vector length to rule out the wrong ambient space.",
+          "main": true
+        },
+        {
+          "front": "Which spaces are unchanged by elementary row operations",
+          "back": "Row space and null space are unchanged. Column space can move, but dependence relations among corresponding columns are preserved. | Use: Use echelon form for relations, not as a substitute for the original column space.",
+          "main": false
+        },
+        {
+          "front": "How do you read off a row-space basis",
+          "back": "Take the nonzero rows of an echelon form of A; they span the row space and are independent. | Use: These may be reduced rows, unlike a pivot-column basis.",
+          "main": false
+        },
+        {
+          "front": "How do you find a basis consisting of original columns",
+          "back": "Find pivot column indices in echelon form and take those columns from the original A. | Use: Use this also to select an independent spanning subset of a given list.",
+          "main": false
+        },
+        {
+          "front": "How do you build a null-space basis from pivots",
+          "back": "In Ax=0 set one free variable to 1 and all other free variables to 0, solving for leading variables. Repeat for each free variable. | Use: If there are no free variables the null space is {0} with empty basis.",
+          "main": true
+        },
+        {
+          "front": "How are row space and null space related geometrically",
+          "back": "Ax=0 says every row has zero dot product with x. Thus null(A) is the orthogonal complement of row(A) in R^n. | Use: For orthogonality to the columns, use null(A^T) instead.",
+          "main": false
+        },
+        {
+          "front": "What right-hand sides can a matrix with r pivots attain",
+          "back": "All attainable b form col(A), of dimension r. If r<m, some b in R^m cannot be reached; if r=m, every b can. | Use: Distinguish an unreachable output from a free input variable.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: count pivot and null-space dimensions",
+          "back": "For m by n A with r pivots, dim(row(A))=dim(col(A))=r and dim(null(A))=n-r. Thus rank + nullity = number of columns. | Works when: you count coefficient pivots of A. | Does NOT work when: you use m-r for nullity or count the augmented column.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "6.3",
+      "title": "6.3 Gram–Schmidt Process; QR-Decomposition",
+      "cards": [
+        {
+          "front": "What is an orthonormal set",
+          "back": "Its vectors are pairwise orthogonal and each has norm 1. Every orthogonal set of nonzero vectors is independent. | Use: An orthonormal set is a basis only for a space it spans.",
+          "main": false
+        },
+        {
+          "front": "What is the coefficient along an orthogonal basis vector",
+          "back": "For nonzero orthogonal basis vectors vi, ci=<u,vi>/<vi,vi>. For orthonormal vi this is just <u,vi>. | Use: Use the specified inner product; ordinary dots apply in Euclidean coordinates.",
+          "main": true
+        },
+        {
+          "front": "How do you project onto a subspace with an orthogonal basis",
+          "back": "Sum (<u,vi>/<vi,vi>)*vi over the basis. The residual is orthogonal to the whole subspace. | Use: For a nonorthogonal spanning list, orthogonalize first; adding raw projections is wrong.",
+          "main": false
+        },
+        {
+          "front": "What is one Gram-Schmidt step",
+          "back": "Keep w1=v1. Subtract from vk its projections onto every earlier orthogonal wj: wk=vk-sum_j(<vk,wj>/<wj,wj>)*wj. Normalize for an orthonormal basis. | Use: Use the previously constructed wj, not the original vj.",
+          "main": true
+        },
+        {
+          "front": "What does a zero residual in Gram-Schmidt mean",
+          "back": "The current input lies in the span of the preceding inputs; normalization is impossible. For a spanning list, skip it and continue. | Use: An independent input list never gives a zero residual in exact arithmetic.",
+          "main": false
+        },
+        {
+          "front": "What are the factors in a thin QR decomposition",
+          "back": "For m by n A with independent columns, A=QR, Q has n orthonormal columns in R^m, and R=Q^T A is n by n upper triangular. | Use: With Gram-Schmidt normalization, the diagonal of R is positive.",
+          "main": false
+        },
+        {
+          "front": "What identities characterize a real orthogonal matrix",
+          "back": "For square Q, Q^T Q=I, Q^-1=Q^T and det(Q)=+1 or -1. Multiplication by Q preserves lengths and dot products. | Use: A rectangular Q with orthonormal columns has Q^T Q=I but need not have QQ^T=I.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: postpone radicals in Gram-Schmidt",
+          "back": "Keep orthogonal directions unnormalized; use their squared norms in projection denominators. Normalize at the end. | Works when: only an orthonormal basis for the span is needed. | Does NOT work when: you use unit-vector coefficients before normalizing.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "10.13",
+      "title": "10.13 Cryptography",
+      "cards": [
+        {
+          "front": "Which alphabet convention is used in this Hill deck",
+          "back": "A=1, B=2, ..., Y=25, Z=26 (residue 0), with letters grouped as column vectors. This matches the keyed sample, SE1-Q13. | Use: Map residue 0 back to Z; change convention only if explicitly instructed.",
+          "main": false
+        },
+        {
+          "front": "How do you encode and decode a Hill block",
+          "back": "For key K and plaintext column p, c=Kp modulo 26; decode with p=K^-1 c modulo 26. Keep letter order within each block. | Use: Group letters to match the key size and reduce each output entry separately.",
+          "main": true
+        },
+        {
+          "front": "Which Hill keys have a modular inverse",
+          "back": "Exactly those with gcd(det(K),26)=1: the determinant is neither even nor divisible by 13. | Use: A nonzero real determinant is not enough modulo 26.",
+          "main": false
+        },
+        {
+          "front": "How do you invert a 2 by 2 Hill key by hand",
+          "back": "For K=[[a,b],[c,d]], find s with s*(ad-bc)=1 modulo 26. Then K^-1=s[[d,-b],[-c,a]] modulo 26. | Use: Use a modular inverse, not ordinary division; add or subtract 26 to reduce residues.",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "MATLAB",
+      "title": "MATLAB MATLAB commands",
+      "cards": [
+        {
+          "front": "How do you enter a matrix or a stepped row vector",
+          "back": "Use spaces or commas between columns and semicolons between rows: [1 0; 3 4]. The form start:step:stop generates a row up to the bound. | Use: For odd integers starting at 5, use a step of 2.",
+          "main": true
+        },
+        {
+          "front": "What do A(:,j), A(i,:) and A(i,j) select",
+          "back": "All rows of column j, all columns of row i, and a single entry, respectively. Indices start at 1. | Use: Use the colon for the dimension you keep in full.",
+          "main": false
+        },
+        {
+          "front": "How do you select entries satisfying two bounds",
+          "back": "For a vector, A(A>lo & A<hi) returns entries strictly between lo and hi. Use >= or <= for inclusive bounds. | Use: Use elementwise logical AND, not a chained inequality.",
+          "main": false
+        },
+        {
+          "front": "How does MATLAB distinguish matrix and elementwise multiplication",
+          "back": "A*B is a matrix product; A.*B multiplies corresponding elements for equal-size arrays (or compatible sizes by expansion). | Use: For equal-length column vectors, A.*B returns a column, not a dot product.",
+          "main": true
+        },
+        {
+          "front": "How do you square a vector's components versus a square matrix",
+          "back": "x.^2 squares each entry; A^2 is A*A, not entrywise squaring. | Use: The dot changes the operation, not the exponent.",
+          "main": false
+        },
+        {
+          "front": "What is the difference between A' and A.'",
+          "back": "A' is the conjugate transpose; A.' is the transpose without conjugation. They agree for real A. | Use: Check the distinction whenever entries include i.",
+          "main": false
+        },
+        {
+          "front": "What does rref(A) return",
+          "back": "The reduced row echelon form of A. Use rref([A b]) to row-reduce an augmented system. | Use: Appending b is not automatic.",
+          "main": false
+        },
+        {
+          "front": "Which command solves a nonsingular square system Ax=b",
+          "back": "A\\b solves for x directly; inv(A) returns the inverse matrix, not the solution vector. | Use: Choose backslash for a solve and inv only when the inverse itself is requested.",
+          "main": false
+        },
+        {
+          "front": "What do det(A) and eig(A) return",
+          "back": "det(A) is a scalar determinant; eig(A) gives a column of eigenvalues. With [V,D]=eig(A), V's columns match the diagonal entries of D. | Use: Use on square matrices; do not assume a particular eigenvalue order.",
+          "main": false
+        },
+        {
+          "front": "How do you get the dimensions of a matrix product",
+          "back": "size(A*B) returns [number_of_rows number_of_columns] if the product exists. | Use: Distinguish the product's dimensions from its number of elements.",
+          "main": false
+        },
+        {
+          "front": "How do you build a tiled identity block",
+          "back": "repmat(eye(k),r,c) tiles a k by k identity r times vertically and c times horizontally. | Use: The result is (r*k) by (c*k), not necessarily an identity matrix.",
+          "main": false
+        },
+        {
+          "front": "Which commands give a cross product or complex modulus",
+          "back": "cross(u,v) gives the cross product of 3-component vectors; abs(z) gives the complex modulus. | Use: Use abs, not real or imag, for distance from the complex origin.",
+          "main": false
+        },
+        {
+          "front": "How do you time a matrix-power computation",
+          "back": "tic; B=A^4; toc starts the timer, performs the matrix power, then reports elapsed time. | Use: Put the computation between tic and toc; a semicolon suppresses printing B.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: predict one entry of A*B' by hand",
+          "back": "For real A and B, dot row i of A with row j of B to obtain entry (i,j). | Works when: the product uses B' and the column counts match. | Does NOT work when: B is complex and you omit conjugation, or the product is A*B instead.",
+          "main": false
+        }
+      ]
+    }
+  ]
+}
