@@ -138,7 +138,7 @@ const views = {
     const current = categories.find(label => filterKey(label) === filter) || 'All';
     const visible = notes.filter(note => current === 'All' || note.category === current);
     return `${heading('Logbook', 'Field notes & images.', 'I keep notes on things like getting a conveyor’s timing right and giving a rover a reason to stop. I’ve put the photos and drawings here too.')}
-    <section><h2>Field notes</h2>${filters('logbook', categories, current, visible.length, 'note')}
+    <section><h2 style="position:relative">Field notes<a href="flashcards/" aria-label="Study" style="position:absolute;right:0;bottom:0;width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:.18"></a></h2>${filters('logbook', categories, current, visible.length, 'note')}
     <div class="note-index">${visible.map(note => {
       const firstParagraph = note.paragraphs[0] || '';
       const teaser = firstParagraph.match(/^.*?[.!](?=\s|$)/)?.[0] || firstParagraph;

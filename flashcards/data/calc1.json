@@ -1,0 +1,2342 @@
+{
+  "course": "calc1",
+  "title": "Calc 1",
+  "lessons": [
+    {
+      "id": "App D",
+      "title": "App D Trigonometry",
+      "cards": [
+        {
+          "front": "Radian measure",
+          "back": "θ = s/r for a central angle subtending arc length s on a circle of radius r. | Convert an arc length into an angle.",
+          "main": false
+        },
+        {
+          "front": "Degrees to radians",
+          "back": "180° = π radians. | Multiply degrees by π/180.",
+          "main": false
+        },
+        {
+          "front": "Circular sector area",
+          "back": "A = r²θ/2 for θ ≥ 0 in radians. | Find the area swept out by a radius.",
+          "main": false
+        },
+        {
+          "front": "Unit-circle coordinates",
+          "back": "The point at angle θ is (cos θ, sin θ). | Read signs from the quadrant.",
+          "main": false
+        },
+        {
+          "front": "Right-triangle ratios",
+          "back": "sin θ = opposite/hypotenuse, cos θ = adjacent/hypotenuse, tan θ = opposite/adjacent. | Use with an acute angle in a right triangle.",
+          "main": false
+        },
+        {
+          "front": "Reciprocal trig functions",
+          "back": "sec x = 1/cos x, csc x = 1/sin x, cot x = 1/tan x where the displayed reciprocals exist. | Convert reciprocal functions before simplifying.",
+          "main": false
+        },
+        {
+          "front": "Tangent and cotangent",
+          "back": "tan x = sin x/cos x and cot x = cos x/sin x wherever their denominators are nonzero. | Find all solutions without dividing away zeros.",
+          "main": false
+        },
+        {
+          "front": "Exact first-quadrant values",
+          "back": "At 0, π/6, π/4, π/3, π/2 the sine values are 0, 1/2, √2/2, √3/2, 1. Cosine uses the reverse order. | Evaluate special angles using a reference angle.",
+          "main": true
+        },
+        {
+          "front": "Pythagorean identity",
+          "back": "sin²x + cos²x = 1. | Recover the missing trig value using its quadrant sign.",
+          "main": true
+        },
+        {
+          "front": "Secant identity",
+          "back": "1 + tan²x = sec²x when cos x ≠ 0. | Replace a squared secant or tangent.",
+          "main": false
+        },
+        {
+          "front": "Cosecant identity",
+          "back": "1 + cot²x = csc²x when sin x ≠ 0. | Simplify a squared cosecant or cotangent.",
+          "main": false
+        },
+        {
+          "front": "Trig parity",
+          "back": "Cosine and secant are even. Sine, cosecant, tangent and cotangent are odd. | Reduce negative angles.",
+          "main": false
+        },
+        {
+          "front": "Trig periods",
+          "back": "Sine, cosine, secant and cosecant repeat every 2π. Tangent and cotangent repeat every π. | Extend solutions through all periods.",
+          "main": false
+        },
+        {
+          "front": "Sine addition and subtraction",
+          "back": "sin(a ± b) = sin a cos b ± cos a sin b. | Expand a shifted angle.",
+          "main": false
+        },
+        {
+          "front": "Cosine addition and subtraction",
+          "back": "cos(a ± b) = cos a cos b ∓ sin a sin b. | Evaluate a sum or difference of angles.",
+          "main": false
+        },
+        {
+          "front": "Tangent addition and subtraction",
+          "back": "tan(a ± b) = (tan a ± tan b)/(1 ∓ tan a tan b) wherever both sides exist. | Combine two known tangents.",
+          "main": false
+        },
+        {
+          "front": "Double-angle sine",
+          "back": "sin(2x) = 2 sin x cos x. | Factor equations involving two angles.",
+          "main": false
+        },
+        {
+          "front": "Double-angle cosine",
+          "back": "cos(2x) = cos²x − sin²x = 2cos²x − 1 = 1 − 2sin²x. | Choose the form involving the known function.",
+          "main": false
+        },
+        {
+          "front": "Power reduction",
+          "back": "cos²x = (1 + cos(2x))/2 and sin²x = (1 − cos(2x))/2. | Replace a squared trig function with a double angle.",
+          "main": false
+        },
+        {
+          "front": "Product of sines",
+          "back": "sin a sin b = [cos(a − b) − cos(a + b)]/2. | Rewrite a product as a difference.",
+          "main": false
+        },
+        {
+          "front": "Product of cosines",
+          "back": "cos a cos b = [cos(a − b) + cos(a + b)]/2. | Rewrite a product as a sum.",
+          "main": false
+        },
+        {
+          "front": "Product of sine and cosine",
+          "back": "sin a cos b = [sin(a + b) + sin(a − b)]/2. | Convert mixed trig products.",
+          "main": false
+        },
+        {
+          "front": "Law of sines",
+          "back": "a/sin A = b/sin B = c/sin C, with each side opposite its named angle. | Use a known side and opposite angle.",
+          "main": false
+        },
+        {
+          "front": "Law of cosines",
+          "back": "c² = a² + b² − 2ab cos C. | Find a side from two sides and their included angle.",
+          "main": false
+        },
+        {
+          "front": "Triangle area from included angle",
+          "back": "K = ab sin C/2. | Use two sides enclosing angle C.",
+          "main": false
+        },
+        {
+          "front": "Heron's formula",
+          "back": "K = √[s(s − a)(s − b)(s − c)], where s = (a + b + c)/2. | Find area from three sides.",
+          "main": false
+        },
+        {
+          "front": "Scaled sinusoid",
+          "back": "For A sin(Bx) or A cos(Bx) with A,B nonzero, amplitude is |A| and period is 2π/|B|. | Match a scaled or reflected graph.",
+          "main": false
+        },
+        {
+          "front": "Zeros of sine and cosine",
+          "back": "sin x = 0 exactly at x = kπ and cos x = 0 exactly at x = π/2 + kπ for integers k. | Find forbidden inputs in tangent or reciprocal functions.",
+          "main": false
+        },
+        {
+          "front": "Ranges of trig functions",
+          "back": "Sine and cosine have range [−1,1], tangent and cotangent take every real value, and secant and cosecant have |y| ≥ 1. | Reject impossible solutions of trig equations.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "1.5",
+      "title": "1.5 Inverse Functions and Logarithms",
+      "cards": [
+        {
+          "front": "One-to-one function",
+          "back": "f(a) = f(b) implies a = b for inputs in the domain. | Decide whether an inverse function exists.",
+          "main": false
+        },
+        {
+          "front": "Horizontal line test",
+          "back": "A function is one-to-one exactly when each horizontal line meets its graph at most once. | Test invertibility from a graph.",
+          "main": false
+        },
+        {
+          "front": "Inverse function value",
+          "back": "f⁻¹(b) = a exactly when f(a) = b for a one-to-one f. | Look up the input for a given output.",
+          "main": true
+        },
+        {
+          "front": "Inverse domain and range",
+          "back": "The domain of f⁻¹ is the range of f, and its range is the domain of f. | Restrict a proposed inverse formula.",
+          "main": false
+        },
+        {
+          "front": "Inverse cancellation",
+          "back": "f⁻¹(f(x)) = x on the domain of f and f(f⁻¹(y)) = y on its range. | Simplify a composition in the correct order.",
+          "main": false
+        },
+        {
+          "front": "Finding an inverse formula",
+          "back": "Solve y = f(x) for x in the original domain, then exchange x and y. | Invert a one-to-one equation algebraically.",
+          "main": true
+        },
+        {
+          "front": "Graph of an inverse",
+          "back": "Reflect the graph of f across y = x to graph f⁻¹. | Exchange the coordinates of a known point.",
+          "main": false
+        },
+        {
+          "front": "Logarithm definition",
+          "back": "For a > 0, a ≠ 1, log_a x = y exactly when a^y = x. Its domain is x > 0. | Find the domain of every logarithm before solving.",
+          "main": false
+        },
+        {
+          "front": "Log product law",
+          "back": "log_a(uv) = log_a u + log_a v for u,v > 0 and valid base a. | Combine a sum of logarithms.",
+          "main": false
+        },
+        {
+          "front": "Log quotient law",
+          "back": "log_a(u/v) = log_a u − log_a v for u,v > 0 and valid base a. | Combine a difference of logarithms.",
+          "main": false
+        },
+        {
+          "front": "Log power law",
+          "back": "log_a(u^r) = r log_a u for u > 0 and valid base a. | Bring down an exponent.",
+          "main": false
+        },
+        {
+          "front": "Natural logarithm cancellation",
+          "back": "ln x = log_e x, so ln(e^t) = t for real t and e^(ln x) = x for x > 0. | Undo a natural logarithm or exponential.",
+          "main": false
+        },
+        {
+          "front": "Change of base",
+          "back": "log_a x = ln x/ln a for x > 0, a > 0, a ≠ 1. | Evaluate a logarithm in another base.",
+          "main": false
+        },
+        {
+          "front": "Natural logarithm limits",
+          "back": "ln x → −∞ as x → 0 from the right and ln x → ∞ as x → ∞. | Identify end behavior of a logarithmic graph.",
+          "main": false
+        },
+        {
+          "front": "Principal arcsine",
+          "back": "arcsin x is the angle in [−π/2, π/2] with sine x, for −1 ≤ x ≤ 1. | Choose the principal angle when undoing sine.",
+          "main": false
+        },
+        {
+          "front": "Principal arccosine",
+          "back": "arccos x is the angle in [0, π] with cosine x, for −1 ≤ x ≤ 1. | Choose the principal angle when undoing cosine.",
+          "main": false
+        },
+        {
+          "front": "Principal arctangent",
+          "back": "arctan x is the angle in (−π/2, π/2) with tangent x, for real x. | Resolve quadrant and sign in an inverse tangent.",
+          "main": false
+        },
+        {
+          "front": "Arctangent end behavior",
+          "back": "arctan x → π/2 as x → ∞ and → −π/2 as x → −∞. | Evaluate limits with unbounded inner arguments.",
+          "main": false
+        },
+        {
+          "front": "Trig function of an inverse angle",
+          "back": "If θ = arctan x, then sin θ = x/√(1 + x²). | Use a triangle or identity and the principal range to simplify a composition.",
+          "main": false
+        },
+        {
+          "front": "Principal arcsecant",
+          "back": "arcsec x is the angle in [0, π/2) or [π, 3π/2) with secant x, for |x| ≥ 1. | Choose Stewart's third-quadrant branch for x ≤ −1.",
+          "main": false
+        },
+        {
+          "front": "Principal arccosecant",
+          "back": "arccsc x is the angle in (0, π/2] or (π, 3π/2] with cosecant x, for |x| ≥ 1. | Choose Stewart's third-quadrant branch for x ≤ −1.",
+          "main": false
+        },
+        {
+          "front": "Principal arccotangent",
+          "back": "arccot x is the angle in (0, π) with cotangent x, for real x. | Choose the second quadrant for negative inputs.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "2.5",
+      "title": "2.5 Continuity",
+      "cards": [
+        {
+          "front": "Continuity at a point",
+          "back": "f is continuous at a exactly when f(a) exists, lim[x → a] f(x) exists, and the two are equal. | Check the filled point and both approaching values.",
+          "main": false
+        },
+        {
+          "front": "One-sided continuity",
+          "back": "Right or left continuity at a requires the corresponding one-sided limit to equal f(a). | Select the correct branch of a piecewise function.",
+          "main": false
+        },
+        {
+          "front": "Continuity on an interval",
+          "back": "Require continuity throughout the interior and continuity from inside at each included endpoint. | Check a function on a closed or half-open interval.",
+          "main": false
+        },
+        {
+          "front": "Continuity at a piecewise join",
+          "back": "At an interior join c require the left limit, right limit and assigned f(c) to agree. | Solve for missing branch parameters.",
+          "main": true
+        },
+        {
+          "front": "Removable discontinuity",
+          "back": "If the finite two-sided limit L exists, setting f(a) = L makes the function continuous at a. | Fill a hole after factoring or rationalizing.",
+          "main": false
+        },
+        {
+          "front": "Jump discontinuity",
+          "back": "Distinct finite one-sided limits give a jump. | Identify a break that changing one point cannot repair.",
+          "main": false
+        },
+        {
+          "front": "Infinite discontinuity",
+          "back": "An infinite one-sided limit gives an infinite discontinuity. | Recognize a vertical asymptote.",
+          "main": false
+        },
+        {
+          "front": "Arithmetic of continuous functions",
+          "back": "Sums, differences, constant multiples and products of functions continuous at a are continuous there, as are quotients with nonzero denominator at a. | Evaluate limits by substitution.",
+          "main": false
+        },
+        {
+          "front": "Continuity of elementary functions",
+          "back": "Polynomials, rational, root, trigonometric, inverse trigonometric, exponential and logarithmic functions are continuous throughout their domains. | Find continuity intervals by enforcing domain restrictions.",
+          "main": false
+        },
+        {
+          "front": "Limit through a continuous function",
+          "back": "If g(x) → b as x → a and f is continuous at b, then f(g(x)) → f(b). | Move a limit through the outer function.",
+          "main": false
+        },
+        {
+          "front": "Continuity of a composition",
+          "back": "If g is continuous at a and f is continuous at g(a), then f composed with g is continuous at a. | Check the inner output against the outer domain.",
+          "main": false
+        },
+        {
+          "front": "Intermediate Value Theorem",
+          "back": "If f is continuous on [a,b] and N lies strictly between f(a) and f(b), some c in (a,b) satisfies f(c) = N. | Bracket a root using endpoint values of opposite sign.",
+          "main": false
+        },
+        {
+          "front": "Removing a radical difference",
+          "back": "(√u − √v)(√u + √v) = u − v for u,v ≥ 0. | Multiply by a conjugate to cancel a vanishing factor before taking a limit.",
+          "main": true
+        },
+        {
+          "front": "Sign between consecutive zeros",
+          "back": "A continuous function with no zero on an interval has constant sign there by the Intermediate Value Theorem. | Test one point to determine the sign across the interval.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "2.7",
+      "title": "2.7 Derivatives and Rates of Change",
+      "cards": [
+        {
+          "front": "Secant slope and average rate",
+          "back": "[f(b) − f(a)]/(b − a), b ≠ a, is the average change in output per unit input. | Compute average velocity from two positions.",
+          "main": false
+        },
+        {
+          "front": "Derivative at a point using h",
+          "back": "f'(a) = lim[h → 0] [f(a + h) − f(a)]/h if the limit exists. | Match a difference quotient to its function and base point.",
+          "main": true
+        },
+        {
+          "front": "Derivative at a point using x",
+          "back": "f'(a) = lim[x → a] [f(x) − f(a)]/(x − a) if the limit exists. | Recognize a derivative when the denominator is x − a.",
+          "main": true
+        },
+        {
+          "front": "Tangent line at x = a",
+          "back": "y − f(a) = f'(a)(x − a) when the derivative exists. | Build the line from its slope and point of contact.",
+          "main": false
+        },
+        {
+          "front": "Parallel or horizontal tangent",
+          "back": "Set f'(a) equal to the target slope, using zero for a horizontal line. | Find all possible points of tangency.",
+          "main": false
+        },
+        {
+          "front": "Instantaneous rate of change",
+          "back": "At x = a the instantaneous rate is f'(a), in output units per input unit. | Interpret a derivative in a word problem.",
+          "main": false
+        },
+        {
+          "front": "Instantaneous velocity",
+          "back": "For position s(t), v(a) = s'(a). | Find signed velocity by shrinking a time interval.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "2.8",
+      "title": "2.8 The Derivative as a Function",
+      "cards": [
+        {
+          "front": "Derivative as a function",
+          "back": "f'(x) assigns each input the limiting slope there. Its domain contains just those inputs where that derivative exists. | Produce a slope graph from the original function.",
+          "main": false
+        },
+        {
+          "front": "Differentiability on an interval",
+          "back": "f is differentiable on (a,b) if f'(x) exists at every x in (a,b). | Identify intervals where a derivative formula applies.",
+          "main": false
+        },
+        {
+          "front": "Differentiability implies continuity",
+          "back": "If f is differentiable at a, then f is continuous at a. Continuity alone does not imply differentiability. | Eliminate discontinuities from a derivative's domain.",
+          "main": false
+        },
+        {
+          "front": "One-sided derivative test",
+          "back": "At an interior point the left and right difference quotients must have the same finite limit for f' to exist. | Check corners and piecewise joins.",
+          "main": true
+        },
+        {
+          "front": "Vertical tangent and derivative",
+          "back": "An unbounded slope at a vertical tangent gives no finite derivative there. | Identify a smooth-looking point excluded from the derivative graph.",
+          "main": false
+        },
+        {
+          "front": "Reading a derivative graph",
+          "back": "Positive slopes give positive f' values, negative slopes give negative values, and steeper slopes give larger |f'|. | Match heights on the derivative graph to slopes on the original.",
+          "main": true
+        },
+        {
+          "front": "Higher derivatives",
+          "back": "f'' = (f')' and f⁽ⁿ⁾ is obtained by differentiating n times. | Tell the slope of f' from the slope of f.",
+          "main": false
+        },
+        {
+          "front": "Acceleration",
+          "back": "a(t) = v'(t) = s''(t) for position s and velocity v. | Interpret the second derivative of position.",
+          "main": false
+        },
+        {
+          "front": "Jerk",
+          "back": "j(t) = a'(t) = s'''(t). | Measure how quickly acceleration changes.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.1",
+      "title": "3.1 Derivatives of Polynomials and Exponentials",
+      "cards": [
+        {
+          "front": "Derivative of a constant",
+          "back": "d/dx c = 0 for constant c. | Drop constant terms.",
+          "main": false
+        },
+        {
+          "front": "Power rule",
+          "back": "d/dx x^n = n x^(n − 1) for real constant n wherever the power and derivative exist. | Rewrite radicals and reciprocals as powers before differentiating.",
+          "main": true
+        },
+        {
+          "front": "Constant multiple rule",
+          "back": "(cf)' = cf' for a constant c and differentiable f. | Keep a fixed coefficient outside the derivative.",
+          "main": false
+        },
+        {
+          "front": "Sum rule",
+          "back": "(f + g)' = f' + g' for differentiable f,g. | Differentiate a polynomial term by term.",
+          "main": false
+        },
+        {
+          "front": "Difference rule",
+          "back": "(f − g)' = f' − g' for differentiable f,g. | Preserve the subtraction sign.",
+          "main": false
+        },
+        {
+          "front": "Derivative of e^x",
+          "back": "d/dx e^x = e^x for every real x. | Recognize a function unchanged by repeated differentiation.",
+          "main": true
+        },
+        {
+          "front": "Defining slope of e^x",
+          "back": "lim[h → 0] (e^h − 1)/h = 1. | Recognize the defining exponential slope at zero.",
+          "main": false
+        },
+        {
+          "front": "Normal line slope",
+          "back": "At a point with finite nonzero tangent slope m the normal slope is −1/m. A horizontal tangent has a vertical normal. | Find the line perpendicular to a tangent.",
+          "main": false
+        },
+        {
+          "front": "Exponential slope from its slope at zero",
+          "back": "For f(x) = b^x, b > 0, f'(x) = f'(0)b^x where f'(0) = lim[h → 0] (b^h − 1)/h. | Determine every tangent slope from the slope at zero.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.2",
+      "title": "3.2 Product and Quotient Rules",
+      "cards": [
+        {
+          "front": "Product rule",
+          "back": "(fg)' = f'g + fg' for differentiable f and g. | Differentiate two factors that both depend on x.",
+          "main": true
+        },
+        {
+          "front": "Quotient rule",
+          "back": "(f/g)' = (f'g − fg')/g² for differentiable f,g with g ≠ 0. | Keep numerator and denominator in the correct order.",
+          "main": true
+        },
+        {
+          "front": "Three-factor product",
+          "back": "(fgh)' = f'gh + fg'h + fgh'. | Differentiate one factor at a time.",
+          "main": false
+        },
+        {
+          "front": "Product slope from a graph",
+          "back": "(fg)'(a) = f'(a)g(a) + f(a)g'(a). Read values as heights and derivatives as slopes at the same input. | Combine graphical or tabulated data.",
+          "main": false
+        },
+        {
+          "front": "Second derivative of a product",
+          "back": "(fg)'' = f''g + 2f'g' + fg'' for twice differentiable factors. | Track both cross terms when differentiating twice.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.3",
+      "title": "3.3 Derivatives of Trig Functions",
+      "cards": [
+        {
+          "front": "Derivative of sin x",
+          "back": "d/dx sin x = cos x for x in radians. | Differentiate sine or find its tangent slope.",
+          "main": true
+        },
+        {
+          "front": "Derivative of cos x",
+          "back": "d/dx cos x = −sin x for x in radians. | Keep the minus sign when differentiating cosine.",
+          "main": true
+        },
+        {
+          "front": "Derivative of tan x",
+          "back": "d/dx tan x = sec²x when cos x ≠ 0, in radians. | Find slopes of tangent expressions.",
+          "main": false
+        },
+        {
+          "front": "Derivative of cot x",
+          "back": "d/dx cot x = −csc²x when sin x ≠ 0, in radians. | Differentiate cotangent terms.",
+          "main": false
+        },
+        {
+          "front": "Derivative of sec x",
+          "back": "d/dx sec x = sec x tan x when cos x ≠ 0, in radians. | Differentiate a secant term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of csc x",
+          "back": "d/dx csc x = −csc x cot x when sin x ≠ 0, in radians. | Differentiate a cosecant term.",
+          "main": false
+        },
+        {
+          "front": "Fundamental sine limit",
+          "back": "lim[t → 0] sin(t)/t = 1 in radians. | Scale the denominator to match the angle.",
+          "main": false
+        },
+        {
+          "front": "Fundamental cosine limit",
+          "back": "lim[t → 0] (cos t − 1)/t = 0 in radians. | Recognize a cosine difference quotient at zero.",
+          "main": false
+        },
+        {
+          "front": "Sine derivative cycle",
+          "back": "Successive derivatives of sin x are cos x, −sin x, −cos x, sin x, then repeat. | Reduce a high derivative order modulo four.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.4",
+      "title": "3.4 The Chain Rule",
+      "cards": [
+        {
+          "front": "Chain rule",
+          "back": "(f composed with g)'(x) = f'(g(x))g'(x) if g is differentiable at x and f at g(x). | Evaluate the outer derivative at the inner output.",
+          "main": true
+        },
+        {
+          "front": "Chain rule in Leibniz notation",
+          "back": "dy/dx = (dy/du)(du/dx) for y = f(u), u = g(x), under the chain rule hypotheses. | Differentiate through an intermediate variable.",
+          "main": false
+        },
+        {
+          "front": "Three nested functions",
+          "back": "d/dx f(g(h(x))) = f'(g(h(x)))g'(h(x))h'(x). | Work inward one layer at a time with table or graph values.",
+          "main": false
+        },
+        {
+          "front": "General power rule",
+          "back": "d/dx [u(x)]^n = n[u(x)]^(n − 1)u'(x) for real constant n where the power rule applies. | Differentiate a power of an entire expression.",
+          "main": false
+        },
+        {
+          "front": "Exponential chain rule",
+          "back": "d/dx e^u = e^u u' for differentiable u. | Keep the original exponent and multiply by its derivative.",
+          "main": true
+        },
+        {
+          "front": "Derivative of a general exponential",
+          "back": "d/dx b^x = b^x ln b for constant b > 0. | Include the logarithmic factor when the base differs from e.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.5",
+      "title": "3.5 Implicit Differentiation",
+      "cards": [
+        {
+          "front": "Implicitly defined function",
+          "back": "An equation in x and y may define y as a function of x on a branch even if it has several y-values for one x globally. | Choose the branch containing the given point.",
+          "main": false
+        },
+        {
+          "front": "Implicit differentiation",
+          "back": "Differentiate both sides with respect to x treating y as y(x), collect the y' terms, and solve where their coefficient is nonzero. | Find a slope without solving explicitly for y.",
+          "main": true
+        },
+        {
+          "front": "Derivative of a function of y",
+          "back": "d/dx g(y) = g'(y)y' when y depends differentiably on x. | Include y' when differentiating sin y, e^y or a power of y.",
+          "main": false
+        },
+        {
+          "front": "Implicit product xy",
+          "back": "d/dx (xy) = y + xy'. | Account for both changing factors.",
+          "main": false
+        },
+        {
+          "front": "Implicit tangent slope at a point",
+          "back": "Insert the given (x,y) into the differentiated equation and solve for y'. | Choose the correct slope when one x lies on multiple branches.",
+          "main": true
+        },
+        {
+          "front": "Implicit second derivative",
+          "back": "Differentiate the first-derivative relation again, treating y and y' as functions of x, then substitute for y' as needed. | Compute curvature information on an implicit branch.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.6",
+      "title": "3.6 Derivatives of Log and Inverse Trig Functions",
+      "cards": [
+        {
+          "front": "Derivative of ln x",
+          "back": "d/dx ln x = 1/x for x > 0. | Differentiate the natural logarithm on its domain.",
+          "main": false
+        },
+        {
+          "front": "Derivative of log base a",
+          "back": "d/dx log_a x = 1/(x ln a) for x > 0, a > 0, a ≠ 1. | Keep the constant factor for a nonnatural base.",
+          "main": false
+        },
+        {
+          "front": "Logarithmic chain rule",
+          "back": "d/dx ln u = u'/u when u > 0. For ln|u| the same formula holds when u ≠ 0. | Differentiate a logarithm with a changing argument.",
+          "main": true
+        },
+        {
+          "front": "Logarithmic differentiation",
+          "back": "For differentiable nonzero y, expand ln|y| using log laws, differentiate to get y'/y, then multiply by y. | Handle products and quotients with many powers.",
+          "main": false
+        },
+        {
+          "front": "Variable base and exponent",
+          "back": "For u > 0 and differentiable u,v, d/dx u^v = u^v[v' ln u + vu'/u]. | Use when both base and exponent depend on x.",
+          "main": true
+        },
+        {
+          "front": "Number e as a limit",
+          "back": "e = lim[h → 0] (1 + h)^(1/h) = lim[n → ∞] (1 + 1/n)^n. | Recognize a limit with base approaching one.",
+          "main": false
+        },
+        {
+          "front": "Derivative of an inverse function",
+          "back": "If f is one-to-one and differentiable on an interval, b = f(a) and f'(a) ≠ 0, then (f⁻¹)'(b) = 1/f'(a) at an interior point. | Find the original input before taking the reciprocal slope.",
+          "main": false
+        },
+        {
+          "front": "Derivative of arcsin x",
+          "back": "d/dx arcsin x = 1/√(1 − x²) for |x| < 1. | Differentiate inverse sine on the interior of its domain.",
+          "main": false
+        },
+        {
+          "front": "Derivative of arccos x",
+          "back": "d/dx arccos x = −1/√(1 − x²) for |x| < 1. | Differentiate inverse cosine with the negative sign.",
+          "main": false
+        },
+        {
+          "front": "Derivative of arctan x",
+          "back": "d/dx arctan x = 1/(1 + x²) for real x. | Differentiate inverse tangent without a radical.",
+          "main": false
+        },
+        {
+          "front": "Derivative of arccot x",
+          "back": "d/dx arccot x = −1/(1 + x²) for real x. | Differentiate inverse cotangent on its principal branch.",
+          "main": false
+        },
+        {
+          "front": "Derivative of arcsec x",
+          "back": "d/dx arcsec x = 1/(x√(x² − 1)) for |x| > 1. | Use Stewart's secant branch in quadrants I and III.",
+          "main": false
+        },
+        {
+          "front": "Derivative of arccsc x",
+          "back": "d/dx arccsc x = −1/(x√(x² − 1)) for |x| > 1. | Differentiate inverse cosecant on either open domain interval.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "3.11",
+      "title": "3.11 Hyperbolic Functions",
+      "cards": [
+        {
+          "front": "Definition of sinh",
+          "back": "sinh x = (e^x − e^(−x))/2. | Rewrite sinh in terms of simpler functions.",
+          "main": true
+        },
+        {
+          "front": "Definition of cosh",
+          "back": "cosh x = (e^x + e^(−x))/2. | Rewrite cosh in terms of simpler functions.",
+          "main": true
+        },
+        {
+          "front": "Definition of tanh",
+          "back": "tanh x = sinh x/cosh x. | Rewrite tanh in terms of simpler functions.",
+          "main": false
+        },
+        {
+          "front": "Definition of csch",
+          "back": "csch x = 1/sinh x for x ≠ 0. | Rewrite csch in terms of simpler functions.",
+          "main": false
+        },
+        {
+          "front": "Definition of sech",
+          "back": "sech x = 1/cosh x. | Rewrite sech in terms of simpler functions.",
+          "main": false
+        },
+        {
+          "front": "Definition of coth",
+          "back": "coth x = cosh x/sinh x for x ≠ 0. | Rewrite coth in terms of simpler functions.",
+          "main": false
+        },
+        {
+          "front": "Derivative of sinh x",
+          "back": "d/dx sinh x = cosh x. | Find the slope of a sinh term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of cosh x",
+          "back": "d/dx cosh x = sinh x. | Find the slope of a cosh term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of tanh x",
+          "back": "d/dx tanh x = sech²x. | Find the slope of a tanh term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of csch x",
+          "back": "d/dx csch x = −csch x coth x for x ≠ 0. | Find the slope of a csch term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of sech x",
+          "back": "d/dx sech x = −sech x tanh x. | Find the slope of a sech term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of coth x",
+          "back": "d/dx coth x = −csch²x for x ≠ 0. | Find the slope of a coth term.",
+          "main": false
+        },
+        {
+          "front": "Derivative of inverse sinh",
+          "back": "d/dx sinh⁻¹(x) = 1/√(1 + x²) for all real x. | Differentiate principal inverse sinh on its open domain intervals.",
+          "main": false
+        },
+        {
+          "front": "Derivative of inverse cosh",
+          "back": "d/dx cosh⁻¹(x) = 1/√(x² − 1) for x > 1. | Differentiate principal inverse cosh on its open domain intervals.",
+          "main": false
+        },
+        {
+          "front": "Derivative of inverse tanh",
+          "back": "d/dx tanh⁻¹(x) = 1/(1 − x²) for |x| < 1. | Differentiate principal inverse tanh on its open domain intervals.",
+          "main": false
+        },
+        {
+          "front": "Derivative of inverse csch",
+          "back": "d/dx csch⁻¹(x) = −1/(|x|√(1 + x²)) for x ≠ 0. | Differentiate principal inverse csch on its open domain intervals.",
+          "main": false
+        },
+        {
+          "front": "Derivative of inverse sech",
+          "back": "d/dx sech⁻¹(x) = −1/(x√(1 − x²)) for 0 < x < 1. | Differentiate principal inverse sech on its open domain intervals.",
+          "main": false
+        },
+        {
+          "front": "Derivative of inverse coth",
+          "back": "d/dx coth⁻¹(x) = 1/(1 − x²) for |x| > 1. | Differentiate principal inverse coth on its open domain intervals.",
+          "main": false
+        },
+        {
+          "front": "Hyperbolic parity",
+          "back": "sinh(−x) = −sinh x and cosh(−x) = cosh x. | Reduce a negative argument.",
+          "main": false
+        },
+        {
+          "front": "Fundamental hyperbolic identity",
+          "back": "cosh²x − sinh²x = 1. | Eliminate a squared hyperbolic function.",
+          "main": false
+        },
+        {
+          "front": "Hyperbolic tangent identity",
+          "back": "1 − tanh²x = sech²x. | Simplify expressions with squared tanh.",
+          "main": false
+        },
+        {
+          "front": "Hyperbolic sine addition",
+          "back": "sinh(x + y) = sinh x cosh y + cosh x sinh y. | Expand a sum or double angle.",
+          "main": false
+        },
+        {
+          "front": "Hyperbolic cosine addition",
+          "back": "cosh(x + y) = cosh x cosh y + sinh x sinh y. | Recognize cosh²x + sinh²x as cosh(2x).",
+          "main": false
+        },
+        {
+          "front": "Exponential from hyperbolic functions",
+          "back": "cosh x ± sinh x = e^(±x), with matching signs. | Cancel exponential terms in a sum or difference.",
+          "main": false
+        },
+        {
+          "front": "Limits of tanh",
+          "back": "tanh x → 1 as x → ∞ and → −1 as x → −∞. | Identify horizontal asymptotes using exponentials.",
+          "main": false
+        },
+        {
+          "front": "Inverse hyperbolic sine as a log",
+          "back": "sinh⁻¹(x) = ln(x + √(x² + 1)) for real x. | Solve sinh y = x.",
+          "main": false
+        },
+        {
+          "front": "Inverse hyperbolic cosine as a log",
+          "back": "cosh⁻¹(x) = ln(x + √(x² − 1)) for x ≥ 1, with output ≥ 0. | Choose the nonnegative branch when solving cosh y = x.",
+          "main": false
+        },
+        {
+          "front": "Inverse hyperbolic tangent as a log",
+          "back": "tanh⁻¹(x) = (1/2)ln[(1 + x)/(1 − x)] for |x| < 1. | Solve tanh y = x.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "4.1 Maximum and Minimum Values",
+      "cards": [
+        {
+          "front": "Absolute maximum",
+          "back": "f(c) is the absolute maximum if c belongs to the domain and f(c) ≥ f(x) for every domain point x. | Compare attained heights across the whole domain.",
+          "main": false
+        },
+        {
+          "front": "Absolute minimum",
+          "back": "f(c) is the absolute minimum if c belongs to the domain and f(c) ≤ f(x) for every domain point x. | Distinguish an attained low value from an open endpoint.",
+          "main": false
+        },
+        {
+          "front": "Local maximum",
+          "back": "f(c) is a local maximum if f(c) ≥ f(x) throughout some open interval about c. | Identify a peak or flat high segment away from endpoints.",
+          "main": false
+        },
+        {
+          "front": "Local minimum",
+          "back": "f(c) is a local minimum if f(c) ≤ f(x) throughout some open interval about c. | Identify a valley even if the derivative fails to exist.",
+          "main": false
+        },
+        {
+          "front": "Extreme Value Theorem",
+          "back": "A continuous function on a closed bounded interval [a,b] attains both an absolute maximum and an absolute minimum there. | Check when existence of both extrema is guaranteed.",
+          "main": false
+        },
+        {
+          "front": "Fermat's theorem",
+          "back": "If f has a local extremum at c and f'(c) exists, then f'(c) = 0. | Locate differentiable interior candidates.",
+          "main": false
+        },
+        {
+          "front": "Critical number",
+          "back": "A critical number is an input c in the domain of f where f'(c) = 0 or f'(c) does not exist. | Include corners and vertical tangents, excluding holes.",
+          "main": true
+        },
+        {
+          "front": "Critical-number test for candidates",
+          "back": "Every local extremum occurs at a critical number. A critical number may have neither type of extremum, as with x³ at 0. | Avoid classifying a point solely from a zero slope.",
+          "main": false
+        },
+        {
+          "front": "Closed interval method",
+          "back": "For f continuous on [a,b], compare f(a), f(b), and f at every critical number in (a,b). The largest and smallest values are the absolute extrema. | Report function values and, when asked, their locations.",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "4.8",
+      "title": "4.8 Newton's Method",
+      "cards": [
+        {
+          "front": "Newton iteration",
+          "back": "x_(n+1) = x_n − f(x_n)/f'(x_n), provided the derivative exists and is nonzero. | Approximate a root of f(x) = 0.",
+          "main": true
+        },
+        {
+          "front": "Newton step on a graph",
+          "back": "The tangent at (x_n,f(x_n)) meets the x-axis at x_(n+1). | Identify the next iterate or trace backward from a given intercept.",
+          "main": true
+        },
+        {
+          "front": "Counting Newton approximations",
+          "back": "With initial guess x₁, one update gives x₂ and two give x₃. | Count updates before substituting numbers.",
+          "main": false
+        },
+        {
+          "front": "Choosing the Newton equation",
+          "back": "To solve g(x) = h(x), apply Newton's method to f(x) = g(x) − h(x). | Set up the correct numerator and derivative.",
+          "main": false
+        },
+        {
+          "front": "Recovering a function value",
+          "back": "f(x_n) = (x_n − x_(n+1))f'(x_n) for a valid Newton step. | Use two consecutive iterates and a known slope.",
+          "main": false
+        },
+        {
+          "front": "When Newton's method can fail",
+          "back": "A horizontal tangent at a nonroot blocks the next step. Other starting guesses may cycle, diverge or approach another root. | Inspect tangent intercepts when selecting an initial guess.",
+          "main": false
+        },
+        {
+          "front": "Newton update for a square root",
+          "back": "For A > 0, applying Newton's method to x² − A gives x_(n+1) = (x_n + A/x_n)/2 with positive initial guess. | Compute successive approximations to √A.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "4.2 The Mean Value Theorem",
+      "cards": [
+        {
+          "front": "Rolle's theorem",
+          "back": "If f is continuous on [a,b], differentiable on (a,b), and f(a)=f(b) with a < b, some c in (a,b) satisfies f'(c)=0. | Find a horizontal tangent between equal heights.",
+          "main": false
+        },
+        {
+          "front": "Mean Value Theorem",
+          "back": "If f is continuous on [a,b] and differentiable on (a,b), a < b, some interior c satisfies f'(c)=(f(b)-f(a))/(b-a). | Solve for c and discard solutions outside (a,b).",
+          "main": true
+        },
+        {
+          "front": "Counting Mean Value Theorem points",
+          "back": "Count interior tangents parallel to the secant through the two endpoints. | Read all possible c values from a graph.",
+          "main": false
+        },
+        {
+          "front": "Bounding a function's change",
+          "back": "Under the Mean Value Theorem hypotheses, m ≤ f' ≤ M gives m(b-a) ≤ f(b)-f(a) ≤ M(b-a). | Bound an unknown endpoint value.",
+          "main": true
+        },
+        {
+          "front": "Zero derivative on an interval",
+          "back": "If f'=0 throughout an interval, f is constant there. | Recover a function known to have zero rate of change.",
+          "main": false
+        },
+        {
+          "front": "Equal derivatives on an interval",
+          "back": "If f'=g' throughout an interval, f-g is constant there. | Compare functions from their derivatives.",
+          "main": false
+        },
+        {
+          "front": "Ruling out a second root",
+          "back": "Two distinct zeros force an intervening zero of f' under Rolle's hypotheses. | Prove uniqueness when f' never vanishes.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.3",
+      "title": "4.3 Derivatives and the Shape of a Graph",
+      "cards": [
+        {
+          "front": "Increasing and decreasing test",
+          "back": "On an interval, f'>0 implies f increases and f'<0 implies f decreases. | Read the sign of f' above or below the axis.",
+          "main": true
+        },
+        {
+          "front": "Local maximum by the first derivative",
+          "back": "At an interior critical number where f is continuous, f' changing from positive to negative gives a local maximum. | Track slopes as x increases.",
+          "main": false
+        },
+        {
+          "front": "Local minimum by the first derivative",
+          "back": "At an interior critical number where f is continuous, f' changing from negative to positive gives a local minimum. | Find where descent changes to ascent.",
+          "main": false
+        },
+        {
+          "front": "Stationary point without an extremum",
+          "back": "If f' has the same strict sign on both sides of a critical number where f is continuous, there is no local extremum there. | Check repeated factors in a derivative.",
+          "main": false
+        },
+        {
+          "front": "Concavity from tangent lines",
+          "back": "A differentiable curve is concave up when it lies above its tangent lines and concave down when it lies below them on the interval. | Identify bending on a graph of f.",
+          "main": false
+        },
+        {
+          "front": "Concavity from a graph of f'",
+          "back": "Increasing f' means concave up; decreasing f' means concave down. | Read the direction of the slope graph.",
+          "main": false
+        },
+        {
+          "front": "Concavity test",
+          "back": "If f''>0 throughout an interval, f is concave up there; if f''<0, it is concave down. | Build a sign chart for f''.",
+          "main": true
+        },
+        {
+          "front": "Inflection point",
+          "back": "A point (c,f(c)) is an inflection point if f is continuous at c and concavity changes there. | Test both sides of zeros and undefined values of f''.",
+          "main": false
+        },
+        {
+          "front": "Second derivative test",
+          "back": "If f'' is continuous near c and f'(c)=0, then f''(c)>0 gives a local minimum and f''(c)<0 a local maximum. | If f''(c)=0, use the first derivative test instead.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.4",
+      "title": "4.4 Indeterminate Forms and l'Hospital's Rule",
+      "cards": [
+        {
+          "front": "Quotient forms for l'Hôpital's rule",
+          "back": "The numerator and denominator must both tend to zero or both grow without bound in magnitude. | Check the original limits before differentiating.",
+          "main": false
+        },
+        {
+          "front": "L'Hôpital's rule",
+          "back": "For a 0/0 or ∞/∞ form, if f,g are differentiable nearby except possibly at the limit point and g'≠0 there, lim f/g = lim f'/g' when the latter limit exists, including ±∞. | Differentiate numerator and denominator separately.",
+          "main": true
+        },
+        {
+          "front": "One-sided and infinite limits",
+          "back": "L'Hôpital's rule also applies from one side and as x → ±∞ under the same hypotheses on the relevant side or tail. | Handle domain endpoints and horizontal asymptotes.",
+          "main": false
+        },
+        {
+          "front": "Repeated l'Hôpital applications",
+          "back": "Apply the rule to f'/g' again only if this new quotient meets its hypotheses. | Recheck the form after each differentiation.",
+          "main": false
+        },
+        {
+          "front": "Indeterminate product",
+          "back": "Rewrite f g as f/(1/g) or g/(1/f) where defined. | Turn 0·∞ into a quotient suited to differentiation.",
+          "main": false
+        },
+        {
+          "front": "Indeterminate difference",
+          "back": "Combine terms over a common denominator, factor, or rationalize before evaluating ∞-∞. | Expose cancellation between unbounded terms.",
+          "main": false
+        },
+        {
+          "front": "Indeterminate powers",
+          "back": "For f>0, f^g=exp(g ln f). If g ln f → L, the power tends to exp(L), with limits 0 and ∞ for L=-∞ and ∞ respectively. | Evaluate 1^∞, 0^0 and ∞^0 forms.",
+          "main": true
+        }
+      ]
+    },
+    {
+      "id": "4.5",
+      "title": "4.5 Summary of Curve Sketching",
+      "cards": [
+        {
+          "front": "Domain before sketching",
+          "back": "Keep only x where every operation is defined: denominators nonzero, log arguments positive, even-root radicands nonnegative. | Separate branches before testing limits or slopes.",
+          "main": false
+        },
+        {
+          "front": "Intercepts",
+          "back": "Set y=0 for x-intercepts; the y-intercept is (0,f(0)) if defined. | Anchor the sketch.",
+          "main": false
+        },
+        {
+          "front": "Even symmetry",
+          "back": "On a symmetric domain, f(-x)=f(x) gives reflection symmetry about the y-axis. | Reflect the right half of a graph.",
+          "main": false
+        },
+        {
+          "front": "Odd symmetry",
+          "back": "On a symmetric domain, f(-x)=-f(x) gives symmetry about the origin. | Rotate one branch through 180 degrees.",
+          "main": false
+        },
+        {
+          "front": "Periodicity",
+          "back": "If f(x+p)=f(x) throughout the domain for a period p>0, the graph repeats after a horizontal shift of p. | Sketch one period first.",
+          "main": false
+        },
+        {
+          "front": "Vertical asymptote",
+          "back": "x=a is a vertical asymptote if at least one one-sided limit of f at a is +∞ or -∞. | Check limits at excluded values and domain boundaries.",
+          "main": true
+        },
+        {
+          "front": "Horizontal asymptote",
+          "back": "y=L is a horizontal asymptote if f(x) → L as x → ∞ or as x → -∞, for finite L. | Check each available end separately.",
+          "main": true
+        },
+        {
+          "front": "Slant asymptote",
+          "back": "y=mx+b, m≠0, is a slant asymptote at an end if f(x)-(mx+b) → 0 there. | Use polynomial division when the numerator degree exceeds the denominator degree by one.",
+          "main": false
+        },
+        {
+          "front": "Sketching disconnected branches",
+          "back": "Draw each domain interval separately, respecting its endpoint limits, extrema and concavity. | Avoid joining across a hole or vertical asymptote.",
+          "main": false
+        },
+        {
+          "front": "Maple plot with discontinuity detection",
+          "back": "plot(h, x=2..6, discont=true); plots the expression h on [2,6] with discontinuity detection enabled. | Display separate branches across a discontinuity.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.7",
+      "title": "4.7 Optimization Problems",
+      "cards": [
+        {
+          "front": "Reducing a constrained objective",
+          "back": "Use the constraint to express the quantity being optimized in one independent variable and determine its feasible domain. | Differentiate only after the dependent dimensions have been eliminated.",
+          "main": true
+        },
+        {
+          "front": "Absolute extrema on a closed interval",
+          "back": "For a continuous objective on [a,b], compare values at both endpoints and every interior critical number. | Select the largest or smallest feasible value.",
+          "main": false
+        },
+        {
+          "front": "First derivative test for an absolute extreme",
+          "back": "For a continuous objective on an interval, if f'>0 everywhere left of an interior critical number c and f'<0 everywhere right, c gives an absolute maximum; reversed signs give an absolute minimum. | Justify an optimum on an open or unbounded interval.",
+          "main": false
+        },
+        {
+          "front": "Closest point on a curve",
+          "back": "Minimize D²=(x-h)²+(f(x)-k)² for distance to (h,k). | Recover the point from x and take a square root only if distance is requested.",
+          "main": true
+        },
+        {
+          "front": "Travel time in stages",
+          "back": "T=Σ(distance in a stage)/(speed in that stage) for constant positive stage speeds. | Choose a landing point when swimming and walking speeds differ.",
+          "main": false
+        },
+        {
+          "front": "Cylinder under a volume constraint",
+          "back": "V=πr²h; a closed cylinder has area 2πrh+2πr², and an open-top one has area 2πrh+πr². | Eliminate h before minimizing material.",
+          "main": false
+        },
+        {
+          "front": "Weighted material cost",
+          "back": "Total cost is the sum of each panel's area times its own cost per unit area. | Distinguish lids, bases and sides with different prices.",
+          "main": false
+        },
+        {
+          "front": "Open box cut from a sheet",
+          "back": "Cutting squares of side x from an L by W sheet gives V=x(L-2x)(W-2x), with 0 < x < min(L,W)/2 for a nondegenerate box. | Maximize volume after folding the sides.",
+          "main": false
+        },
+        {
+          "front": "Rectangle inscribed in a semicircle",
+          "back": "With half-width x and radius r, A=2x√(r²-x²) for a rectangle resting on the diameter. | Count both halves of the base.",
+          "main": false
+        },
+        {
+          "front": "Triangle under a quarter ellipse",
+          "back": "For vertices (0,0),(x,0),(x,y), A=xy/2 with x²/a²+y²/b²=1 on the ellipse. | Eliminate y on the first-quadrant arc.",
+          "main": false
+        },
+        {
+          "front": "Revenue function",
+          "back": "R(q)=q p(q), where p(q) is the price that sells q units. | Build the demand line from the change in attendance per price change.",
+          "main": false
+        },
+        {
+          "front": "Profit function",
+          "back": "P(q)=R(q)-C(q). | Optimize earnings after production costs.",
+          "main": false
+        },
+        {
+          "front": "Marginal cost, revenue and profit",
+          "back": "Marginal cost, revenue and profit are C'(q), R'(q) and P'(q), respectively. | At a differentiable interior profit maximum, R'(q)=C'(q).",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "4.9",
+      "title": "4.9 Antiderivatives",
+      "cards": [
+        {
+          "front": "Antiderivative on an interval",
+          "back": "F is an antiderivative of f on I if F'(x)=f(x) throughout I. | Differentiate a proposed answer to check it.",
+          "main": false
+        },
+        {
+          "front": "General antiderivative",
+          "back": "Given one antiderivative F on an interval, all are F+C for arbitrary constant C; disconnected intervals may have independent constants. | Describe every solution of a derivative equation.",
+          "main": false
+        },
+        {
+          "front": "Linearity of antidifferentiation",
+          "back": "If F'=f and G'=g, then aF+bG is an antiderivative of af+bg for constants a,b. | Separate a sum before using the formula table.",
+          "main": false
+        },
+        {
+          "front": "Using an initial value",
+          "back": "If y=F(x)+C and y(x₀)=y₀, then C=y₀-F(x₀). | Select the curve through the specified point.",
+          "main": true
+        },
+        {
+          "front": "Recovering position from acceleration",
+          "back": "Find v from v'=a, then s from s'=v, introducing an independent constant at each step. | Use the two motion conditions to determine the constants.",
+          "main": false
+        },
+        {
+          "front": "Sketching an antiderivative",
+          "back": "At each x the height f(x) gives the slope of F; an initial value fixes the vertical placement. | Match a derivative graph to possible solution curves.",
+          "main": true
+        },
+        {
+          "front": "One antiderivative of x^n",
+          "back": "x^(n+1)/(n+1), n≠-1. | Integrate a power on an interval where the power rule holds.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of 1/x",
+          "back": "ln|x| on either side of zero. | Handle the exceptional reciprocal power.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of e^x",
+          "back": "e^x. | Recover a natural exponential from its derivative.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of b^x",
+          "back": "b^x/ln b for b>0, b≠1. | Account for the exponential base.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of sin x",
+          "back": "-cos x. | Recover position from a sinusoidal velocity.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of cos x",
+          "back": "sin x. | Reverse the sine derivative.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of sec² x",
+          "back": "tan x. | Recognize a squared secant.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of sec x tan x",
+          "back": "sec x. | Recognize the product in the secant derivative.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of 1/√(1-x²)",
+          "back": "arcsin x for |x|<1. | Recognize the inverse-sine derivative.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of 1/(1+x²)",
+          "back": "arctan x. | Recognize the inverse-tangent derivative.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of sinh x",
+          "back": "cosh x. | Integrate hyperbolic sine.",
+          "main": false
+        },
+        {
+          "front": "One antiderivative of cosh x",
+          "back": "sinh x. | Integrate hyperbolic cosine.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "App E",
+      "title": "App E Sigma Notation",
+      "cards": [
+        {
+          "front": "Finite sigma notation",
+          "back": "Σ[i=m..n] aᵢ adds aₘ through aₙ inclusively, one term per integer index. | Translate a pattern into bounds and a summand.",
+          "main": true
+        },
+        {
+          "front": "Counting terms",
+          "back": "For integers m≤n there are n-m+1 terms from i=m through i=n. | Count surviving terms or solve for the last index.",
+          "main": false
+        },
+        {
+          "front": "Reindexing a sum",
+          "back": "Replacing i by j+k shifts both bounds down by k and replaces aᵢ with a_(j+k). | Start an equivalent sum at 0 or 1.",
+          "main": false
+        },
+        {
+          "front": "Constant factor in a sum",
+          "back": "Σ(c aᵢ)=c Σaᵢ when c is independent of i. | Pull numerical coefficients outside.",
+          "main": false
+        },
+        {
+          "front": "Sums and differences of sequences",
+          "back": "Σ(aᵢ ± bᵢ)=Σaᵢ ± Σbᵢ over identical bounds. | Split a polynomial summand by powers.",
+          "main": false
+        },
+        {
+          "front": "Sum of a constant",
+          "back": "Σ[i=1..n] c=nc; in particular Σ[i=1..n] 1=n. | Multiply by the number of terms.",
+          "main": false
+        },
+        {
+          "front": "Sum of the first n integers",
+          "back": "Σ[i=1..n] i=n(n+1)/2. | Evaluate a linear summand.",
+          "main": false
+        },
+        {
+          "front": "Sum of squares",
+          "back": "Σ[i=1..n] i²=n(n+1)(2n+1)/6. | Simplify quadratic rectangle sums.",
+          "main": false
+        },
+        {
+          "front": "Sum of cubes",
+          "back": "Σ[i=1..n] i³=[n(n+1)/2]². | Evaluate cubic polynomial sums.",
+          "main": false
+        },
+        {
+          "front": "Telescoping difference",
+          "back": "Σ[i=m..n](aᵢ-a_(i+1))=aₘ-a_(n+1). | Write the first and last terms to track cancellation.",
+          "main": true
+        },
+        {
+          "front": "Alternating signs",
+          "back": "(-1)^i is +1 for even i and -1 for odd i. | Pair adjacent opposite signs and check for an unpaired term.",
+          "main": false
+        },
+        {
+          "front": "Mathematical induction",
+          "back": "Prove a base case and show the statement at k implies it at k+1 for every k from the base onward. | Verify a proposed finite-sum identity.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "5.1 The Area and Distance Problems",
+      "cards": [
+        {
+          "front": "Equal-width partition",
+          "back": "Δx=(b-a)/n and xᵢ=a+iΔx for i=0,...,n. | Locate rectangle edges on [a,b].",
+          "main": false
+        },
+        {
+          "front": "Left endpoint estimate",
+          "back": "Lₙ=Δx Σ[i=1..n] f(a+(i-1)Δx). | Use the height at the start of each strip.",
+          "main": true
+        },
+        {
+          "front": "Right endpoint estimate",
+          "back": "Rₙ=Δx Σ[i=1..n] f(a+iΔx). | Use the height at the end of each strip.",
+          "main": false
+        },
+        {
+          "front": "Midpoint estimate",
+          "back": "Mₙ=Δx Σ[i=1..n] f(a+(i-1/2)Δx). | Sample halfway across each strip.",
+          "main": false
+        },
+        {
+          "front": "Upper and lower rectangle estimates",
+          "back": "For increasing nonnegative f, Lₙ underestimates area and Rₙ overestimates; for decreasing f the inequalities reverse. | Judge the direction of an approximation error.",
+          "main": false
+        },
+        {
+          "front": "Area as a limit",
+          "back": "For continuous f≥0 on [a,b], area = lim(n→∞) Σ[i=1..n] f(xᵢ*)Δx for any sample point in each strip. | Express exact area by refining rectangle estimates.",
+          "main": true
+        },
+        {
+          "front": "Distance from sampled speeds",
+          "back": "Approximate distance by Σ speed(tᵢ*)Δt; for continuous speed the limit as the time steps shrink is exact. | Estimate distance from a speed table.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.2",
+      "title": "5.2 The Definite Integral",
+      "cards": [
+        {
+          "front": "Definite integral",
+          "back": "∫[a,b] f(x) dx = lim(n→∞) Σ[i=1..n] f(xᵢ*)Δx if the limit exists and is the same for every choice of sample points. | Recognize a Riemann sum limit as an integral.",
+          "main": true
+        },
+        {
+          "front": "Recognizing the interval in a sum",
+          "back": "For right endpoints xᵢ=a+iL/n and width L/n, the interval is [a,a+L]. | Factor constants to match the sample spacing before naming the integrand.",
+          "main": false
+        },
+        {
+          "front": "Unequal-width Riemann sums",
+          "back": "Use Σ f(xᵢ*)Δxᵢ and let the largest subinterval width approach zero. | Recognize an integral with nonuniform sampling.",
+          "main": false
+        },
+        {
+          "front": "Sufficient conditions for integrability",
+          "back": "A continuous function on [a,b], or a bounded function continuous there except for finitely many jump discontinuities, is integrable. | Decide when rectangle sums converge.",
+          "main": false
+        },
+        {
+          "front": "Signed area",
+          "back": "For a < b, ∫[a,b] f dx equals area above the axis minus area below it. | Use triangles, trapezoids or semicircles from a graph.",
+          "main": true
+        },
+        {
+          "front": "Reversing integration limits",
+          "back": "∫[b,a] f dx = -∫[a,b] f dx. | Put intervals in a common orientation.",
+          "main": false
+        },
+        {
+          "front": "Identical limits",
+          "back": "∫[a,a] f dx=0. | Evaluate an accumulation at its starting point.",
+          "main": false
+        },
+        {
+          "front": "Integral of a constant over an interval",
+          "back": "∫[a,b] c dx=c(b-a). | Account for a vertical shift in a graph.",
+          "main": false
+        },
+        {
+          "front": "Linearity of definite integrals",
+          "back": "∫[a,b](p f+q g) dx=p∫[a,b] f dx+q∫[a,b] g dx for constants p,q and integrable f,g. | Combine known signed areas.",
+          "main": false
+        },
+        {
+          "front": "Interval additivity",
+          "back": "∫[a,c] f dx+∫[c,b] f dx=∫[a,b] f dx whenever the integrals exist. | Split at a corner or solve for a missing piece.",
+          "main": false
+        },
+        {
+          "front": "Nonnegative integrand",
+          "back": "If f≥0 and a≤b, then ∫[a,b] f dx≥0 for integrable f. | Determine the sign of accumulated area.",
+          "main": false
+        },
+        {
+          "front": "Integral comparison",
+          "back": "If integrable f≤g on [a,b], a≤b, then ∫[a,b] f dx≤∫[a,b] g dx. | Order integrals directly from their graphs.",
+          "main": false
+        },
+        {
+          "front": "Bounding an integral",
+          "back": "If m≤f≤M on [a,b] and f is integrable there, m(b-a)≤∫[a,b] f dx≤M(b-a). | Estimate without finding an antiderivative.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.3",
+      "title": "5.3 The Fundamental Theorem of Calculus",
+      "cards": [
+        {
+          "front": "Fundamental Theorem of Calculus, Part 1",
+          "back": "If f is continuous on [a,b], G(x)=∫[a,x] f(t) dt is continuous on [a,b] and G'(x)=f(x) on (a,b). | Differentiate an accumulation function.",
+          "main": true
+        },
+        {
+          "front": "Moving upper limit",
+          "back": "For continuous f and differentiable u, d/dx ∫[a,u(x)] f(t) dt=f(u(x))u'(x). | Include the chain factor when the upper endpoint is √x or another function.",
+          "main": false
+        },
+        {
+          "front": "Moving lower limit",
+          "back": "For continuous f and differentiable u, d/dx ∫[u(x),a] f(t) dt=-f(u(x))u'(x). | Track the minus sign when the lower endpoint moves.",
+          "main": false
+        },
+        {
+          "front": "Two moving limits",
+          "back": "For continuous f and differentiable u,v, d/dx ∫[u(x),v(x)] f(t) dt=f(v(x))v'(x)-f(u(x))u'(x). | Evaluate each endpoint contribution separately.",
+          "main": false
+        },
+        {
+          "front": "Increasing and decreasing accumulation",
+          "back": "For G(x)=∫[a,x] f(t) dt with continuous f, G increases where f>0 and decreases where f<0. | Find extrema of G from axis crossings of f.",
+          "main": false
+        },
+        {
+          "front": "Concavity of accumulation",
+          "back": "For G(x)=∫[a,x] f(t) dt with continuous f, G is concave up where f increases and concave down where f decreases. | Look for a reversal of the integrand's trend to locate inflections.",
+          "main": false
+        },
+        {
+          "front": "Fundamental Theorem of Calculus, Part 2",
+          "back": "If f is continuous on [a,b] and F'=f there, then ∫[a,b] f(x) dx=F(b)-F(a). | Evaluate a definite integral by endpoint subtraction.",
+          "main": true
+        },
+        {
+          "front": "Limit of a local integral average",
+          "back": "For f continuous near a, lim(h→0) (1/h)∫[a,a+h] f(t) dt=f(a). | Recognize the difference quotient of an accumulation function.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.4",
+      "title": "5.4 Indefinite Integrals and the Net Change Theorem",
+      "cards": [
+        {
+          "front": "Indefinite integral",
+          "back": "∫ f(x) dx=F(x)+C on an interval where F'=f. | Give the whole family when there are no integration limits.",
+          "main": true
+        },
+        {
+          "front": "Indefinite integral of a constant",
+          "back": "∫ k dx=kx+C for constant k. | Integrate constant terms after simplifying.",
+          "main": false
+        },
+        {
+          "front": "Integral of csc² x",
+          "back": "∫ csc² x dx=-cot x+C on any interval where sin x≠0. | Recognize the negative cotangent derivative.",
+          "main": false
+        },
+        {
+          "front": "Integral of csc x cot x",
+          "back": "∫ csc x cot x dx=-csc x+C on any interval where sin x≠0. | Recover cosecant with the correct sign.",
+          "main": false
+        },
+        {
+          "front": "Net Change Theorem",
+          "back": "If F' is continuous on [a,b], F(b)-F(a)=∫[a,b] F'(x) dx. | Add the integral of a rate to an initial quantity.",
+          "main": true
+        },
+        {
+          "front": "Displacement from velocity",
+          "back": "s(b)-s(a)=∫[a,b] v(t) dt for continuous velocity. | Find signed change of position.",
+          "main": false
+        },
+        {
+          "front": "Total distance with reversals",
+          "back": "Distance traveled = ∫[a,b] |v(t)| dt for continuous velocity and a≤b. | Split at direction changes and add the magnitudes of the displacements.",
+          "main": false
+        },
+        {
+          "front": "Simplifying a rational integrand",
+          "back": "Divide each numerator term by the common denominator where it is nonzero. | Separate reciprocal terms from terms governed by the power rule.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "5.5",
+      "title": "5.5 The Substitution Rule",
+      "cards": [
+        {
+          "front": "Indefinite substitution rule",
+          "back": "If u=g(x) is differentiable and f is continuous on an interval containing its range, ∫ f(g(x))g'(x) dx=∫ f(u) du with u=g(x). | Reverse a chain rule and return the indefinite answer to x.",
+          "main": true
+        },
+        {
+          "front": "Matching the differential",
+          "back": "du=g'(x) dx, so constant multiples of g'(x) dx become the same multiples of du. | Balance a missing numerical factor before integrating.",
+          "main": false
+        },
+        {
+          "front": "Substitution with leftover x factors",
+          "back": "Express every remaining factor in u, using x in terms of u on the interval if needed. | For u=√(x+c), use x=u²-c.",
+          "main": false
+        },
+        {
+          "front": "Definite substitution rule",
+          "back": "If g' is continuous on [a,b] and f is continuous on the range of g, ∫[a,b] f(g(x))g'(x) dx=∫[g(a),g(b)] f(u) du. | Evaluate in u using transformed endpoints in their original order.",
+          "main": true
+        },
+        {
+          "front": "Logarithmic derivative integral",
+          "back": "∫ g'(x)/g(x) dx=ln|g(x)|+C on intervals where g is differentiable and nonzero. | Recognize a denominator paired with its derivative.",
+          "main": false
+        },
+        {
+          "front": "Integral of tangent",
+          "back": "∫ tan x dx=-ln|cos x|+C where cos x≠0 on the interval. | Rewrite tangent as sin x/cos x.",
+          "main": false
+        },
+        {
+          "front": "Integral of cotangent",
+          "back": "∫ cot x dx=ln|sin x|+C where sin x≠0 on the interval. | Rewrite cotangent as cos x/sin x.",
+          "main": false
+        },
+        {
+          "front": "Reducing a tangent cube",
+          "back": "tan³ x=tan x(sec² x-1) wherever cos x≠0. | Split the integral so u=tan x handles the sec² x factor.",
+          "main": false
+        },
+        {
+          "front": "Integral of an even function",
+          "back": "If f is continuous and even on [-a,a], ∫[-a,a] f(x) dx=2∫[0,a] f(x) dx for a>0. | Use mirrored signed areas.",
+          "main": false
+        },
+        {
+          "front": "Integral of an odd function",
+          "back": "If f is continuous and odd on [-a,a], ∫[-a,a] f(x) dx=0 for a>0. | Check both symmetry and continuity before canceling.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "6.1",
+      "title": "6.1 Areas Between Curves",
+      "cards": [
+        {
+          "front": "Area with vertical slices",
+          "back": "For continuous top f and bottom g on [a,b], A=∫[a,b](f(x)-g(x)) dx when f≥g. | Use x-coordinates as bounds and subtract heights.",
+          "main": true
+        },
+        {
+          "front": "Area with horizontal slices",
+          "back": "For continuous right boundary R and left boundary L on [c,d], A=∫[c,d](R(y)-L(y)) dy when R≥L. | Use y-coordinates as bounds and subtract horizontal positions.",
+          "main": false
+        },
+        {
+          "front": "Area when curves cross",
+          "back": "For continuous f,g on [a,b], A=∫[a,b] |f(x)-g(x)| dx. | Split where their vertical order changes.",
+          "main": true
+        },
+        {
+          "front": "Finding boundaries of an enclosed region",
+          "back": "Solve f(x)=g(x) for intersections and use the coordinates along the integration axis as limits. | Check which intersections bound the requested region.",
+          "main": false
+        },
+        {
+          "front": "Choosing a slicing direction",
+          "back": "Choose dx if vertical strips have simple top and bottom boundaries, or dy if horizontal strips have simple left and right boundaries. | Split wherever the formula for a strip boundary changes.",
+          "main": false
+        },
+        {
+          "front": "Midpoint estimate between curves",
+          "back": "A≈Δx Σ[i=1..n] (top(xᵢ*)-bottom(xᵢ*)) for equal vertical strips with midpoints xᵢ*. | Estimate area from measured widths or tabulated heights.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "6.2",
+      "title": "6.2 Volumes",
+      "cards": [
+        {
+          "front": "Volume by slicing",
+          "back": "V = ∫[a,b] A(x) dx = lim(n→∞) Σ A(xᵢ*) Δx for continuous cross-sectional area A. | Add the volumes of thin slabs perpendicular to the x-axis.",
+          "main": false
+        },
+        {
+          "front": "Volume from horizontal slices",
+          "back": "V = ∫[c,d] A(y) dy, where A(y) is the area perpendicular to the y-axis. | Use bottom and top y-values as limits, not left and right x-values.",
+          "main": false
+        },
+        {
+          "front": "Disk cross section",
+          "back": "A = πR². | Rotate a slice that reaches the axis, leaving no hole.",
+          "main": false
+        },
+        {
+          "front": "Washer cross section",
+          "back": "A = π(R² − r²), not π(R − r)². | Subtract the area of the hole from the area of the full disk.",
+          "main": true
+        },
+        {
+          "front": "Disk or washer: dx or dy",
+          "back": "Slice perpendicular to the rotation axis: horizontal axis → dx, vertical axis → dy. | A strip parallel to the axis would generate a shell instead.",
+          "main": true
+        },
+        {
+          "front": "Radius about a shifted axis",
+          "back": "About y = k use |y − k|. About x = h use |x − h|. | Measure from the rotation line to each boundary, not from the coordinate axis.",
+          "main": false
+        },
+        {
+          "front": "Which washer radius is outer",
+          "back": "R is the farthest distance from the axis, r the nearest distance to the region (zero if the slice crosses the axis). | Sketch a slice, especially when the axis is above or to the right.",
+          "main": false
+        },
+        {
+          "front": "Where do washer bounds change",
+          "back": "Use the region’s extent in the integration variable. Split where the formula for either radius changes. | Solve for boundary intersections and check each interval on a sketch.",
+          "main": false
+        },
+        {
+          "front": "Volume of a sphere",
+          "back": "V = (4/3)πr³. | Check a disk integral for a sphere of radius r.",
+          "main": false
+        },
+        {
+          "front": "Volume of a pyramid",
+          "back": "V = Bh/3 for base area B and perpendicular height h. | Use similar triangles to scale the slice dimensions in a pyramid.",
+          "main": false
+        },
+        {
+          "front": "Equilateral triangular slices",
+          "back": "A = (√3/4)s² for side length s. | Use the chord across the base as s when it forms one side of each slice.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "6.4",
+      "title": "6.4 Work",
+      "cards": [
+        {
+          "front": "Force from mass",
+          "back": "F = ma, so weight has magnitude mg. | Convert a mass in kilograms to weight in newtons using g ≈ 9.8 m/s².",
+          "main": false
+        },
+        {
+          "front": "Work by a constant parallel force",
+          "back": "W = Fd for a constant force in the direction of motion and distance d. | Use for a fixed load lifted through a known height.",
+          "main": false
+        },
+        {
+          "front": "Units of work",
+          "back": "1 J = 1 N·m. A pound-force times a foot gives a foot-pound (ft·lb). | A weight in pounds is already a force: do not multiply by g again.",
+          "main": false
+        },
+        {
+          "front": "Work by a variable force",
+          "back": "W = ∫[a,b] F(x) dx for continuous force along the x-axis. | Integrate the force over position, not over time.",
+          "main": true
+        },
+        {
+          "front": "Hooke’s law",
+          "back": "F(x) = kx, k > 0, for the applied force holding a spring x beyond natural length within its elastic range. | Use one measured stretch and force to find k.",
+          "main": false
+        },
+        {
+          "front": "Work to stretch a spring",
+          "back": "W = (k/2)(b² − a²) from extension a to extension b. | Subtract the natural length from each given spring length first.",
+          "main": false
+        },
+        {
+          "front": "Weight per unit length of a uniform cable",
+          "back": "w = total cable weight / cable length. A piece of length dx weighs w dx. | Distinguish a total weight in lb from a linear weight in lb/ft.",
+          "main": false
+        },
+        {
+          "front": "Work to lift a whole hanging cable",
+          "back": "W = ∫[0,L] wx dx = wL²/2 for a uniform cable of length L. | A piece initially x below the top rises x, not L.",
+          "main": false
+        },
+        {
+          "front": "Lifting a load and reeling in cable",
+          "back": "W = ∫[0,h] (P + w(L − x)) dx for lift h ≤ L, load weight P, initial hanging length L and cable weight per length w. | After lifting x, only L − x of cable still hangs.",
+          "main": true
+        },
+        {
+          "front": "Work to pump liquid",
+          "back": "W = ∫[bottom,top of liquid] ρg A(y)(H − y) dy for mass density ρ and outlet elevation H. | Multiply each horizontal layer’s weight by its own lift distance.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "6.5",
+      "title": "6.5 Average Value of a Function",
+      "cards": [
+        {
+          "front": "Average value of a function",
+          "back": "f_avg = (1/(b − a)) ∫[a,b] f(x) dx for integrable f and a < b. | Divide the signed integral by the original interval length.",
+          "main": true
+        },
+        {
+          "front": "Mean Value Theorem for Integrals",
+          "back": "If f is continuous on [a,b], a < b, some c in [a,b] satisfies f(c) = f_avg. | Solve f(c) = f_avg and keep only values in the interval. There can be more than one.",
+          "main": false
+        },
+        {
+          "front": "Rectangle interpretation of average value",
+          "back": "For f ≥ 0, the rectangle of width b − a and height f_avg has the same area as the region under f. | Interpret the average as a constant height.",
+          "main": false
+        },
+        {
+          "front": "Total from an average value",
+          "back": "∫[a,b] f(x) dx = (b − a) f_avg. | Recover a total from a known average rate and interval length.",
+          "main": false
+        },
+        {
+          "front": "Average velocity over a time interval",
+          "back": "v_avg = (s(t₂) − s(t₁))/(t₂ − t₁), where v = s′ and t₂ > t₁. | Use net displacement, not total distance traveled.",
+          "main": false
+        },
+        {
+          "front": "Substitution in an average-value integral",
+          "back": "For u = g(x), change the integral limits to g(a), g(b) but keep the prefactor 1/(b − a). | Use when averaging a composite function such as t exp(−t²).",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "7.1",
+      "title": "7.1 Integration by Parts",
+      "cards": [
+        {
+          "front": "Integration by parts",
+          "back": "∫ u dv = uv − ∫ v du. | Differentiate u and integrate dv to undo the product rule.",
+          "main": false
+        },
+        {
+          "front": "Definite integration by parts",
+          "back": "∫[a,b] u dv = [uv] from a to b − ∫[a,b] v du, for continuously differentiable u and v. | Evaluate the product at both endpoints and keep the minus sign.",
+          "main": true
+        },
+        {
+          "front": "Choosing u and dv",
+          "back": "Choose dv with a known antiderivative and u so that ∫ v du is simpler. | Try differentiating a polynomial factor or a log or inverse trig factor.",
+          "main": false
+        },
+        {
+          "front": "Parts with a single function",
+          "back": "Write ∫ f(x) dx as ∫ f(x)·1 dx and try u = f(x), dv = dx. | Useful when f is ln, arcsin or arctan.",
+          "main": false
+        },
+        {
+          "front": "Integral of ln x",
+          "back": "∫ ln x dx = x ln x − x + C for x > 0. | Use directly or as a model for a logarithm integrated by parts.",
+          "main": false
+        },
+        {
+          "front": "Repeated integration by parts",
+          "back": "Differentiate the polynomial repeatedly until its derivative vanishes. | Use for a polynomial times an exponential, sine or cosine.",
+          "main": false
+        },
+        {
+          "front": "Cyclic integration by parts",
+          "back": "If parts gives I = A + kI with k ≠ 1, then I = A/(1 − k). | Apply parts twice for exponential times sine or cosine, then collect the original integral.",
+          "main": false
+        },
+        {
+          "front": "Substitution before parts",
+          "back": "First change variables so the remaining integral is a simpler product. | For x⁵ exp(x³) dx, u = x³ leaves (1/3)u exp(u) du.",
+          "main": true
+        },
+        {
+          "front": "Sine-power reduction formula",
+          "back": "Iₙ = −(cos x) sin^(n−1)(x)/n + ((n−1)/n)Iₙ₋₂, where Iₙ = ∫ sinⁿ(x) dx and n is an integer ≥ 2. | Reduce to I₀ = x or I₁ = −cos x, then add C.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: integrate a polynomial times e^x by inspection",
+          "back": "Start with the polynomial and alternately subtract and add its successive derivatives until they vanish. Multiply the result by e^x. For x e^x this gives (x−1)e^x. | Use when: the exponential is e^x. | NOT when: the exponent is kx with k ≠ 1, since the coefficients change.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: close the integration-by-parts loop",
+          "back": "Call the integral I. For 2^x sin x, integrate the trig factor twice by parts. The leftover is −(ln 2)²I, so move it left and divide by 1+(ln 2)². | Use when: an exponential times sine or cosine returns the original integral. | NOT when: differentiating a polynomial will end the process first.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: extract just the requested endpoint coefficient",
+          "back": "After parts, evaluate only the endpoint that can supply the requested term. For ∫ from 1 to e of (ln x)/x² dx, the primitive is −(ln x+1)/x. The upper endpoint supplies −2/e. | Use when: only the coefficient of 1/e is asked for. | NOT when: both endpoints contribute that term.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "7.2",
+      "title": "7.2 Trigonometric Integrals",
+      "cards": [
+        {
+          "front": "Odd cosine power in sinᵐx cosⁿx",
+          "back": "Save cos x dx, replace remaining cos²x by 1 − sin²x, and let u = sin x. | Use when n is a positive odd integer.",
+          "main": false
+        },
+        {
+          "front": "Odd sine power in sinᵐx cosⁿx",
+          "back": "Save sin x dx, replace remaining sin²x by 1 − cos²x, and let u = cos x, du = −sin x dx. | Use when m is a positive odd integer.",
+          "main": false
+        },
+        {
+          "front": "Power reduction for sin²x",
+          "back": "sin²x = (1 − cos(2x))/2. | Reduce an even sine power when no odd factor is available.",
+          "main": true
+        },
+        {
+          "front": "Power reduction for cos²x",
+          "back": "cos²x = (1 + cos(2x))/2. | Reduce an even cosine power, including cos²(ln x) after substitution.",
+          "main": false
+        },
+        {
+          "front": "Double-angle identity for sine",
+          "back": "sin(2x) = 2 sin x cos x. | Turn cos x sin(2x) into a product of powers of sine and cosine.",
+          "main": false
+        },
+        {
+          "front": "Even secant power in tanᵐx secⁿx",
+          "back": "For n = 2k, k ≥ 2, save sec²x dx and use sec²x = 1 + tan²x. For n = 2, the saved factor is already all of secⁿx. | Substitute u = tan x.",
+          "main": false
+        },
+        {
+          "front": "Odd tangent power with a secant factor",
+          "back": "Save sec x tan x dx and replace remaining tan²x by sec²x − 1. | Use u = sec x when the tangent power is odd and a secant factor is available.",
+          "main": true
+        },
+        {
+          "front": "Pure tangent powers",
+          "back": "tanⁿx = tan^(n−2)(x)(sec²x − 1) for integer n ≥ 2. | Split the integral and use u = tan x in the term with sec²x.",
+          "main": false
+        },
+        {
+          "front": "Integral of tangent",
+          "back": "∫ tan x dx = ln|sec x| + C. | Finish an odd tangent-power reduction on an interval where cos x ≠ 0.",
+          "main": false
+        },
+        {
+          "front": "Integral of secant",
+          "back": "∫ sec x dx = ln|sec x + tan x| + C. | Multiply by (sec x + tan x)/(sec x + tan x) to get a logarithmic derivative.",
+          "main": false
+        },
+        {
+          "front": "Integral of secant cubed",
+          "back": "∫ sec³x dx = (sec x tan x + ln|sec x + tan x|)/2 + C. | Use for an odd secant power left after rewriting tangent factors.",
+          "main": false
+        },
+        {
+          "front": "Integral of cosecant",
+          "back": "∫ csc x dx = ln|csc x − cot x| + C. | Finish a cosecant reduction on an interval where sin x ≠ 0.",
+          "main": false
+        },
+        {
+          "front": "Integral of cotangent",
+          "back": "∫ cot x dx = ln|sin x| + C. | Rewrite cot x as cos x/sin x to recognize a logarithmic derivative.",
+          "main": false
+        },
+        {
+          "front": "Mixed cotangent and sine powers",
+          "back": "cot x = cos x/sin x wherever sin x ≠ 0. | Cancel powers of sine before choosing a substitution for cot⁵x sin⁴x.",
+          "main": false
+        },
+        {
+          "front": "Sine times cosine: product to sum",
+          "back": "sin A cos B = (sin(A − B) + sin(A + B))/2. | Separate a product with different frequencies into two integrable terms.",
+          "main": false
+        },
+        {
+          "front": "Sine times sine: product to sum",
+          "back": "sin A sin B = (cos(A − B) − cos(A + B))/2. | Keep the minus sign on the sum-frequency term.",
+          "main": false
+        },
+        {
+          "front": "Cosine times cosine: product to sum",
+          "back": "cos A cos B = (cos(A − B) + cos(A + B))/2. | Integrate a product of cosines with different frequencies.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: spot the odd sine or cosine after a rewrite",
+          "back": "Expand sin(2x) in cos x sin(2x) to get 2 sin x cos²x. Save sin x for du and use u=cos x. For an odd cosine power, reverse the roles. | Use when: one positive integer power is odd after matching angles. | NOT when: both powers are even.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: turn odd tangent powers into a secant polynomial",
+          "back": "Save sec x tan x for du with u=sec x. Replace each remaining tan²x by u²−1. For tan³x sec³x the new integrand is u²(u²−1). | Use when: tangent has positive odd power and at least one secant is present. | NOT when: no secant factor is available.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: average a squared trig function over the bounds",
+          "back": "After u=e^x, ∫ sin²u du from π/2 to π is half the interval width, π/4. The sine correction from the half-angle identity cancels at the endpoints. | Use when: integrating sin²u or cos²u and sin(2b)=sin(2a). | NOT when: the endpoint sine values differ.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "7.3",
+      "title": "7.3 Trigonometric Substitution",
+      "cards": [
+        {
+          "front": "Trig substitution for √(a² − x²)",
+          "back": "x = a sin θ, dx = a cos θ dθ, √(a² − x²) = a cos θ for a > 0 and −π/2 ≤ θ ≤ π/2. | Use for a constant square minus a variable square.",
+          "main": false
+        },
+        {
+          "front": "Trig substitution for √(a² + x²)",
+          "back": "x = a tan θ, dx = a sec²θ dθ, √(a² + x²) = a sec θ for a > 0 and −π/2 < θ < π/2. | Use for a sum of squares raised to a half-integer power.",
+          "main": false
+        },
+        {
+          "front": "Trig substitution for √(x² − a²)",
+          "back": "x = a sec θ, dx = a sec θ tan θ dθ, √(x² − a²) = a tan θ for a > 0 and 0 ≤ θ < π/2 or π ≤ θ < 3π/2. | Choose the first branch for x ≥ a and the second for x ≤ −a.",
+          "main": true
+        },
+        {
+          "front": "Why restrict the substitution angle",
+          "back": "√(z²) = |z|, not always z. | Check the sign of the trig function before removing a square root.",
+          "main": false
+        },
+        {
+          "front": "Finding a scaled trig substitution",
+          "back": "Match the entire squared term to the standard form: for √(4x² + 9), set 2x = 3 tan θ. | Include the scale factor when replacing dx.",
+          "main": true
+        },
+        {
+          "front": "Definite limits after trig substitution",
+          "back": "Convert each original endpoint to θ on the chosen branch, or return to x before evaluating. | Never use x-limits on a θ-integral.",
+          "main": false
+        },
+        {
+          "front": "Returning from θ to x",
+          "back": "Solve the substitution for a trig ratio and use a reference triangle with the correct quadrant signs. | Express every term of an indefinite antiderivative in x.",
+          "main": false
+        },
+        {
+          "front": "Complete the square before substitution",
+          "back": "Ax² + Bx + C = A(x + B/(2A))² + C − B²/(4A) for A ≠ 0. | Translate the variable first, as in 4x² + 4x + 5 = (2x + 1)² + 4.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: cancel the radical before expanding secant powers",
+          "back": "Set x=a sec θ. Then dx/√(x²−a²)=sec θ dθ, so dx/(x⁵√(x²−9)) becomes cos⁴θ dθ/3⁵. Convert bounds with cos θ=a/x. | Use when: a>0, x>a and θ is acute. | NOT when: x is negative and the radical sign needs a different branch.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: screen trig-substitution choices by the scale factor",
+          "back": "For √(x²−4) dx/x⁶, x=2 sec θ supplies factors 2 from the radical, 2 from dx and 2⁶ below. Keep 1/16, then simplify tan²θ/sec⁵θ to sin²θ cos³θ. | Use when: x>2 and choices differ in constants or powers. | NOT when: x=2 tan θ, which does not clear this radical.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: turn a shifted quadratic into easy angle bounds",
+          "back": "Write 4x²+4x+5=(2x+1)²+4. With u=(2x+1)/2, x from −1/2 to 1/2 becomes u from 0 to 1. The reciprocal integrates to (arctan 1−arctan 0)/4. | Use when: completing the square gives a positive sum of squares. | NOT when: the square is followed by a negative constant.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "7.4",
+      "title": "7.4 Partial Fractions",
+      "cards": [
+        {
+          "front": "Proper rational function",
+          "back": "P/Q is proper when deg P < deg Q. | Compare degrees before writing a partial fraction decomposition.",
+          "main": false
+        },
+        {
+          "front": "Polynomial division and remainder",
+          "back": "P = SQ + R where R = 0 or deg R < deg Q, so P/Q = S + R/Q wherever Q ≠ 0. | If deg P ≥ deg Q, divide first and keep the polynomial part.",
+          "main": true
+        },
+        {
+          "front": "Remainder for division by x − c",
+          "back": "The constant remainder equals P(c). | Check the remainder from linear-divisor long division without redoing it.",
+          "main": false
+        },
+        {
+          "front": "Real factorization for partial fractions",
+          "back": "Factor the denominator completely into real linear and irreducible quadratic factors. | Choose the partial fraction terms from these factors, not from the numerator.",
+          "main": false
+        },
+        {
+          "front": "Distinct linear factor",
+          "back": "A factor ax + b occurring once contributes A/(ax + b). | Give each different linear factor its own unknown constant.",
+          "main": false
+        },
+        {
+          "front": "Repeated linear factor",
+          "back": "A factor (ax + b)^r contributes one Aⱼ/(ax + b)^j for every j from 1 through r. | Include every power, not only the highest.",
+          "main": false
+        },
+        {
+          "front": "Irreducible quadratic factor",
+          "back": "For q = ax² + bx + c with b² − 4ac < 0, a single q contributes (Ax + B)/q. | Start with a general linear numerator even when A or B may turn out zero.",
+          "main": false
+        },
+        {
+          "front": "Repeated irreducible quadratic factor",
+          "back": "A factor q^r contributes (Aⱼx + Bⱼ)/q^j for each j from 1 through r. | Give every power its own linear numerator.",
+          "main": false
+        },
+        {
+          "front": "Finding partial fraction coefficients",
+          "back": "Multiply by the common denominator, then compare coefficients of like powers. | Use the resulting polynomial identity to solve for all unknowns.",
+          "main": true
+        },
+        {
+          "front": "Substituting roots to find coefficients",
+          "back": "After clearing denominators, insert roots of the linear factors into the polynomial identity. | Other terms vanish, often isolating one coefficient at a time.",
+          "main": false
+        },
+        {
+          "front": "Integral of a simple linear fraction",
+          "back": "∫ A/(ax + b) dx = (A/a) ln|ax + b| + C for a ≠ 0 and ax + b ≠ 0. | Use the absolute value even when the factor is negative throughout the interval.",
+          "main": false
+        },
+        {
+          "front": "Integral of a repeated linear term",
+          "back": "∫ A/(ax + b)^j dx = A(ax + b)^(1−j)/(a(1−j)) + C for a ≠ 0, integer j ≥ 2, ax + b ≠ 0. | Only the first power gives a logarithm.",
+          "main": false
+        },
+        {
+          "front": "Integrating a linear numerator over a quadratic",
+          "back": "Write Ax + B = λq′(x) + μ. The q′/q term integrates to ln|q|. | Complete the square for the remaining constant-over-quadratic term.",
+          "main": false
+        },
+        {
+          "front": "Arctangent integral",
+          "back": "∫ du/(u² + a²) = (1/a) arctan(u/a) + C for a > 0. | Use for an irreducible quadratic after translating and scaling the variable.",
+          "main": false
+        },
+        {
+          "front": "Difference-of-squares reciprocal",
+          "back": "∫ dx/(x² − a²) = (1/(2a)) ln|(x − a)/(x + a)| + C for a > 0, x ≠ ±a. | Split into fractions over x − a and x + a.",
+          "main": false
+        },
+        {
+          "front": "Rationalizing a linear radical",
+          "back": "Set u = (ax + b)^(1/n), so x = (uⁿ − b)/a and dx = (n/a)u^(n−1) du for a ≠ 0. | Turn rational expressions in x and this real nth root into rational functions of u.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: read off a partial-fraction coefficient by cover-up",
+          "back": "Cover the factor x−r in the denominator and set x=r in what remains. For (x+3)/(x(x+2)), covering x gives 3/2 and covering x+2 gives −1/2. | Use when: finding the coefficient for a simple linear factor. | NOT when: the same factor is repeated.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: screen partial-fraction forms without solving",
+          "back": "Divide first if the fraction is improper. For each factor of multiplicity m, scan for denominators of powers 1 through m. Each linear power gets a constant numerator, each irreducible quadratic power gets Ax+B with its own coefficients. | Use when: choosing the general decomposition. | NOT when: checking a specific decomposition whose zero terms were omitted.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: find a remainder without long division",
+          "back": "For divisor x³−1, replace each x³ by 1 until the degree is below 3. Thus x⁵−3x²+5 leaves 5−2x². For divisor x−a the same trick gives the remainder P(a). | Use when: only the remainder is needed. | NOT when: the quotient is also required.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "7.5",
+      "title": "7.5 Strategy for Integration",
+      "cards": [
+        {
+          "front": "Order for choosing an integration method",
+          "back": "Simplify first, look for an obvious substitution, classify the integrand, then try another approach. | Use this checklist when the problem does not name the technique.",
+          "main": true
+        },
+        {
+          "front": "Derivative-match test",
+          "back": "If the integrand is f(g(x))g′(x) up to a constant, try u = g(x). | Check for this shortcut before using a longer method such as partial fractions.",
+          "main": true
+        },
+        {
+          "front": "Classifying an unfamiliar integral",
+          "back": "Trig powers suggest identities, rational functions suggest partial fractions, polynomial products with transcendental factors suggest parts, and radicals suggest substitutions. | Use the form of the simplified integrand to pick a method.",
+          "main": false
+        },
+        {
+          "front": "When the first method stalls",
+          "back": "Try a different substitution, parts, a conjugate, a trig identity or a split into familiar integrals. | Look for a way to reduce the problem to one already solved.",
+          "main": false
+        },
+        {
+          "front": "Power-rule integral",
+          "back": "∫ xⁿ dx = x^(n+1)/(n+1) + C for n ≠ −1 on intervals where the power rule applies. | Integrate powers after expansion or simplification.",
+          "main": false
+        },
+        {
+          "front": "Reciprocal integral",
+          "back": "∫ dx/x = ln|x| + C for x ≠ 0. | Use the logarithm for exponent −1 instead of dividing by zero.",
+          "main": false
+        },
+        {
+          "front": "Natural exponential integral",
+          "back": "∫ eˣ dx = eˣ + C. | Recognize the unchanged exponential after a substitution.",
+          "main": false
+        },
+        {
+          "front": "General exponential integral",
+          "back": "∫ bˣ dx = bˣ/ln b + C for b > 0, b ≠ 1. | Keep the factor 1/ln b when integrating a base other than e.",
+          "main": false
+        },
+        {
+          "front": "Integral of sine",
+          "back": "∫ sin x dx = −cos x + C. | Use for a sine term after simplifying a trig integral.",
+          "main": false
+        },
+        {
+          "front": "Integral of cosine",
+          "back": "∫ cos x dx = sin x + C. | Use for a cosine term after simplifying a trig integral.",
+          "main": false
+        },
+        {
+          "front": "Integral of secant squared",
+          "back": "∫ sec²x dx = tan x + C. | Recognize the derivative of tangent on intervals where cos x ≠ 0.",
+          "main": false
+        },
+        {
+          "front": "Integral of cosecant squared",
+          "back": "∫ csc²x dx = −cot x + C. | Keep the minus sign on intervals where sin x ≠ 0.",
+          "main": false
+        },
+        {
+          "front": "Integral of secant times tangent",
+          "back": "∫ sec x tan x dx = sec x + C. | Recognize a factor that can serve as du in a secant substitution.",
+          "main": false
+        },
+        {
+          "front": "Integral of cosecant times cotangent",
+          "back": "∫ csc x cot x dx = −csc x + C. | Account for the minus sign when substituting u = csc x.",
+          "main": false
+        },
+        {
+          "front": "Integral of hyperbolic sine",
+          "back": "∫ sinh x dx = cosh x + C. | Unlike ordinary sine, hyperbolic sine integrates without a minus sign.",
+          "main": false
+        },
+        {
+          "front": "Integral of hyperbolic cosine",
+          "back": "∫ cosh x dx = sinh x + C. | Recognize the hyperbolic pair after substitution.",
+          "main": false
+        },
+        {
+          "front": "Arcsine integral",
+          "back": "∫ dx/√(a² − x²) = arcsin(x/a) + C for a > 0, |x| < a. | Recognize a reciprocal square root of a difference of squares.",
+          "main": false
+        },
+        {
+          "front": "Log integral for a reciprocal quadratic radical",
+          "back": "∫ dx/√(x² ± a²) = ln|x + √(x² ± a²)| + C for a > 0 and x² ± a² > 0, using the same sign throughout. | Recognize the plus or minus form without repeating a trig substitution.",
+          "main": false
+        },
+        {
+          "front": "Must an elementary integrand have an elementary antiderivative",
+          "back": "No. For example, e^(x²) is continuous but has no elementary antiderivative. | Distinguish existence of an antiderivative from having an elementary formula.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: spot a hidden substitution before doing parts",
+          "back": "In x⁷ sin(x⁴) dx, split x⁷ as x⁴·x³. With u=x⁴ this becomes u sin u du/4, just one round of parts. | Use when: removing the inner derivative leaves a power of the inner function. | NOT when: the leftover factor still depends awkwardly on x.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: eliminate antiderivative choices at one easy point",
+          "back": "Differentiate candidates at an easy interior point and compare with the integrand there. Discard mismatches. If several survive, try a second point or compare derivatives algebraically. | Use when: exactly one multiple-choice answer is guaranteed correct. | NOT when: you need to prove an antiderivative on an interval.",
+          "main": false
+        }
+      ]
+    },
+    {
+      "id": "8.1",
+      "title": "8.1 Arc Length",
+      "cards": [
+        {
+          "front": "Definition of arc length",
+          "back": "L = lim(n→∞) Σ |Pᵢ₋₁Pᵢ| if the limit exists, using points on the graph over n equal subintervals. | Approximate a curve by straight chords and refine the partition.",
+          "main": false
+        },
+        {
+          "front": "Length of one chord",
+          "back": "|Pᵢ₋₁Pᵢ| = √((Δx)² + (Δy)²). | Use the distance formula for a straight piece of a graph.",
+          "main": false
+        },
+        {
+          "front": "Arc length for y = f(x)",
+          "back": "L = ∫[a,b] √(1 + (f′(x))²) dx if f′ is continuous on [a,b]. | Square the derivative, not the function, and put the 1 inside the root.",
+          "main": true
+        },
+        {
+          "front": "Arc length for x = g(y)",
+          "back": "L = ∫[c,d] √(1 + (g′(y))²) dy if g′ is continuous on [c,d]. | Use y-limits when x is easier to differentiate as a function of y.",
+          "main": false
+        },
+        {
+          "front": "Arc length function from x = a",
+          "back": "s(x) = ∫[a,x] √(1 + (f′(t))²) dt for a smooth graph and x ≥ a. | Measure distance along the curve starting at (a,f(a)), so s(a) = 0.",
+          "main": false
+        },
+        {
+          "front": "Rate of arc length accumulation",
+          "back": "ds/dx = √(1 + (dy/dx)²). | Differentiate the arc length function without evaluating its integral.",
+          "main": false
+        },
+        {
+          "front": "Arc length differential",
+          "back": "ds² = dx² + dy². | Remember either arc length formula as the Pythagorean relation for a tiny segment.",
+          "main": false
+        },
+        {
+          "front": "Arc length from a piecewise graph",
+          "back": "Add the lengths of the pieces. A semicircle of radius r contributes πr. | Use geometry for segments and circular arcs, even when a join is not smooth.",
+          "main": true
+        },
+        {
+          "front": "Perfect-square trap in arc length",
+          "back": "If 1 + (f′)² = h², the integrand is |h|. | Check the sign on the interval before dropping the radical.",
+          "main": false
+        },
+        {
+          "front": "Unbounded derivative at an endpoint",
+          "back": "If f′ is unbounded at b, compute lengths up to t < b and take the limit as t → b from below. | Use when the smooth-curve formula does not apply directly on the closed interval.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: read arc length directly from a piecewise graph",
+          "back": "Add the endpoint distance of each straight segment and π times the radius of each semicircle. Read the radius as half the diameter, even if the arc lies below the axis. | Use when: the graph identifies exact geometric pieces. | NOT when: a curve only looks circular.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: spot a perfect square in the arc-length radical",
+          "back": "For y=ln(1−x²), combine 1+(y′)² over (1−x²)². Its numerator (1−x²)²+4x² equals (1+x²)², so the speed is (1+x²)/(1−x²) on [0,1/2]. | Use when: the numerator is a perfect square. | NOT when: dropping an absolute value without checking the interval.",
+          "main": false
+        },
+        {
+          "front": "Shortcut: cancel before squaring an arc-length derivative",
+          "back": "For y=arcsin x+√(1−x²), combine derivatives first. Squaring gives (1−x)²/(1−x²)=(1−x)/(1+x), so adding 1 leaves 2/(1+x). At x=1 use the limit. | Use when: factors cancel before expanding. | NOT when: the apparent common terms are only summands.",
+          "main": false
+        }
+      ]
+    }
+  ]
+}
