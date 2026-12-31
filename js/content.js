@@ -1,6 +1,6 @@
 /* Local editorial record. Build dates use resume dates where available. */
 const portfolio = {
-  release: '2026-11-23',
+  release: '2026-12-31',
   email: 'hamezsheikhh@gmail.com',
   github: 'https://github.com/hamez-sheikh',
   linkedin: 'https://www.linkedin.com/in/hamezsheikh/',

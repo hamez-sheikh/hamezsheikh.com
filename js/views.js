@@ -181,14 +181,14 @@ const views = {
         <h2>Education</h2>
         <h3>McMaster University</h3>
         <p class="meta">Hamilton, ON | September 2026 - Present</p>
-        <p>Bachelor of Engineering (B.Eng.), Engineering I</p>
+        <p>Bachelor of Engineering (B.Eng.), Engineering I, Co-op Program | Expected May 2030</p>
         <h3>Milton District High School</h3>
         <p class="meta">September 2022 to June 2026</p>
       </section>
       <section class="panel">
         <h2>Skills</h2>
-        <p><strong>Programming &amp; Frameworks:</strong> Python, C++, JavaScript, HTML, ROS 2 Jazzy</p>
-        <p><strong>Embedded Systems &amp; Hardware:</strong> Arduino, Sensor Interfacing, PWM Motor Control, Circuit Prototyping, Soldering</p>
+        <p><strong>Programming &amp; Frameworks:</strong> C++, Python, JavaScript, HTML, ROS 2 Jazzy</p>
+        <p><strong>Embedded Systems &amp; Hardware:</strong> Arduino Microcontrollers, Sensors, PWM, Prototyping, Soldering, Multimeter</p>
         <p><strong>Development &amp; Testing:</strong> Git, GitHub, colcon, pytest, Visual Studio Code, Arduino IDE</p>
         <p><strong>CAD &amp; Fabrication:</strong> Autodesk Inventor, AutoCAD, Tinkercad, 3D Printing</p>
       </section>
@@ -196,30 +196,38 @@ const views = {
         <h2>Projects</h2>
         <article class="resume-entry">
           <h3>ROS 2 Autonomous Rover Controller</h3>
-          <p class="meta">Python, ROS 2 Jazzy, Linux, pytest | July 2026</p>
+          <p class="meta">Python, ROS 2 Jazzy, pytest | July 2026</p>
           <ul>
-            <li>Developed a modular rover-control system with separate ROS 2 nodes for simulated range sensing, motion control, and system monitoring</li>
-            <li>Implemented obstacle-avoidance logic that converts sensor measurements into forward and turning velocity commands in real time</li>
-            <li>Built a fail-safe watchdog that stops the rover when sensor data becomes stale, verified through automated tests and terminal demonstrations</li>
+            <li>Developed a modular rover-control system with ROS 2 nodes for simulated range sensing, motion and monitoring</li>
+            <li>Implemented obstacle-avoidance logic converting sensor data into forward and turning commands in real time</li>
+            <li>Built a fail-safe watchdog that stops the rover when sensor data goes stale, verified through automated tests</li>
           </ul>
         </article>
         <article class="resume-entry">
           <h3>Autonomous Line-Following Robot</h3>
           <p class="meta">Arduino, C++, IR Sensors, Motor Shield, 4x DC Motors | July 2025</p>
           <ul>
-            <li>Built one four-wheel robot at the University of Toronto Robotics for Sustainable Economic Growth Around the World program.</li>
-            <li>Coded embedded C++ control logic to process IR sensor input and regulate four DC motors for real-time path correction</li>
-            <li>Led a 4-person team in integrating sensors, a motor shield, and a custom 4WD chassis while troubleshooting electrical and mechanical issues</li>
-            <li>Achieved a 38-second course completion by calibrating a PID-style feedback loop for responsive speed and alignment adjustments</li>
+            <li>Coded embedded C++ logic to process IR sensor input and drive four DC motors for real-time path correction</li>
+            <li>Led a 4-person team integrating sensors, a motor shield and a custom 4WD chassis, troubleshooting electrical issues</li>
+            <li>Achieved a 38-second course completion time by calibrating a PID-style feedback loop for speed and alignment</li>
           </ul>
         </article>
         <article class="resume-entry">
           <h3>Automated Recycling Conveyor Belt</h3>
           <p class="meta">Arduino, C++, Color Sensor, L298N Driver, Servo Motor | January 2026</p>
           <ul>
-            <li>Designed a 20cm belt-drive system using an L298N driver and DC motor, with a servo-actuated gate for material separation</li>
-            <li>Developed embedded sorting logic that interprets TCS3200 color data and routes items into three distinct material bins</li>
-            <li>Achieved throughput of 12 items/min by calibrating PWM motor speeds and servo timing for reliable high-frequency sorting cycles</li>
+            <li>Designed a 20cm belt-drive system using an L298N driver and DC motor, with a servo gate for material separation</li>
+            <li>Developed embedded sorting logic that reads TCS3200 color data to route items into three material bins</li>
+            <li>Achieved 12 items/min throughput by calibrating PWM motor speeds and servo timing for reliable sorting cycles</li>
+          </ul>
+        </article>
+        <article class="resume-entry">
+          <h3>AI Agent Automation Workflow</h3>
+          <p class="meta">Claude Code, OpenAI Codex, Python, PowerShell | December 2026</p>
+          <ul>
+            <li>Orchestrated Claude and OpenAI Codex with 4 custom skills for model routing and output verification</li>
+            <li>Designed a job dispatcher that runs Codex tasks in the background with status polling, logs and clear goals</li>
+            <li>Cut monitoring token cost to zero with a GitHub Actions pipeline that scans 50+ sources on an hourly schedule</li>
           </ul>
         </article>
       </section>
@@ -231,30 +239,21 @@ const views = {
       <section class="panel">
         <h2>Leadership and Activities</h2>
         <article class="resume-entry">
-          <h3>Re-Engineering Competition, Winner</h3>
-          <p class="meta">McMaster University | Nov 2026</p>
+          <h3>McMaster Engineering Competition, Re-Engineering, Winner</h3>
+          <p class="meta">McMaster University | November 2026</p>
           <ul>
-            <li>Won the finals with a 2-person team, redesigning a rescue litter wheel for lunar medical evacuation</li>
-            <li>Proposed airless NiTi-spoke wheels, a titanium-aluminium litter, and spring-applied brakes, with a cost analysis</li>
-            <li>Presented the design to industry professionals in the finals and was awarded a cash prize</li>
+            <li>Won as a 2-person, all first-year team, redesigning a rescue litter wheel for lunar medical evacuation</li>
+            <li>Proposed airless NiTi-spoke wheels, titanium-aluminium litter, spring-applied brakes and a cost analysis</li>
+            <li>Presented the final design to industry professionals at the competition finals and was awarded a cash prize</li>
           </ul>
         </article>
         <article class="resume-entry">
           <h3>Robotics Club, Member</h3>
           <p class="meta">Milton District High School | September 2025 - June 2026</p>
           <ul>
-            <li>Collaborated on the design, wiring, assembly, and testing of competition robots using mechanical and electronic components</li>
-            <li>Supported hardware fabrication and system integration through 3D printing, soldering, troubleshooting, and iterative prototyping</li>
-            <li>Tested integrated mechanical, electrical, and software subsystems to identify faults and improve robot reliability</li>
-          </ul>
-        </article>
-        <article class="resume-entry">
-          <h3>Programming Club, Member</h3>
-          <p class="meta">Milton District High School | September 2022 - June 2026</p>
-          <ul>
-            <li>Solved weekly algorithmic challenges in C++ and JavaScript to improve code efficiency and structured problem-solving</li>
-            <li>Collaborated with peers to debug logic errors and develop scripts for data processing and mathematical computation</li>
-            <li>Represented the school in the Beaver Computing Challenge, applying computational thinking under timed conditions</li>
+            <li>Collaborated on the design, wiring, assembly and testing of competition robots with mechanical and electronic parts</li>
+            <li>Supported hardware fabrication and system integration through 3D printing, soldering and prototyping</li>
+            <li>Tested integrated mechanical, electrical and software subsystems to identify faults and improve robot reliability</li>
           </ul>
         </article>
         <article class="resume-entry">
@@ -262,8 +261,8 @@ const views = {
           <p class="meta">Milton District High School | September 2024 - June 2026</p>
           <ul>
             <li>Analyzed financial datasets and business cases to develop viable solutions under strict competition time constraints</li>
-            <li>Delivered data-driven case solutions and professional presentations, achieving a Top 10 overall finish at Ontario DECA Regionals</li>
-            <li>Demonstrated analytical reasoning and technical communication, achieving a Top 15 role-play score at Ontario DECA Provincials</li>
+            <li>Delivered data-driven case solutions and presentations, achieving a Top 10 overall finish at Ontario DECA Regionals</li>
+            <li>Demonstrated analytical reasoning and technical communication with a Top 15 role-play score at DECA Provincials</li>
           </ul>
         </article>
       </section>
@@ -273,7 +272,7 @@ const views = {
           <h3>Volunteer Tutor</h3>
           <p class="meta">PL Robertson Elementary School | Milton, ON | November 2025 - April 2026</p>
           <ul>
-            <li>Tutored a Grade 5 student weekly in Mathematics and English using structured lessons and targeted problem-solving exercises</li>
+            <li>Tutored a Grade 5 student weekly in Mathematics and English using structured lessons and targeted problem-solving</li>
             <li>Simplified complex concepts to strengthen the student&#39;s analytical reasoning and independent learning skills</li>
             <li>Fostered academic confidence through personalized one-on-one support and measurable learning objectives</li>
           </ul>
